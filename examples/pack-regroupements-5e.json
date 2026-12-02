@@ -1,0 +1,106 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "exemple-regroupements-5e",
+  "nom": "Exemple : mes automatismes regroupés (5e)",
+  "niveau": "5e",
+  "annee": "",
+  "statut": "exemple",
+  "note": "Exemple de pack personnel : une sélection d'automatismes et deux regroupements. À importer dans l'onglet Ressources, puis à choisir comme source des automatismes.",
+  "sources": [],
+  "themes": [],
+  "automatismes": [
+    {
+      "id": "op-5",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Multiplier ou diviser par 10, 100, 1 000",
+      "verifie": true
+    },
+    {
+      "id": "op-2",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Division euclidienne : quotient et reste",
+      "verifie": true
+    },
+    {
+      "id": "op-6",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Additions et soustractions de décimaux",
+      "verifie": true
+    },
+    {
+      "id": "pui-1",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Carrés parfaits de 0 à 12",
+      "verifie": true
+    },
+    {
+      "id": "rat-1",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Écriture décimale des fractions simples",
+      "verifie": true
+    },
+    {
+      "id": "rat-4",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Fractions égales, comparaison, partie entière",
+      "verifie": true
+    },
+    {
+      "id": "prop-3",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Pourcentages d'une quantité",
+      "verifie": true
+    },
+    {
+      "id": "rel-3",
+      "dom": "nc",
+      "theme": "Nombres relatifs",
+      "label": "Opposés et sommes de relatifs",
+      "verifie": true
+    },
+    {
+      "id": "sta-1",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Moyenne, médiane, étendue",
+      "verifie": true
+    },
+    {
+      "id": "prop-1",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Reconnaître une situation de proportionnalité",
+      "verifie": true
+    }
+  ],
+  "groupes": [
+    {
+      "id": "g-debut",
+      "nom": "Calcul mental de début de séance",
+      "automatismes": [
+        "op-5",
+        "op-6",
+        "pui-1",
+        "op-2"
+      ]
+    },
+    {
+      "id": "g-frac",
+      "nom": "Fractions, pourcentages et proportionnalité",
+      "automatismes": [
+        "rat-1",
+        "rat-4",
+        "prop-3",
+        "prop-1"
+      ]
+    }
+  ],
+  "demonstrations": []
+}

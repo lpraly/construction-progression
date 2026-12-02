@@ -1,0 +1,845 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-5e",
+  "nom": "Programme de mathématiques de 5e",
+  "niveau": "5e",
+  "annee": "2026-2027",
+  "statut": "extrait, à relire",
+  "note": "Thèmes et objectifs extraits des documents de synthèse de l'académie de Bordeaux, reformulés en abrégé. La liste des automatismes est celle du cycle 4 : les colonnes 5e, 4e et 3e n'ont pas pu être distinguées, il faut retirer ce qui ne relève pas de la 5e. Les démonstrations ne reprennent que les formulations explicites du programme ; à compléter.",
+  "sources": [
+    {
+      "titre": "Le programme de 5e (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/07/Le-programme-de-5e.pdf",
+      "date": "2026-07",
+      "note": "Synthèse des objectifs d'apprentissage par thème"
+    },
+    {
+      "titre": "Programme cycle 4 : automatismes (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/07/Programme_cycle_4_Automatismes.pdf",
+      "date": "2026-07",
+      "note": "Liste des automatismes du cycle 4, niveaux non distingués"
+    }
+  ],
+  "themes": [
+    {
+      "id": "op",
+      "dom": "nc",
+      "nom": "Opérations",
+      "objectifs": [
+        {
+          "id": "op-1",
+          "texte": "Résoudre des problèmes avec les quatre opérations et contrôler la vraisemblance des résultats"
+        },
+        {
+          "id": "op-2",
+          "texte": "Diviser par un décimal"
+        },
+        {
+          "id": "op-3",
+          "texte": "Appliquer les priorités opératoires et la distributivité"
+        },
+        {
+          "id": "op-4",
+          "texte": "Utiliser multiples, diviseurs et critères de divisibilité par 3 et 9"
+        },
+        {
+          "id": "op-5",
+          "texte": "Décomposer en facteurs premiers (nombres ≤ 30)"
+        }
+      ]
+    },
+    {
+      "id": "rel",
+      "dom": "nc",
+      "nom": "Nombres relatifs",
+      "objectifs": [
+        {
+          "id": "rel-1",
+          "texte": "Définir relatif, opposé et valeur absolue"
+        },
+        {
+          "id": "rel-2",
+          "texte": "Placer et ranger des relatifs sur une droite graduée"
+        },
+        {
+          "id": "rel-3",
+          "texte": "Additionner et soustraire des relatifs"
+        },
+        {
+          "id": "rel-4",
+          "texte": "Gérer les parenthèses"
+        },
+        {
+          "id": "rel-5",
+          "texte": "Résoudre des problèmes avec des relatifs"
+        }
+      ]
+    },
+    {
+      "id": "rat",
+      "dom": "nc",
+      "nom": "Nombres rationnels",
+      "objectifs": [
+        {
+          "id": "rat-1",
+          "texte": "Comparer des fractions"
+        },
+        {
+          "id": "rat-2",
+          "texte": "Additionner et soustraire des fractions de dénominateurs quelconques"
+        },
+        {
+          "id": "rat-3",
+          "texte": "Résoudre des problèmes avec des fractions"
+        }
+      ]
+    },
+    {
+      "id": "pui",
+      "dom": "nc",
+      "nom": "Puissances",
+      "objectifs": [
+        {
+          "id": "pui-1",
+          "texte": "Utiliser la notation du carré et du cube"
+        },
+        {
+          "id": "pui-2",
+          "texte": "Connaître les carrés de 0 à 12 et le cube de 10"
+        },
+        {
+          "id": "pui-3",
+          "texte": "Calculer des expressions contenant des puissances"
+        }
+      ]
+    },
+    {
+      "id": "cl",
+      "dom": "nc",
+      "nom": "Calcul littéral et algébrique",
+      "objectifs": [
+        {
+          "id": "cl-1",
+          "texte": "Produire des formules"
+        },
+        {
+          "id": "cl-2",
+          "texte": "Calculer par substitution"
+        },
+        {
+          "id": "cl-3",
+          "texte": "Tester une égalité"
+        },
+        {
+          "id": "cl-4",
+          "texte": "Factoriser et développer avec k(a ± b)"
+        },
+        {
+          "id": "cl-5",
+          "texte": "Réduire ax + bx"
+        },
+        {
+          "id": "cl-6",
+          "texte": "Démontrer avec le calcul littéral, utiliser des contre-exemples"
+        },
+        {
+          "id": "cl-7",
+          "texte": "Résoudre ax = c et x + b = c avec les opérations inverses"
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "dom": "eg",
+      "nom": "Repérage",
+      "objectifs": [
+        {
+          "id": "rep-1",
+          "texte": "Lire et placer des points sur une droite graduée"
+        },
+        {
+          "id": "rep-2",
+          "texte": "Lire et placer des points dans un repère orthogonal"
+        }
+      ]
+    },
+    {
+      "id": "esp",
+      "dom": "eg",
+      "nom": "Représentation de l'espace",
+      "objectifs": [
+        {
+          "id": "esp-1",
+          "texte": "Représenter en perspective cavalière (cube, pavé, cylindre, prisme)"
+        },
+        {
+          "id": "esp-2",
+          "texte": "Relier perspective et patron"
+        },
+        {
+          "id": "esp-3",
+          "texte": "Calculer les volumes du cube, du pavé et du prisme"
+        },
+        {
+          "id": "esp-4",
+          "texte": "Utiliser unités de volume et de capacité"
+        },
+        {
+          "id": "esp-5",
+          "texte": "Calculer l'aire du disque et le volume du cylindre"
+        }
+      ]
+    },
+    {
+      "id": "tra",
+      "dom": "eg",
+      "nom": "Transformations",
+      "objectifs": [
+        {
+          "id": "tra-1",
+          "texte": "Définir et utiliser le demi-tour (symétrie centrale)"
+        },
+        {
+          "id": "tra-2",
+          "texte": "Repérer des symétries dans frises, pavages et rosaces"
+        }
+      ]
+    },
+    {
+      "id": "ang",
+      "dom": "eg",
+      "nom": "Angles",
+      "objectifs": [
+        {
+          "id": "ang-1",
+          "texte": "Caractériser le parallélisme par les angles alternes-internes et correspondants"
+        }
+      ]
+    },
+    {
+      "id": "tri",
+      "dom": "eg",
+      "nom": "Triangles",
+      "objectifs": [
+        {
+          "id": "tri-1",
+          "texte": "Démontrer la somme des angles d'un triangle"
+        },
+        {
+          "id": "tri-2",
+          "texte": "Construire des triangles"
+        },
+        {
+          "id": "tri-3",
+          "texte": "Utiliser médiatrices, hauteurs et médianes"
+        },
+        {
+          "id": "tri-4",
+          "texte": "Calculer l'aire d'un triangle"
+        },
+        {
+          "id": "tri-5",
+          "texte": "Utiliser l'inégalité triangulaire"
+        }
+      ]
+    },
+    {
+      "id": "par",
+      "dom": "eg",
+      "nom": "Parallélogrammes",
+      "objectifs": [
+        {
+          "id": "par-1",
+          "texte": "Définir, construire et reconnaître un parallélogramme"
+        },
+        {
+          "id": "par-2",
+          "texte": "Utiliser les propriétés des côtés et des diagonales"
+        },
+        {
+          "id": "par-3",
+          "texte": "Traiter les cas particuliers"
+        },
+        {
+          "id": "par-4",
+          "texte": "Calculer des aires, convertir des unités"
+        }
+      ]
+    },
+    {
+      "id": "sta",
+      "dom": "dp",
+      "nom": "Statistiques",
+      "objectifs": [
+        {
+          "id": "sta-1",
+          "texte": "Recueillir et organiser des données"
+        },
+        {
+          "id": "sta-2",
+          "texte": "Calculer effectifs et fréquences"
+        },
+        {
+          "id": "sta-3",
+          "texte": "Lire et construire tableaux et graphiques"
+        },
+        {
+          "id": "sta-4",
+          "texte": "Calculer une moyenne"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Utiliser le vocabulaire de l'aléatoire"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Reconnaître l'équiprobabilité"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Répéter une expérience et noter les fréquences"
+        }
+      ]
+    },
+    {
+      "id": "prop",
+      "dom": "pf",
+      "nom": "Proportionnalité",
+      "objectifs": [
+        {
+          "id": "prop-1",
+          "texte": "Reconnaître une situation de proportionnalité"
+        },
+        {
+          "id": "prop-2",
+          "texte": "Utiliser un coefficient de proportionnalité"
+        },
+        {
+          "id": "prop-3",
+          "texte": "Calculer avec des pourcentages"
+        },
+        {
+          "id": "prop-4",
+          "texte": "Utiliser tableaux et graphiques"
+        },
+        {
+          "id": "prop-5",
+          "texte": "Partager selon un ratio"
+        }
+      ]
+    },
+    {
+      "id": "fon",
+      "dom": "pf",
+      "nom": "Fonctions",
+      "objectifs": [
+        {
+          "id": "fon-1",
+          "texte": "Introduire « en fonction de »"
+        },
+        {
+          "id": "fon-2",
+          "texte": "Produire et lire tableaux de valeurs et graphiques"
+        },
+        {
+          "id": "fon-3",
+          "texte": "Traduire une dépendance par une formule"
+        },
+        {
+          "id": "fon-4",
+          "texte": "Caractériser graphiquement la proportionnalité"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Pensée informatique",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Séquencer des instructions simples"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Identifier entrées et sorties"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Traduire des formules en programme par blocs"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Prévoir le résultat d'un programme"
+        },
+        {
+          "id": "inf-5",
+          "texte": "Utiliser une boucle simple et des instructions conditionnelles"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "op-1",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Critères de divisibilité par 2, 5 et 10",
+      "verifie": false
+    },
+    {
+      "id": "op-2",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Division euclidienne : quotient et reste",
+      "verifie": false
+    },
+    {
+      "id": "op-3",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Factorisation par les tables de multiplication",
+      "verifie": false
+    },
+    {
+      "id": "op-4",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Produits simples avec des décimaux",
+      "verifie": false
+    },
+    {
+      "id": "op-5",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Multiplier ou diviser par 10, 100, 1 000",
+      "verifie": false
+    },
+    {
+      "id": "op-6",
+      "dom": "nc",
+      "theme": "Opérations",
+      "label": "Additions et soustractions de décimaux",
+      "verifie": false
+    },
+    {
+      "id": "rel-1",
+      "dom": "nc",
+      "theme": "Nombres relatifs",
+      "label": "Opérations sur des décimaux à une ou deux décimales",
+      "verifie": false
+    },
+    {
+      "id": "rel-2",
+      "dom": "nc",
+      "theme": "Nombres relatifs",
+      "label": "Compléter des additions ou multiplications à trou",
+      "verifie": false
+    },
+    {
+      "id": "rel-3",
+      "dom": "nc",
+      "theme": "Nombres relatifs",
+      "label": "Opposés et sommes de relatifs",
+      "verifie": false
+    },
+    {
+      "id": "rel-4",
+      "dom": "nc",
+      "theme": "Nombres relatifs",
+      "label": "Multiplication comme addition répétée",
+      "verifie": false
+    },
+    {
+      "id": "rat-1",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Écriture décimale des fractions simples",
+      "verifie": false
+    },
+    {
+      "id": "rat-2",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Nombre quotient",
+      "verifie": false
+    },
+    {
+      "id": "rat-3",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Lecture de l'abscisse d'un point sur une droite graduée",
+      "verifie": false
+    },
+    {
+      "id": "rat-4",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Fractions égales, comparaison, partie entière",
+      "verifie": false
+    },
+    {
+      "id": "rat-5",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Addition, soustraction, multiplication et division de fractions",
+      "verifie": false
+    },
+    {
+      "id": "rat-6",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Fraction d'un nombre, pourcentages (1 %, 10 %, 50 %)",
+      "verifie": false
+    },
+    {
+      "id": "rat-7",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Écritures multiples d'un même nombre (fraction, décimal, pourcentage)",
+      "verifie": false
+    },
+    {
+      "id": "pui-1",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Carrés parfaits de 0 à 12",
+      "verifie": false
+    },
+    {
+      "id": "pui-2",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Puissances simples (2², 2³, 10², 10³)",
+      "verifie": false
+    },
+    {
+      "id": "pui-3",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Puissance comme multiplication répétée",
+      "verifie": false
+    },
+    {
+      "id": "pui-4",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Produits de puissances de même exposant",
+      "verifie": false
+    },
+    {
+      "id": "pui-5",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Unités d'aires et de volumes",
+      "verifie": false
+    },
+    {
+      "id": "rac-1",
+      "dom": "nc",
+      "theme": "Racine carrée",
+      "label": "Carrés des entiers de 0 à 12",
+      "verifie": false
+    },
+    {
+      "id": "mul-1",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Factorisation en nombres premiers",
+      "verifie": false
+    },
+    {
+      "id": "mul-2",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Simplification de fractions",
+      "verifie": false
+    },
+    {
+      "id": "mul-3",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Dénominateur commun",
+      "verifie": false
+    },
+    {
+      "id": "mul-4",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Critères de divisibilité par 2, 3, 5, 9",
+      "verifie": false
+    },
+    {
+      "id": "cl-1",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Suites de motifs",
+      "verifie": false
+    },
+    {
+      "id": "cl-2",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Équations simples (ax = c, x + b = c, ax + b = c)",
+      "verifie": false
+    },
+    {
+      "id": "cl-3",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Écritures simplifiées (3x, x², 3x × 2x)",
+      "verifie": false
+    },
+    {
+      "id": "cl-4",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Double, triple, moitié, carré, successeur, prédécesseur",
+      "verifie": false
+    },
+    {
+      "id": "cl-5",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Valeur d'expressions numériques et littérales",
+      "verifie": false
+    },
+    {
+      "id": "cl-6",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Nature d'une expression, développement et factorisation simples",
+      "verifie": false
+    },
+    {
+      "id": "cl-7",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Expression générique des nombres pairs et impairs",
+      "verifie": false
+    },
+    {
+      "id": "cl-8",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Opposé d'une expression",
+      "verifie": false
+    },
+    {
+      "id": "rep-1",
+      "dom": "eg",
+      "theme": "Repérage",
+      "label": "Placer et repérer des décimaux et relatifs sur une droite graduée",
+      "verifie": false
+    },
+    {
+      "id": "rep-2",
+      "dom": "eg",
+      "theme": "Repérage",
+      "label": "Lire et placer des coordonnées dans un repère orthogonal",
+      "verifie": false
+    },
+    {
+      "id": "esp-1",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Vues d'empilements de cubes, dénombrement de cubes",
+      "verifie": false
+    },
+    {
+      "id": "esp-2",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Reconnaissance de solides et de patrons",
+      "verifie": false
+    },
+    {
+      "id": "esp-3",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Volumes (cube, pavé, prisme, cylindre, pyramide, cône)",
+      "verifie": false
+    },
+    {
+      "id": "esp-4",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Aires de figures usuelles",
+      "verifie": false
+    },
+    {
+      "id": "ang-1",
+      "dom": "eg",
+      "theme": "Angles",
+      "label": "Types d'angles et angles particuliers",
+      "verifie": false
+    },
+    {
+      "id": "ang-2",
+      "dom": "eg",
+      "theme": "Angles",
+      "label": "Mesures des angles remarquables de l'équerre",
+      "verifie": false
+    },
+    {
+      "id": "ang-3",
+      "dom": "eg",
+      "theme": "Angles",
+      "label": "Bissectrice",
+      "verifie": false
+    },
+    {
+      "id": "tri-1",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Triangles isocèle, équilatéral, rectangle",
+      "verifie": false
+    },
+    {
+      "id": "tri-2",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Somme des angles d'un triangle",
+      "verifie": false
+    },
+    {
+      "id": "tri-3",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Médiatrice, cercle circonscrit, droites remarquables",
+      "verifie": false
+    },
+    {
+      "id": "tri-4",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Égalité de Pythagore",
+      "verifie": false
+    },
+    {
+      "id": "tri-5",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Droite des milieux",
+      "verifie": false
+    },
+    {
+      "id": "par-1",
+      "dom": "eg",
+      "theme": "Parallélogrammes",
+      "label": "Reconnaissance de quadrilatères particuliers",
+      "verifie": false
+    },
+    {
+      "id": "par-2",
+      "dom": "eg",
+      "theme": "Parallélogrammes",
+      "label": "Propriétés des diagonales",
+      "verifie": false
+    },
+    {
+      "id": "tra-1",
+      "dom": "eg",
+      "theme": "Transformations",
+      "label": "Symétrie axiale et demi-tour",
+      "verifie": false
+    },
+    {
+      "id": "tra-2",
+      "dom": "eg",
+      "theme": "Transformations",
+      "label": "Construction d'images et de symétriques de points et de figures",
+      "verifie": false
+    },
+    {
+      "id": "sta-1",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Moyenne, médiane, étendue",
+      "verifie": false
+    },
+    {
+      "id": "sta-2",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Effectif manquant, fréquence simple",
+      "verifie": false
+    },
+    {
+      "id": "pro-1",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Échelle de probabilité (impossible, certain, pile ou face, dé, tirage)",
+      "verifie": false
+    },
+    {
+      "id": "pro-2",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Écriture des probabilités (fraction, décimal, pourcentage)",
+      "verifie": false
+    },
+    {
+      "id": "prop-1",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Reconnaître une situation de proportionnalité",
+      "verifie": false
+    },
+    {
+      "id": "prop-2",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Linéarité et retour à l'unité",
+      "verifie": false
+    },
+    {
+      "id": "prop-3",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Pourcentages d'une quantité",
+      "verifie": false
+    },
+    {
+      "id": "prop-4",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Partages selon un ratio",
+      "verifie": false
+    },
+    {
+      "id": "prop-5",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Échelles",
+      "verifie": false
+    },
+    {
+      "id": "prop-6",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Augmentations et diminutions en pourcentage",
+      "verifie": false
+    }
+  ],
+  "groupes": [],
+  "demonstrations": [
+    {
+      "id": "d-tri-1",
+      "theme": "tri",
+      "texte": "Somme des angles d'un triangle"
+    },
+    {
+      "id": "d-cl-1",
+      "theme": "cl",
+      "texte": "Démonstration par le calcul littéral, contre-exemples"
+    }
+  ]
+}

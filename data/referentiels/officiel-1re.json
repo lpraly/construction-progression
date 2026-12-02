@@ -1,0 +1,14 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-1re",
+  "nom": "Programme de mathématiques de 1re",
+  "niveau": "1re",
+  "annee": "",
+  "statut": "à extraire",
+  "note": "Référentiel à construire : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
+  "sources": [],
+  "themes": [],
+  "automatismes": [],
+  "groupes": [],
+  "demonstrations": []
+}

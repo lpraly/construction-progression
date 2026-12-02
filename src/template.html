@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de progression annuelle</title>
+<meta name="description" content="Outil pour concevoir une progression annuelle de mathématiques : séquences, fils rouges, automatismes selon RETA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*INLINE_CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="titlebox">
+      <input id="meta-titre" type="text" data-in="meta" data-k="titre" aria-label="Titre de la progression">
+      <div class="small mute" id="subtitle"></div>
+    </div>
+    <div class="ctrl">
+      <label for="niveau">Classe
+        <select id="niveau" data-in="niveau" aria-label="Classe"></select></label>
+      <label for="meta-weeks">Semaines de cours
+        <input id="meta-weeks" type="number" min="10" max="40" data-in="weeks" data-re="1"></label>
+    </div>
+  </div>
+  <div id="banner"></div>
+  <div id="stats" class="stats"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <main id="app"></main>
+  <footer class="foot small mute">Atelier de progression annuelle · version du __BUILD_DATE__ · les référentiels fournis sont des aides à relire, le texte officiel fait foi.</footer>
+  <input type="file" id="importfile" accept=".json,application/json" hidden>
+  <input type="file" id="importpack" accept=".json,application/json" hidden>
+</div>
+<script id="etat-embarque" type="application/json" data-app></script>
+<script data-app>
+/*INLINE_DATA*/
+</script>
+<script data-app>
+/*INLINE_JS*/
+</script>
+</body>
+</html>
