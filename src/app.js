@@ -56,7 +56,20 @@ function cleanPack(o){
       objectifs:arr(t&&t.objectifs,80).map(x=>({id:s(x&&x.id,50)||uid('o'),texte:s(x&&x.texte,400)}))})),
     automatismes:arr(o.automatismes,600).map(a=>({id:s(a&&a.id,50)||uid('a'),dom:DOMIDS.includes(a&&a.dom)?a.dom:'nc',theme:s(a&&a.theme,120),label:s(a&&a.label,200),verifie:!(a&&a.verifie===false)})),
     groupes:arr(o.groupes,100).map(g=>({id:s(g&&g.id,50)||uid('g'),nom:s(g&&g.nom,120),automatismes:arr(g&&g.automatismes,200).map(x=>s(x,50))})),
-    demonstrations:arr(o.demonstrations,400).map(d=>({id:s(d&&d.id,50)||uid('d'),theme:s(d&&d.theme,40),texte:s(d&&d.texte,400)}))
+    demonstrations:arr(o.demonstrations,400).map(d=>({id:s(d&&d.id,50)||uid('d'),theme:s(d&&d.theme,40),texte:s(d&&d.texte,400)})),
+    proposition:cleanProp(o.proposition)
+  };
+}
+/* Proposition par défaut : une progression de départ que le pack peut fournir (facultatif). */
+function cleanProp(q){
+  if(!q||typeof q!=='object'||!Array.isArray(q.sequences)||!q.sequences.length)return null;
+  const s=(v,n)=>String(v==null?'':v).slice(0,n||400),arr=(v,n)=>Array.isArray(v)?v.slice(0,n||100):[];
+  return {
+    note:s(q.note,400),
+    sequences:arr(q.sequences,80).map(x=>({id:s(x&&x.id,40)||uid('q'),titre:s(x&&x.titre,150),themes:arr(x&&x.themes,10).map(y=>s(y,40)),semaines:clamp(parseInt(x&&x.semaines,10)||1,1,20),
+      competences:arr(x&&x.competences,6).filter(c=>COMP.includes(c)),evaluation:EVALS.includes(x&&x.evaluation)?x.evaluation:'',prerequis:arr(x&&x.prerequis,10).map(y=>s(y,40)),reprise:s(x&&x.reprise,40)})),
+    fils:arr(q.fils,10).map(f=>({nom:s(f&&f.nom,150),desc:s(f&&f.desc,300),themes:arr(f&&f.themes,10).map(y=>s(y,40)),chaque:clamp(parseInt(f&&f.chaque,10)||3,1,12),debut:clamp(parseInt(f&&f.debut,10)||1,1,40)})),
+    automatismes:arr(q.automatismes,200).map(a=>({id:s(a&&a.id,50),seq:s(a&&a.seq,40)}))
   };
 }
 const OFF={};
@@ -64,7 +77,7 @@ const OFF={};
 
 /* ============ État ============ */
 let S=null,tab='seq',sel=null,DL=null,editPack=null,EMBED=false;
-function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{}};}
+function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{},origine:null};}
 function mkSeq(o){return Object.assign({id:uid('s'),titre:'Nouvelle séquence',dom:'nc',themes:[],objs:[],objectif:'',weeks:2,comp:[],activites:'',props:'',prereq:[],prereqTxt:'',evalType:'Quiz / test court',eval:'',reprise:null},o||{});}
 function normLevel(v){
   const d=newLevel(),a=x=>Array.isArray(x)?x:[];
@@ -75,9 +88,10 @@ function normLevel(v){
   d.auto=a(v.auto).map(x=>({id:x.id||uid('a'),label:String(x.label||''),dom:DOMIDS.includes(x.dom)?x.dom:'nc',theme:String(x.theme||''),seq:x.seq||null,intro:x.intro||null,cells:x.cells&&typeof x.cells==='object'?x.cells:{}}));
   d.src=Object.assign(d.src,v.src&&typeof v.src==='object'?v.src:{});
   d.cache=v.cache&&typeof v.cache==='object'?v.cache:{};
+  d.origine=['vierge','proposition','proposition-auto','perso'].includes(v.origine)?v.origine:null;
   return d;
 }
-function emptyState(){return {v:2,titre:'Ma progression de mathématiques',niveau:S?S.niveau:'5e',scope:'an',example:false,packs:[],levels:{}};}
+function emptyState(){return {v:2,titre:'Ma progression de mathématiques',niveau:S?S.niveau:'5e',scope:'an',packs:[],levels:{}};}
 function migrate(o){
   if(!o||typeof o!=='object')return null;
   let st;
@@ -85,14 +99,16 @@ function migrate(o){
     const v=newLevel();v.weeks=(o.meta&&o.meta.weeks)||36;
     v.seqs=o.seqs.map(s=>{s=Object.assign({},s);s.objs=(s.objs||[]).map(k=>{const m=/^(\w+):(\d+)$/.exec(k);return m?`${m[1]}-${(+m[2])+1}`:k;});return s;});
     v.fils=o.fils||[];v.auto=o.auto||[];
-    st={v:2,titre:(o.meta&&o.meta.titre)||'',niveau:'5e',scope:'an',example:!!o.example,packs:[],levels:{'5e':v}};
+    v.origine=o.example?'proposition':null;
+    st={v:2,titre:(o.meta&&o.meta.titre)||'',niveau:'5e',scope:'an',packs:[],levels:{'5e':v}};
   }else if(o.v===2&&o.levels&&typeof o.levels==='object')st=o;
   else return null;
   st.packs=(Array.isArray(st.packs)?st.packs:[]).map(cleanPack);
   st.niveau=LEVELS.includes(st.niveau)?st.niveau:'5e';
   st.scope=SCOPES.some(x=>x.id===st.scope)?st.scope:'an';
   st.titre=String(st.titre||'Ma progression de mathématiques').slice(0,150);
-  st.example=!!st.example;
+  if(st.example&&st.levels['5e']&&!st.levels['5e'].origine)st.levels['5e'].origine='proposition';
+  delete st.example;
   const lv2={};
   LEVELS.forEach(L=>{if(st.levels[L]){const v=normLevel(st.levels[L]);TYPES.forEach(t=>{if(v.src[t.id]!=='officiel'&&!st.packs.some(p=>p.id===v.src[t.id]))v.src[t.id]='officiel';});lv2[L]=v;}});
   st.levels=lv2;
@@ -132,52 +148,54 @@ function themeInfo(L,id){
 }
 function countOf(p,type){if(!p)return 0;return type==='objectifs'?p.themes.reduce((a,t)=>a+t.objectifs.length,0):(p[type]||[]).length;}
 
-/* ============ Exemple de 5e ============ */
+/* ============ Proposition par défaut ============ */
 function every(k,start,n){const a=[];for(let w=start;w<=n;w+=k)a.push(w);return a;}
-function seed5e(){
-  const v=newLevel(),off=OFF['5e'];
-  const th=id=>off&&off.themes.find(t=>t.id===id);
-  const defs=[
-   ['op','Opérations et priorités',['op'],2,['Calculer','Modéliser']],
-   ['rel','Nombres relatifs : addition et soustraction',['rel'],3,['Calculer','Représenter','Raisonner']],
-   ['sym','Symétrie centrale',['tra'],2,['Représenter','Raisonner','Chercher']],
-   ['rat','Fractions : comparer, additionner, soustraire',['rat'],3,['Calculer','Modéliser','Communiquer']],
-   ['cl1','Calcul littéral : formules et substitution',['cl'],2,['Calculer','Modéliser','Communiquer']],
-   ['tri','Triangles : construction et propriétés',['tri'],3,['Chercher','Raisonner','Représenter']],
-   ['sta','Statistiques',['sta'],2,['Modéliser','Représenter','Communiquer']],
-   ['prop','Proportionnalité et pourcentages',['prop'],3,['Modéliser','Calculer','Représenter']],
-   ['ang','Angles et parallélisme',['ang'],2,['Raisonner','Chercher','Communiquer']],
-   ['par','Parallélogrammes',['par'],3,['Chercher','Raisonner','Représenter']],
-   ['pui','Puissances',['pui'],1,['Calculer']],
-   ['cl2','Calcul littéral : développer, factoriser, équations',['cl'],3,['Calculer','Raisonner','Chercher']],
-   ['esp','Prismes, cylindres et volumes',['esp'],2,['Représenter','Calculer','Modéliser']],
-   ['pro','Probabilités',['pro'],2,['Modéliser','Chercher','Communiquer']],
-   ['fon','Fonctions',['fon'],2,['Modéliser','Représenter','Communiquer']],
-   ['rel2','Nombres relatifs : reprise et problèmes',['rel'],1,['Calculer','Modéliser']]
-  ];
-  v.seqs=defs.map(d=>{
-    d[2].forEach(id=>{const t=th(id);if(t)v.cache[id]={nom:t.nom,dom:t.dom};});
-    const t0=th(d[2][0]);
-    return mkSeq({id:'s_'+d[0],titre:d[1],themes:d[2],dom:t0?t0.dom:'nc',weeks:d[3],comp:d[4],evalType:d[3]>=3?'Évaluation sommative':'Quiz / test court'});
-  });
-  const g=k=>v.seqs.find(s=>s.id==='s_'+k);
-  g('rel2').reprise=g('rel').id;g('rel2').prereq=[g('rel').id];
-  g('cl2').prereq=[g('cl1').id];g('prop').prereq=[g('rat').id];g('fon').prereq=[g('prop').id,g('cl1').id];g('par').prereq=[g('ang').id,g('sym').id];
-  v.fils=[
-   {id:uid('f'),nom:'Pensée informatique (Scratch)',desc:'Un court programme par séquence, en lien avec la notion étudiée',color:FILCOL[0],themes:['inf'],weeks:every(3,2,36)},
-   {id:uid('f'),nom:'Démonstration et contre-exemples',desc:'Un petit raisonnement rédigé toutes les trois semaines',color:FILCOL[1],themes:[],weeks:every(3,3,36)},
-   {id:uid('f'),nom:'Repérage : droite graduée et repère',desc:'Retour régulier sur la lecture de coordonnées',color:FILCOL[2],themes:['rep'],weeks:every(4,1,36)}
-  ];
-  v.fils.forEach(f=>f.themes.forEach(id=>{const t=th(id);if(t)v.cache[id]={nom:t.nom,dom:t.dom};}));
-  const bank=off?off.automatismes:[];
-  const picks=[['Multiplier ou diviser par 10','op'],['Division euclidienne','op'],['Opposés et sommes','rel'],['Placer et repérer','rel'],['Fractions égales','rat'],['Carrés parfaits','pui'],["Valeur d'expressions",'cl1'],['Somme des angles','tri'],['Moyenne, médiane','sta'],['Reconnaître une situation','prop'],["Pourcentages d'une",'prop'],['Équations simples','cl2'],['Symétrie axiale','sym'],['Reconnaissance de quadrilatères','par']];
-  picks.forEach(([pre,sk])=>{const b=bank.find(x=>x.label.startsWith(pre));if(b)v.auto.push({id:uid('a'),label:b.label,dom:b.dom,theme:b.theme,seq:g(sk).id,intro:null,cells:{}});});
+const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+/* Construit la progression de départ d'une classe : celle que fournit le pack des thèmes, sinon une proposition générée
+   (un thème par séquence, domaines alternés, durée selon le nombre d'objectifs). Renvoie null sans thèmes. */
+function buildProposition(L){
+  const cur=lv(L),pk=packFor(L,'objectifs'),th=pk?pk.themes:[],bank=autosOf(L);
+  const v=newLevel();v.weeks=cur.weeks;v.src=Object.assign({},cur.src);
+  const known=id=>th.find(x=>x.id===id);
+  const remember=ids=>ids.forEach(id=>{const t0=known(id);if(t0)v.cache[id]={nom:t0.nom,dom:t0.dom};});
+  const prop=pk&&pk.proposition;
+  if(prop){
+    const idm={};
+    prop.sequences.forEach(d=>{
+      const ids=d.themes.filter(known),t0=known(ids[0]);remember(ids);
+      const s=mkSeq({titre:d.titre,themes:ids,dom:t0?t0.dom:'nc',weeks:d.semaines,comp:d.competences,evalType:d.evaluation||(d.semaines>=3?'Évaluation sommative':'Quiz / test court')});
+      idm[d.id]=s;v.seqs.push(s);
+    });
+    prop.sequences.forEach(d=>{
+      const s=idm[d.id];s.prereq=d.prerequis.map(x=>idm[x]&&idm[x].id).filter(Boolean);
+      if(d.reprise&&idm[d.reprise]){s.reprise=idm[d.reprise].id;if(!s.prereq.includes(s.reprise))s.prereq.push(s.reprise);}
+    });
+    prop.fils.forEach((f,i)=>{const ids=f.themes.filter(known);remember(ids);v.fils.push({id:uid('f'),nom:f.nom,desc:f.desc,color:FILCOL[i%FILCOL.length],themes:ids,weeks:every(f.chaque,f.debut,v.weeks)});});
+    prop.automatismes.forEach(x=>{const b=bank.find(a=>a.id===x.id),s=idm[x.seq];if(b)v.auto.push({id:uid('a'),label:b.label,dom:b.dom,theme:b.theme||'',seq:s?s.id:null,intro:null,cells:{}});});
+    v.origine='proposition';
+  }else if(th.length){
+    const seqTh=th.filter(t0=>t0.dom!=='pi'),piTh=th.filter(t0=>t0.dom==='pi');
+    const byDom=DOMIDS.map(d=>seqTh.filter(t0=>t0.dom===d)).filter(a=>a.length),order=[];
+    for(let i=0;order.length<seqTh.length;i++)byDom.forEach(a=>{if(a[i])order.push(a[i]);});
+    const usable=Math.max(1,v.weeks-Math.round(v.weeks*0.08));
+    const wt=t0=>Math.max(1,t0.objectifs.length),wsum=order.reduce((a,t0)=>a+wt(t0),0)||1;
+    const dur=order.map(t0=>clamp(Math.round(wt(t0)/wsum*usable),1,4));
+    let tot=dur.reduce((a,b)=>a+b,0);
+    while(tot>v.weeks&&Math.max(...dur)>1){const i=dur.indexOf(Math.max(...dur));dur[i]--;tot--;}
+    order.forEach((t0,i)=>{remember([t0.id]);v.seqs.push(mkSeq({titre:t0.nom,themes:[t0.id],dom:t0.dom,weeks:dur[i],evalType:dur[i]>=3?'Évaluation sommative':'Quiz / test court'}));});
+    piTh.forEach((t0,i)=>{remember([t0.id]);v.fils.push({id:uid('f'),nom:t0.nom,desc:'Repris régulièrement, hors séquence dédiée',color:FILCOL[i%FILCOL.length],themes:[t0.id],weeks:every(3,2,v.weeks)});});
+    const used=new Set();
+    v.seqs.forEach(s=>{const nm=norm(themeInfo(L,s.themes[0]).nom);bank.filter(b=>norm(b.theme)===nm&&!used.has(b.label)).slice(0,2).forEach(b=>{used.add(b.label);v.auto.push({id:uid('a'),label:b.label,dom:b.dom,theme:b.theme||'',seq:s.id,intro:null,cells:{}});});});
+    v.origine='proposition-auto';
+  }else return null;
   planAllOn(v);
   return v;
 }
+function proposalInfo(L){const p=buildProposition(L);return p?{n:p.seqs.length,fils:p.fils.length,auto:p.auto.length,curated:p.origine==='proposition'}:null;}
+function applyProposition(L){const p=buildProposition(L);if(!p)return false;S.levels[L]=p;return true;}
 function seedState(){
-  S=emptyState();S.niveau='5e';S.titre='Progression de mathématiques, classe de 5e';S.example=true;
-  S.levels['5e']=seed5e();
+  S=emptyState();S.niveau='5e';S.titre='Ma progression de mathématiques';
+  applyProposition('5e');
   return S;
 }
 
@@ -217,7 +235,10 @@ function renderHead(){
   $('subtitle').textContent=`Programme de mathématiques, ${LEVEL_NAME[L]}. `+(off&&off.themes.length?`Référentiel chargé (${off.statut||'sans statut'}).`:'Pas encore de référentiel officiel pour cette classe : voir l’onglet Ressources.')+' Chapitre, unité et séquence désignent ici la même chose.';
   let b='';
   if(EMBED)b+=`<div class="banner"><span>Version enregistrée de cette progression. Vos modifications ne sont pas conservées automatiquement : utilisez l’onglet Exporter pour enregistrer à nouveau.</span></div>`;
-  if(S.example&&L==='5e'&&v.seqs.length)b+=`<div class="banner"><span>Cet exemple de progression de 5e est modifiable : changez, supprimez ou déplacez ce que vous voulez.</span><button class="btn sm" data-act="blank">Partir de zéro</button></div>`;
+  if((v.origine==='proposition'||v.origine==='proposition-auto')&&v.seqs.length){
+    const pn=packFor(L,'objectifs'),note=v.origine==='proposition'?'Proposition par défaut de la classe de '+LEVEL_NAME[L]+(pn&&pn.proposition&&pn.proposition.note?'. '+pn.proposition.note:' : un point de départ, sans valeur officielle.'):'Proposition générée à partir du référentiel : un thème par séquence, domaines alternés, durées selon le nombre d’objectifs. Un point de départ à retravailler.';
+    b+=`<div class="banner"><span>${e(note)} Modifiez, supprimez ou déplacez ce que vous voulez.</span><button class="btn sm" data-act="blank">Partir de zéro</button><button class="btn sm" data-act="banner-ok">Compris</button></div>`;
+  }
   $('banner').innerHTML=b;
   const th=themesOf(L),cov=coverage(L),cv=th.filter(t=>cov.has(t.id)).length,over=total>W;
   $('stats').innerHTML=`
@@ -262,7 +283,17 @@ function rSeq(){
   const left=`<div><div class="toolbar" style="margin-top:0"><button class="btn pri" data-act="add-seq">+ Nouvelle séquence</button></div>
    <ul class="list" id="seqlist">${list||'<li class="empty">Aucune séquence pour la classe de '+e(LEVEL_NAME[L])+'. Ajoutez-en une, ou cliquez sur un thème ci-dessous.</li>'}</ul>
    ${unc.length?`<div class="panel" style="margin-top:14px;padding:12px"><h3>Pas encore abordés</h3><p class="small mute" style="margin:4px 0 8px">Cliquez sur un thème pour créer sa séquence.</p><div class="chips">${unc.map(t=>`<button class="chip" style="--c:var(--d-${t.dom})" data-act="add-theme" data-v="${e(t.id)}">${e(t.nom)}</button>`).join('')}</div></div>`:''}</div>`;
-  return `<div class="split">${left}${s?editor(s):`<div class="panel"><p>Ajoutez une séquence pour commencer.</p>${th.length?'':'<p class="mute small">Aucun référentiel n’est chargé pour cette classe : les séquences restent libres. Vous pouvez charger ou créer un référentiel dans '+goRes+'.</p>'}</div>`}</div>`;
+  const start=(!v.seqs.length&&v.origine!=='vierge')?startPanel(L):'';
+  return `${start}<div class="split">${left}${s?editor(s):`<div class="panel"><p>Ajoutez une séquence pour commencer.</p>${th.length?'':'<p class="mute small">Aucun référentiel n’est chargé pour cette classe : les séquences restent libres. Vous pouvez charger ou créer un référentiel dans '+goRes+'.</p>'}</div>`}</div>`;
+}
+function startPanel(L){
+  const pi=proposalInfo(L),nm=LEVEL_NAME[L];
+  return `<div class="panel" style="margin-bottom:16px"><h3>Comment démarrer la classe de ${e(nm)} ?</h3>
+   <div class="srcgrid">
+    <div class="srccard"><h3>Page vierge</h3><p class="small mute" style="margin:0">Vous construisez votre progression séquence par séquence, avec les thèmes du référentiel comme repères.</p><div><button class="btn" data-act="start-blank">Commencer à vide</button></div></div>
+    <div class="srccard"><h3>Proposition par défaut</h3>${pi?`<p class="small mute" style="margin:0">${pi.curated?'Une progression préparée pour cette classe':'Une progression générée à partir du référentiel (un thème par séquence, domaines alternés)'} : ${pi.n} séquence${pi.n>1?'s':''}, ${pi.fils} fil${pi.fils>1?'s':''} rouge${pi.fils>1?'s':''}, ${pi.auto} automatisme${pi.auto>1?'s':''}. Modifiable à volonté.</p><div><button class="btn pri" data-act="start-prop">Charger la proposition</button></div>`
+      :`<p class="small mute" style="margin:0">Pas de proposition possible pour l’instant : aucun thème n’est chargé pour la classe de ${e(nm)}. Chargez un référentiel ou un pack dans ${goRes}.</p><div><button class="btn" disabled>Charger la proposition</button></div>`}</div>
+   </div></div>`;
 }
 function editor(s){
   const L=S.niveau,v=V(),prior=v.seqs.filter(q=>q.id!==s.id),th=themesOf(L);
@@ -545,7 +576,7 @@ function rExport(){
    <p class="small mute">${EMBED?'Cette page est une version enregistrée : rien n’est gardé automatiquement.':'Votre travail est aussi gardé automatiquement dans ce navigateur, sur cet ordinateur.'} Pour le conserver ailleurs ou changer d’ordinateur, utilisez la page autonome ou la sauvegarde.</p>
    <h3 style="margin-top:16px">Aperçu du tableau, classe de ${e(LEVEL_NAME[L])}</h3>
    <div class="tbl" style="margin-top:8px"><table class="t"><thead><tr>${H.map((h,i)=>`<th>${e(i>=2&&i<8?h.slice(0,4)+'.':h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i>=2&&i<8?'c':''}">${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-   <div class="toolbar" style="margin-top:16px"><button class="btn danger" data-act="arm" data-next="level">Vider la classe de ${e(LEVEL_NAME[L])}</button><button class="btn danger" data-act="arm" data-next="all">Tout effacer (classes et packs)</button><button class="btn danger" data-act="arm" data-next="example">Recharger l’exemple de 5e</button></div>`;
+   <div class="toolbar" style="margin-top:16px"><button class="btn danger" data-act="arm" data-next="level">Vider la classe de ${e(LEVEL_NAME[L])}</button>${proposalInfo(L)?`<button class="btn danger" data-act="arm" data-next="proposal">Repartir de la proposition par défaut de ${e(LEVEL_NAME[L])}</button>`:''}<button class="btn danger" data-act="arm" data-next="all">Tout effacer (classes et packs)</button></div>`;
 }
 
 /* ============ Actions ============ */
@@ -640,13 +671,16 @@ const A={
  'exp-json':()=>saveFile('progression-sauvegarde.json',JSON.stringify(S,null,1),'application/json','Sauvegarde'),
  'exp-json-copy':()=>copyText(JSON.stringify(S),'Sauvegarde'),
  'exp-import':()=>$('importfile').click(),
- blank:()=>{S.levels['5e']=newLevel();S.example=false;sel=null;tab='seq';render();say('Classe de 5e vidée. Ajoutez votre première séquence.');},
+ blank:()=>{const o=V();S.levels[S.niveau]=Object.assign(newLevel(),{weeks:o.weeks,src:o.src,origine:'vierge'});sel=null;tab='seq';render();say('Page vierge. Ajoutez votre première séquence.');},
+ 'banner-ok':()=>{V().origine='perso';render();},
+ 'start-blank':()=>{V().origine='vierge';render();},
+ 'start-prop':()=>{if(applyProposition(S.niveau)){sel=null;render();say('Proposition chargée. Elle est entièrement modifiable.');}else say('Aucune proposition possible : aucun thème n’est chargé pour cette classe.');},
  arm:t=>{
    if(t.classList.contains('armed')){
      const n=t.dataset.next;
-     if(n==='level'){S.levels[S.niveau]=newLevel();sel=null;S.example=false;say('Classe vidée.');}
+     if(n==='level'){A.blank();say('Classe vidée.');return;}
      else if(n==='all'){const nv=S.niveau;S=emptyState();S.niveau=nv;sel=null;editPack=null;say('Tout est effacé.');}
-     else if(n==='example'){S=seedState();sel=null;tab='seq';say('Exemple rechargé.');}
+     else if(n==='proposal'){if(applyProposition(S.niveau)){sel=null;tab='seq';say('Proposition par défaut rechargée.');}}
      else if(n==='pk-del'){const id=t.dataset.id;S.packs=S.packs.filter(p=>p.id!==id);LEVELS.forEach(L=>{if(S.levels[L])TYPES.forEach(x=>{if(S.levels[L].src[x.id]===id)S.levels[L].src[x.id]='officiel';});});if(editPack===id)editPack=null;say('Pack supprimé.');}
      render();
    }else{t.classList.add('armed');t.textContent='Confirmer';setTimeout(()=>{if(t.isConnected)render();},4000);}

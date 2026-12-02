@@ -27,6 +27,15 @@ L'onglet **Exporter** propose trois sorties :
 
 Le navigateur garde aussi automatiquement le travail en cours, sur l'ordinateur utilisé.
 
+## Démarrer une classe
+
+Chaque classe (de la 6e à la Terminale) se construit séparément. Au premier accès, deux choix :
+
+- **Page vierge** ;
+- **Proposition par défaut** : celle que fournit le référentiel de la classe ; à défaut, une proposition générée à partir des thèmes (un thème par séquence, domaines alternés). Elle reste modifiable. Elle n'est possible que si la classe a des thèmes, c'est-à-dire un référentiel ou un pack.
+
+On peut repartir de la proposition ou vider la classe depuis l'onglet Exporter.
+
 ## Sources officielles et ressources
 
 Les thèmes, objectifs, automatismes et démonstrations proposés viennent de **packs**. Le pack officiel d'une classe se trouve dans `data/referentiels/officiel-<classe>.json`. L'onglet **Ressources** permet, pour chaque type de ressource, de choisir une autre source, de dupliquer un pack pour le modifier (regrouper des automatismes, ajouter des démonstrations), d'importer un pack (fichier ou adresse `https://`) et de l'exporter.

@@ -52,6 +52,30 @@ export function validatePack(p, label) {
     if (!d.texte) err(`démonstration ${d.id} sans texte`);
     if (d.theme && !themeIds.has(d.theme)) err(`démonstration ${d.id} : thème inconnu « ${d.theme} »`);
   }
+  if (p.proposition) {
+    const q = p.proposition;
+    if (!Array.isArray(q.sequences) || !q.sequences.length) err('proposition.sequences doit être un tableau non vide');
+    else {
+      const seqIds = uniq(q.sequences, 'séquence de la proposition');
+      for (const s of q.sequences) {
+        if (!s.titre) err(`proposition : séquence ${s.id} sans titre`);
+        if (!(s.semaines >= 1 && s.semaines <= 20)) err(`proposition : séquence ${s.id} : semaines doit être entre 1 et 20`);
+        for (const t of s.themes || []) if (!themeIds.has(t)) err(`proposition : séquence ${s.id} : thème inconnu « ${t} »`);
+        for (const r of [...(s.prerequis || []), ...(s.reprise ? [s.reprise] : [])])
+          if (!seqIds.has(r)) err(`proposition : séquence ${s.id} : référence inconnue « ${r} »`);
+      }
+      for (const f of q.fils || []) {
+        if (!f.nom) err('proposition : fil rouge sans nom');
+        for (const t of f.themes || []) if (!themeIds.has(t)) err(`proposition : fil « ${f.nom} » : thème inconnu « ${t} »`);
+      }
+      for (const a of q.automatismes || []) {
+        if (!autoIds.has(a.id)) err(`proposition : automatisme inconnu « ${a.id} »`);
+        if (a.seq && !seqIds.has(a.seq)) err(`proposition : automatisme ${a.id} : séquence inconnue « ${a.seq} »`);
+      }
+      const total = q.sequences.reduce((n, s) => n + s.semaines, 0);
+      if (total > 40) err(`proposition : ${total} semaines au total (maximum 40)`);
+    }
+  }
   return errs;
 }
 
@@ -81,6 +105,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { packs, errs } = loadReferentiels();
   if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   for (const p of packs)
-    console.log(`${p.niveau.padEnd(4)} ${p.statut.padEnd(20)} ${p.themes.length} thèmes, ${p.automatismes.length} automatismes, ${p.demonstrations.length} démonstrations`);
+    console.log(`${p.niveau.padEnd(4)} ${p.statut.padEnd(20)} ${p.themes.length} thèmes, ${p.automatismes.length} automatismes, ${p.demonstrations.length} démonstrations, proposition : ${p.proposition ? p.proposition.sequences.length + ' séquences' : p.themes.length ? 'générée à partir des thèmes' : 'impossible (aucun thème)'}`);
   console.log('Référentiels valides.');
 }

@@ -25,7 +25,11 @@ Points de contrôle avant de passer le statut à `relu` :
 - vérifier 10 éléments au hasard contre le texte source ;
 - relire les reformulations : le sens doit rester celui du programme.
 
-## 4. Intégrer
+## 4. Proposer une progression par défaut (facultatif)
+
+Une fois les thèmes et les automatismes relus, on peut ajouter un champ `proposition` (voir `docs/FORMAT.md`) : une répartition annuelle de départ, avec fils rouges et automatismes rattachés aux séquences. Sans ce champ, l'outil génère une proposition simple à partir des thèmes. Une proposition n'a aucune valeur officielle : le dire dans son champ `note`.
+
+## 5. Intégrer
 
 1. Écrire le fichier `data/referentiels/officiel-<classe>.json` (le nom du fichier est l'id du pack).
 2. `node tools/validate.mjs` doit répondre « Référentiels valides ».

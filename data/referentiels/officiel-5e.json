@@ -841,5 +841,314 @@
       "theme": "cl",
       "texte": "Démonstration par le calcul littéral, contre-exemples"
     }
-  ]
+  ],
+  "proposition": {
+    "note": "Proposition de départ pour une année de 36 semaines, sans valeur officielle : elle sert d'exemple à retravailler.",
+    "sequences": [
+      {
+        "id": "op",
+        "titre": "Opérations et priorités",
+        "themes": [
+          "op"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Calculer",
+          "Modéliser"
+        ]
+      },
+      {
+        "id": "rel",
+        "titre": "Nombres relatifs : addition et soustraction",
+        "themes": [
+          "rel"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Représenter",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "sym",
+        "titre": "Symétrie centrale",
+        "themes": [
+          "tra"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Chercher"
+        ]
+      },
+      {
+        "id": "rat",
+        "titre": "Fractions : comparer, additionner, soustraire",
+        "themes": [
+          "rat"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Modéliser",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "cl1",
+        "titre": "Calcul littéral : formules et substitution",
+        "themes": [
+          "cl"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Calculer",
+          "Modéliser",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "tri",
+        "titre": "Triangles : construction et propriétés",
+        "themes": [
+          "tri"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Chercher",
+          "Raisonner",
+          "Représenter"
+        ]
+      },
+      {
+        "id": "sta",
+        "titre": "Statistiques",
+        "themes": [
+          "sta"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "prop",
+        "titre": "Proportionnalité et pourcentages",
+        "themes": [
+          "prop"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Représenter"
+        ],
+        "prerequis": [
+          "rat"
+        ]
+      },
+      {
+        "id": "ang",
+        "titre": "Angles et parallélisme",
+        "themes": [
+          "ang"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Raisonner",
+          "Chercher",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "par",
+        "titre": "Parallélogrammes",
+        "themes": [
+          "par"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Chercher",
+          "Raisonner",
+          "Représenter"
+        ],
+        "prerequis": [
+          "ang",
+          "sym"
+        ]
+      },
+      {
+        "id": "pui",
+        "titre": "Puissances",
+        "themes": [
+          "pui"
+        ],
+        "semaines": 1,
+        "competences": [
+          "Calculer"
+        ]
+      },
+      {
+        "id": "cl2",
+        "titre": "Calcul littéral : développer, factoriser, équations",
+        "themes": [
+          "cl"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Raisonner",
+          "Chercher"
+        ],
+        "prerequis": [
+          "cl1"
+        ]
+      },
+      {
+        "id": "esp",
+        "titre": "Prismes, cylindres et volumes",
+        "themes": [
+          "esp"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Modéliser"
+        ]
+      },
+      {
+        "id": "pro",
+        "titre": "Probabilités",
+        "themes": [
+          "pro"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Modéliser",
+          "Chercher",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "fon",
+        "titre": "Fonctions",
+        "themes": [
+          "fon"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Communiquer"
+        ],
+        "prerequis": [
+          "prop",
+          "cl1"
+        ]
+      },
+      {
+        "id": "rel2",
+        "titre": "Nombres relatifs : reprise et problèmes",
+        "themes": [
+          "rel"
+        ],
+        "semaines": 1,
+        "competences": [
+          "Calculer",
+          "Modéliser"
+        ],
+        "reprise": "rel"
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Pensée informatique (Scratch)",
+        "desc": "Un court programme par séquence, en lien avec la notion étudiée",
+        "themes": [
+          "inf"
+        ],
+        "chaque": 3,
+        "debut": 2
+      },
+      {
+        "nom": "Démonstration et contre-exemples",
+        "desc": "Un petit raisonnement rédigé toutes les trois semaines",
+        "themes": [],
+        "chaque": 3,
+        "debut": 3
+      },
+      {
+        "nom": "Repérage : droite graduée et repère",
+        "desc": "Retour régulier sur la lecture de coordonnées",
+        "themes": [
+          "rep"
+        ],
+        "chaque": 4,
+        "debut": 1
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "op-5",
+        "seq": "op"
+      },
+      {
+        "id": "op-2",
+        "seq": "op"
+      },
+      {
+        "id": "rel-3",
+        "seq": "rel"
+      },
+      {
+        "id": "rep-1",
+        "seq": "rel"
+      },
+      {
+        "id": "rat-4",
+        "seq": "rat"
+      },
+      {
+        "id": "pui-1",
+        "seq": "pui"
+      },
+      {
+        "id": "cl-5",
+        "seq": "cl1"
+      },
+      {
+        "id": "tri-2",
+        "seq": "tri"
+      },
+      {
+        "id": "sta-1",
+        "seq": "sta"
+      },
+      {
+        "id": "prop-1",
+        "seq": "prop"
+      },
+      {
+        "id": "prop-3",
+        "seq": "prop"
+      },
+      {
+        "id": "cl-2",
+        "seq": "cl2"
+      },
+      {
+        "id": "tra-1",
+        "seq": "sym"
+      },
+      {
+        "id": "par-1",
+        "seq": "par"
+      }
+    ]
+  }
 }

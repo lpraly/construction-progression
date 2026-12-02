@@ -26,9 +26,28 @@ Un pack est un fichier JSON. Les référentiels officiels (`data/referentiels/of
   ],
   "demonstrations": [
     { "id": "d-tri-1", "theme": "tri", "texte": "Somme des angles d'un triangle" }
-  ]
+  ],
+  "proposition": {
+    "note": "Proposition de départ, sans valeur officielle.",
+    "sequences": [
+      { "id": "rel", "titre": "Nombres relatifs", "themes": ["rel"], "semaines": 3, "competences": ["Calculer", "Raisonner"] },
+      { "id": "rel2", "titre": "Nombres relatifs : reprise", "themes": ["rel"], "semaines": 1, "reprise": "rel" }
+    ],
+    "fils": [ { "nom": "Démonstration", "desc": "Un raisonnement rédigé", "themes": [], "chaque": 3, "debut": 3 } ],
+    "automatismes": [ { "id": "rel-3", "seq": "rel" } ]
+  }
 }
 ```
+
+## Proposition par défaut (facultative)
+
+Chaque classe propose de démarrer **à vide** ou **depuis une proposition**.
+
+- Si le pack des thèmes contient `proposition`, c'est elle qui est chargée : une liste de séquences dans l'ordre de l'année, des fils rouges (`chaque` : toutes les N semaines à partir de la semaine `debut`) et des automatismes rattachés à une séquence.
+- Sinon, l'outil en **génère une** à partir des thèmes : un thème par séquence, domaines alternés pour éviter les blocs, durée selon le nombre d'objectifs (1 à 4 semaines), les thèmes de domaine `pi` en fil rouge, et les automatismes dont `theme` porte le même nom qu'un thème.
+- Sans aucun thème, aucune proposition n'est possible.
+
+Dans la proposition, `id` désigne une séquence **de la proposition** (pas un identifiant de l'application) ; `prerequis` et `reprise` y font référence. Les semaines cumulées ne doivent pas dépasser 40.
 
 ## Champs
 
