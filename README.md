@@ -44,8 +44,10 @@ Les thèmes, objectifs, automatismes et démonstrations proposés viennent de **
 
 | Classe | Statut |
 |---|---|
-| 5e | extrait des documents de l'académie de Bordeaux, **à relire** |
-| 6e, 4e, 3e, Seconde, Première, Terminale | **à extraire** (gabarits vides) |
+| 6e | extrait du programme de cycle 3, **à relire** |
+| 5e, 4e, 3e | extraits du programme de cycle 4 et du tableau des automatismes par classe, **à relire** |
+| Seconde | extrait du programme de seconde GT, **à relire** |
+| Première, Terminale | **à extraire** (gabarits vides) |
 
 Le texte officiel fait foi. Voir `docs/EXTRACTION.md` pour constituer ou mettre à jour un référentiel, et `docs/FORMAT.md` pour le format.
 
