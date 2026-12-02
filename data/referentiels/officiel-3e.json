@@ -3,12 +3,531 @@
   "id": "officiel-3e",
   "nom": "Programme de mathématiques de 3e",
   "niveau": "3e",
-  "annee": "",
-  "statut": "à extraire",
-  "note": "Référentiel à construire : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
-  "sources": [],
-  "themes": [],
-  "automatismes": [],
+  "annee": "2028-2029",
+  "statut": "extrait, à relire",
+  "note": "Extrait de l'annexe 2 du programme de cycle 4 et du tableau des automatismes par classe (documents fournis). Objectifs reformulés en abrégé, automatismes condensés avec leurs exemples clés. Les démonstrations ne reprennent que les formulations explicites du programme : à compléter avec l'équipe. Les « prolongements possibles » (mises en perspective historiques) ne sont pas repris. Ce programme s'applique à la rentrée 2028 ; d'ici là, la classe suit le programme précédent.",
+  "sources": [
+    {
+      "titre": "Annexe 2 – Programme de mathématiques pour le cycle 4",
+      "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+      "date": "2026",
+      "note": "Programme organisé par année (5e, 4e, 3e) : objectifs d'apprentissage et automatismes par thème."
+    },
+    {
+      "titre": "Tableau des automatismes du cycle 4, par classe",
+      "url": "",
+      "date": "2026",
+      "note": "Document de travail tiré de l'annexe 2, en trois colonnes (5e, 4e, 3e)."
+    }
+  ],
+  "themes": [
+    {
+      "id": "rat",
+      "dom": "nc",
+      "nom": "Nombres rationnels",
+      "objectifs": [
+        {
+          "id": "rat-1",
+          "texte": "Mettre une fraction sous forme irréductible"
+        },
+        {
+          "id": "rat-2",
+          "texte": "Résoudre des problèmes faisant appel à des fractions"
+        }
+      ]
+    },
+    {
+      "id": "pui",
+      "dom": "nc",
+      "nom": "Puissances",
+      "objectifs": [
+        {
+          "id": "pui-1",
+          "texte": "Définir les puissances d'exposant négatif"
+        },
+        {
+          "id": "pui-2",
+          "texte": "Multiplier et diviser des puissances"
+        },
+        {
+          "id": "pui-3",
+          "texte": "Déterminer la notation scientifique d'un nombre"
+        },
+        {
+          "id": "pui-4",
+          "texte": "Résoudre des problèmes, notamment avec la notation scientifique"
+        }
+      ]
+    },
+    {
+      "id": "rac",
+      "dom": "nc",
+      "nom": "Racine carrée",
+      "objectifs": [
+        {
+          "id": "rac-1",
+          "texte": "Résoudre analytiquement et graphiquement x² = a"
+        },
+        {
+          "id": "rac-2",
+          "texte": "Résoudre des problèmes utilisant la racine carrée"
+        }
+      ]
+    },
+    {
+      "id": "mul",
+      "dom": "nc",
+      "nom": "Multiples et diviseurs",
+      "objectifs": []
+    },
+    {
+      "id": "cl",
+      "dom": "nc",
+      "nom": "Calcul littéral et algébrique",
+      "objectifs": [
+        {
+          "id": "cl-1",
+          "texte": "Simplifier des produits ou rapports comportant des facteurs communs"
+        },
+        {
+          "id": "cl-2",
+          "texte": "Utiliser la double distributivité pour développer et factoriser (facteur apparent)"
+        },
+        {
+          "id": "cl-3",
+          "texte": "Résoudre analytiquement et graphiquement une inéquation du premier degré ax ≥ b"
+        },
+        {
+          "id": "cl-4",
+          "texte": "Résoudre une équation produit nul"
+        },
+        {
+          "id": "cl-5",
+          "texte": "Manipuler les trois identités remarquables pour développer et factoriser"
+        },
+        {
+          "id": "cl-6",
+          "texte": "Pratiquer un raisonnement par analyse-synthèse dans la résolution d'une équation"
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "dom": "eg",
+      "nom": "Repérage sur une droite et dans le plan",
+      "objectifs": []
+    },
+    {
+      "id": "esp",
+      "dom": "eg",
+      "nom": "Représentation de l'espace",
+      "objectifs": [
+        {
+          "id": "esp-1",
+          "texte": "Définir la boule et la sphère"
+        },
+        {
+          "id": "esp-2",
+          "texte": "Définir les grands cercles et le diamètre"
+        },
+        {
+          "id": "esp-3",
+          "texte": "Visualiser et réaliser des sections d'un pavé, d'un cylindre, d'une boule"
+        },
+        {
+          "id": "esp-4",
+          "texte": "Connaître et utiliser la formule du volume d'une boule"
+        }
+      ]
+    },
+    {
+      "id": "tri",
+      "dom": "eg",
+      "nom": "Triangles",
+      "objectifs": [
+        {
+          "id": "tri-1",
+          "texte": "Connaître et appliquer le théorème de Thalès, sa réciproque et sa contraposée (triangles emboîtés, papillon)"
+        },
+        {
+          "id": "tri-2",
+          "texte": "Connaître et utiliser cosinus, sinus et tangente dans le triangle rectangle"
+        }
+      ]
+    },
+    {
+      "id": "vec",
+      "dom": "eg",
+      "nom": "Translations et vecteurs",
+      "objectifs": [
+        {
+          "id": "vec-1",
+          "texte": "Définir et utiliser la translation (définition ponctuelle avec un parallélogramme)"
+        },
+        {
+          "id": "vec-2",
+          "texte": "Définir et utiliser vecteur, vecteurs égaux, vecteur nul, opposé d'un vecteur"
+        },
+        {
+          "id": "vec-3",
+          "texte": "Définir et utiliser la somme de deux vecteurs par enchaînement de deux translations"
+        },
+        {
+          "id": "vec-4",
+          "texte": "Découvrir et utiliser la relation de Chasles"
+        }
+      ]
+    },
+    {
+      "id": "sta",
+      "dom": "dp",
+      "nom": "Statistiques",
+      "objectifs": [
+        {
+          "id": "sta-1",
+          "texte": "Calculer des effectifs cumulés croissants"
+        },
+        {
+          "id": "sta-2",
+          "texte": "Donner quartiles et médiane d'une série (tableau d'effectifs ou diagramme en barres)"
+        },
+        {
+          "id": "sta-3",
+          "texte": "Construire et utiliser des boîtes à moustaches"
+        },
+        {
+          "id": "sta-4",
+          "texte": "Comprendre et interpréter des données statistiques"
+        },
+        {
+          "id": "sta-5",
+          "texte": "Utiliser le tableur pour calculer moyenne, médiane et étendue"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Connaître et appliquer P(A ∪ B) + P(A ∩ B) = P(A) + P(B)"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Simuler des expériences aléatoires indépendantes"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Observer la stabilisation des fréquences et faire le lien entre fréquence et probabilité"
+        }
+      ]
+    },
+    {
+      "id": "prop",
+      "dom": "pf",
+      "nom": "Proportionnalité",
+      "objectifs": [
+        {
+          "id": "prop-1",
+          "texte": "Traduire une augmentation ou une diminution en pourcentages"
+        },
+        {
+          "id": "prop-2",
+          "texte": "Relier la représentation graphique de la proportionnalité au théorème de Thalès"
+        },
+        {
+          "id": "prop-3",
+          "texte": "Connaître et utiliser les fonctions linéaires"
+        }
+      ]
+    },
+    {
+      "id": "fon",
+      "dom": "pf",
+      "nom": "Fonctions",
+      "objectifs": [
+        {
+          "id": "fon-1",
+          "texte": "Utiliser les différentes représentations d'une fonction"
+        },
+        {
+          "id": "fon-2",
+          "texte": "Connaître le vocabulaire : image, antécédents"
+        },
+        {
+          "id": "fon-3",
+          "texte": "Définir et utiliser les fonctions linéaires"
+        },
+        {
+          "id": "fon-4",
+          "texte": "Résoudre graphiquement des équations et inéquations linéaires"
+        },
+        {
+          "id": "fon-5",
+          "texte": "Relier fonctions linéaires et proportionnalité"
+        },
+        {
+          "id": "fon-6",
+          "texte": "Définir et utiliser les fonctions affines"
+        },
+        {
+          "id": "fon-7",
+          "texte": "Déterminer graphiquement les coefficients d'une fonction affine"
+        },
+        {
+          "id": "fon-8",
+          "texte": "Représenter la fonction carré"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Pensée informatique",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Approfondir la notion de variable"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Utiliser des conditions composées"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Utiliser une boucle conditionnelle"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Structurer des programmes"
+        },
+        {
+          "id": "inf-5",
+          "texte": "Écrire un programme pour atteindre un objectif ou résoudre un problème"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "rat-1",
+      "dom": "nc",
+      "theme": "Nombres rationnels",
+      "label": "Additionner, soustraire, multiplier et diviser des fractions"
+    },
+    {
+      "id": "pui-1",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Puissance comme multiplication itérée (3 × 3 × 3 × 3 = 3⁴)"
+    },
+    {
+      "id": "pui-2",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Produit de puissances d'un même nombre (exposants positifs)"
+    },
+    {
+      "id": "pui-3",
+      "dom": "nc",
+      "theme": "Puissances",
+      "label": "Produit de puissances de même exposant de deux nombres"
+    },
+    {
+      "id": "rac-1",
+      "dom": "nc",
+      "theme": "Racine carrée",
+      "label": "Carrés des entiers de 0 à 12"
+    },
+    {
+      "id": "mul-1",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Factoriser un entier positif (60 = 2² × 3 × 5)"
+    },
+    {
+      "id": "mul-2",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Simplifier une fraction (15/35 ; 63/14)"
+    },
+    {
+      "id": "mul-3",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Trouver un dénominateur commun pour additionner, soustraire ou comparer"
+    },
+    {
+      "id": "mul-4",
+      "dom": "nc",
+      "theme": "Multiples et diviseurs",
+      "label": "Critères de divisibilité par 2, 3, 5, 9"
+    },
+    {
+      "id": "cl-1",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Résoudre ax = c, x + b = c, ax + b = c"
+    },
+    {
+      "id": "cl-2",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Simplifier des expressions littérales"
+    },
+    {
+      "id": "cl-3",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Valeur d'une expression algébrique, avec ou sans puissances"
+    },
+    {
+      "id": "cl-4",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Nature d'une expression (3x + 2 est une somme, 5(x + 4) un produit)"
+    },
+    {
+      "id": "cl-5",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Développer et factoriser une expression simple"
+    },
+    {
+      "id": "cl-6",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Expression générique d'un nombre pair, impair"
+    },
+    {
+      "id": "cl-7",
+      "dom": "nc",
+      "theme": "Calcul littéral et algébrique",
+      "label": "Opposé d'une expression : −(5 − 4x) = −5 + 4x"
+    },
+    {
+      "id": "rep-1",
+      "dom": "eg",
+      "theme": "Repérage sur une droite et dans le plan",
+      "label": "Placer un point d'abscisse relative sur une droite graduée"
+    },
+    {
+      "id": "rep-2",
+      "dom": "eg",
+      "theme": "Repérage sur une droite et dans le plan",
+      "label": "Repérer un nombre relatif sur une droite graduée"
+    },
+    {
+      "id": "rep-3",
+      "dom": "eg",
+      "theme": "Repérage sur une droite et dans le plan",
+      "label": "Dans un repère orthogonal : lire et placer des coordonnées"
+    },
+    {
+      "id": "esp-1",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Reconnaître des solides (pavé, cube, prisme, cylindre, pyramide, cône)"
+    },
+    {
+      "id": "esp-2",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Volume d'une pyramide ou d'un cône"
+    },
+    {
+      "id": "esp-3",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Nature d'une face d'une pyramide en perspective cavalière"
+    },
+    {
+      "id": "esp-4",
+      "dom": "eg",
+      "theme": "Représentation de l'espace",
+      "label": "Identifier des patrons de pyramides (inscrites dans un cube…)"
+    },
+    {
+      "id": "tri-1",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Triangle rectangle et cercle circonscrit"
+    },
+    {
+      "id": "tri-2",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Écrire l'égalité de Pythagore"
+    },
+    {
+      "id": "tri-3",
+      "dom": "eg",
+      "theme": "Triangles",
+      "label": "Utiliser la droite des milieux (parallélisme, longueur, milieu)"
+    },
+    {
+      "id": "vec-1",
+      "dom": "eg",
+      "theme": "Translations et vecteurs",
+      "label": "Mobiliser symétrie axiale, demi-tour, translation"
+    },
+    {
+      "id": "sta-1",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Calculer une moyenne"
+    },
+    {
+      "id": "sta-2",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Médiane d'une série à petit nombre de valeurs"
+    },
+    {
+      "id": "sta-3",
+      "dom": "dp",
+      "theme": "Statistiques",
+      "label": "Étendue d'une série"
+    },
+    {
+      "id": "prop-1",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Partager une somme en deux parts selon un ratio"
+    },
+    {
+      "id": "prop-2",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Partager une masse en trois parts selon un ratio"
+    },
+    {
+      "id": "prop-3",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Partager proportionnellement à l'âge (20 et 30 ans)"
+    },
+    {
+      "id": "prop-4",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Calculer le pourcentage d'une quantité"
+    },
+    {
+      "id": "prop-5",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Distance réelle à partir d'une carte à l'échelle connue"
+    },
+    {
+      "id": "prop-6",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Augmentation ou diminution en pourcentage, avec ou sans coefficient multiplicateur"
+    }
+  ],
   "groupes": [],
   "demonstrations": []
 }
