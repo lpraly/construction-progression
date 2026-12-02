@@ -1,14 +1,907 @@
 {
   "schema": "progression-referentiel/1",
   "id": "officiel-2de",
-  "nom": "Programme de mathématiques de 2de",
+  "nom": "Programme de mathématiques de seconde générale et technologique",
   "niveau": "2de",
   "annee": "",
-  "statut": "à extraire",
-  "note": "Référentiel à construire : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
-  "sources": [],
-  "themes": [],
-  "automatismes": [],
+  "statut": "extrait, à relire",
+  "note": "Extrait du programme de mathématiques de seconde générale et technologique (document fourni). Les objectifs et automatismes sont reformulés en abrégé. Les démonstrations sont celles que le programme identifie explicitement ; les « approfondissements possibles », exemples d'algorithmes et éléments d'histoire ne sont pas repris. Les parties transversales (logique, algorithmique, automatismes) sont à tisser sur toute l'année.",
+  "sources": [
+    {
+      "titre": "Programme de mathématiques de la classe de seconde générale et technologique",
+      "url": "",
+      "date": "",
+      "note": "Document fourni."
+    }
+  ],
+  "themes": [
+    {
+      "id": "log",
+      "dom": "nc",
+      "nom": "Vocabulaire ensembliste et logique",
+      "objectifs": [
+        {
+          "id": "log-1",
+          "texte": "Connaître élément, sous-ensemble, ensemble vide, appartenance, inclusion, réunion, intersection, complémentaire (∅, ∈, ⊂, ∩, ∪)"
+        },
+        {
+          "id": "log-2",
+          "texte": "Connaître couple, produit cartésien, cardinal ; noter les ensembles de nombres et les intervalles"
+        },
+        {
+          "id": "log-3",
+          "texte": "Reconnaître une proposition et utiliser des variables pour en écrire"
+        },
+        {
+          "id": "log-4",
+          "texte": "Lire et écrire des propositions avec « et », « ou » ; formuler la négation de propositions simples"
+        },
+        {
+          "id": "log-5",
+          "texte": "Mobiliser un contre-exemple pour montrer qu'une proposition est fausse"
+        },
+        {
+          "id": "log-6",
+          "texte": "Formuler implication, équivalence, réciproque et contraposée, et les mobiliser dans un raisonnement simple"
+        },
+        {
+          "id": "log-7",
+          "texte": "Lire et écrire des propositions avec quantification universelle ou existentielle (∀ et ∃ hors programme)"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Algorithmique et programmation (Python)",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Choisir ou déterminer le type d'une variable (entier, flottant, chaîne, booléen)"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Écrire une affectation, une séquence d'instructions, une instruction conditionnelle"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Écrire une formule combinant des variables"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Programmer, dans des cas simples, une boucle bornée (for) et une boucle non bornée (while)"
+        },
+        {
+          "id": "inf-5",
+          "texte": "Lire, comprendre, modifier ou compléter un algorithme ou un programme plus complexe"
+        },
+        {
+          "id": "inf-6",
+          "texte": "Écrire des fonctions simples à un ou plusieurs arguments ; lire, modifier, compléter des fonctions plus complexes ; appeler une fonction"
+        },
+        {
+          "id": "inf-7",
+          "texte": "Lire une fonction renvoyant une moyenne, un écart type"
+        },
+        {
+          "id": "inf-8",
+          "texte": "Écrire des fonctions renvoyant le résultat d'une expérience aléatoire ou d'une répétition d'expériences indépendantes"
+        }
+      ]
+    },
+    {
+      "id": "ari",
+      "dom": "nc",
+      "nom": "Arithmétique",
+      "objectifs": [
+        {
+          "id": "ari-1",
+          "texte": "Connaître les notations ℕ et ℤ"
+        },
+        {
+          "id": "ari-2",
+          "texte": "Définir multiple, diviseur, nombre pair, nombre impair (a = kb)"
+        },
+        {
+          "id": "ari-3",
+          "texte": "Modéliser et résoudre des problèmes avec multiples, diviseurs, pair et impair"
+        },
+        {
+          "id": "ari-4",
+          "texte": "Présenter les fractions sous forme irréductible"
+        }
+      ]
+    },
+    {
+      "id": "ree",
+      "dom": "nc",
+      "nom": "Nombres réels",
+      "objectifs": [
+        {
+          "id": "ree-1",
+          "texte": "Connaître ℝ et la droite numérique ; lire et placer l'abscisse d'un réel"
+        },
+        {
+          "id": "ree-2",
+          "texte": "Représenter un intervalle ; décider si un réel appartient à un intervalle ; notations [a, +∞[, ]−∞, a], [a, b]"
+        },
+        {
+          "id": "ree-3",
+          "texte": "Utiliser la valeur absolue |a| : distance entre deux réels ; inéquation |x − a| ≤ r"
+        },
+        {
+          "id": "ree-4",
+          "texte": "Connaître ensembles 𝔻 (décimaux) et ℚ (rationnels) ; encadrement décimal à 10⁻ⁿ près"
+        },
+        {
+          "id": "ree-5",
+          "texte": "Connaître les nombres irrationnels (√2, π)"
+        },
+        {
+          "id": "ree-6",
+          "texte": "Arrondir avec un nombre adapté de chiffres significatifs"
+        }
+      ]
+    },
+    {
+      "id": "cl",
+      "dom": "nc",
+      "nom": "Algèbre",
+      "objectifs": [
+        {
+          "id": "cl-1",
+          "texte": "Calculer avec puissances entières relatives, racines carrées (√a² = |a|), écritures fractionnaires"
+        },
+        {
+          "id": "cl-2",
+          "texte": "Calculer sur des expressions algébriques simples, notamment fractionnaires"
+        },
+        {
+          "id": "cl-3",
+          "texte": "Isoler une variable dans une relation (U = RI, d = vt, S = πr², V = abc, V = πr²h ; ax + by = c)"
+        },
+        {
+          "id": "cl-4",
+          "texte": "Choisir la forme adaptée (factorisée, développée réduite) pour résoudre un problème"
+        },
+        {
+          "id": "cl-5",
+          "texte": "Sommer des inégalités ; multiplier une inégalité par un réel positif ou négatif"
+        },
+        {
+          "id": "cl-6",
+          "texte": "Comparer deux quantités par différence ou par rapport ; interpréter en variation additive ou multiplicative"
+        },
+        {
+          "id": "cl-7",
+          "texte": "Résoudre ax + b = 0, ax + b > 0, ax + b = cx + d, ax + b ≥ cx + d et x² = a ; modéliser par une inéquation"
+        },
+        {
+          "id": "cl-8",
+          "texte": "Résoudre une équation produit nul A(x)B(x) = 0"
+        },
+        {
+          "id": "cl-9",
+          "texte": "Étudier le signe de A(x)B(x) et A(x)/B(x)"
+        },
+        {
+          "id": "cl-10",
+          "texte": "Résoudre l'équation quotient A(x)/B(x) = k en tenant compte de l'ensemble de définition"
+        }
+      ]
+    },
+    {
+      "id": "vec",
+      "dom": "eg",
+      "nom": "Vecteurs et problèmes de géométrie",
+      "objectifs": [
+        {
+          "id": "vec-1",
+          "texte": "Égalité de vecteurs, vecteur nul, représentants d'un vecteur"
+        },
+        {
+          "id": "vec-2",
+          "texte": "Produit d'un vecteur par un réel ; colinéarité"
+        },
+        {
+          "id": "vec-3",
+          "texte": "Décomposer un vecteur comme combinaison de deux vecteurs non colinéaires"
+        },
+        {
+          "id": "vec-4",
+          "texte": "Base orthonormée ; coordonnées et norme d'un vecteur ; coordonnées de AB à partir de A et B"
+        },
+        {
+          "id": "vec-5",
+          "texte": "Représenter la somme de deux vecteurs ; calculer les coordonnées d'une somme et d'un produit par un réel"
+        },
+        {
+          "id": "vec-6",
+          "texte": "Calculer une distance et les coordonnées du milieu d'un segment ; caractérisation vectorielle du milieu"
+        },
+        {
+          "id": "vec-7",
+          "texte": "Déterminant de deux vecteurs : critère de colinéarité ; alignement et parallélisme"
+        },
+        {
+          "id": "vec-8",
+          "texte": "Résoudre des problèmes par des méthodes variées (vectorielles, repérées ou non, géométriques)"
+        }
+      ]
+    },
+    {
+      "id": "dro",
+      "dom": "eg",
+      "nom": "Droites du plan",
+      "objectifs": [
+        {
+          "id": "dro-1",
+          "texte": "Utiliser un vecteur directeur d'une droite"
+        },
+        {
+          "id": "dro-2",
+          "texte": "Connaître équation cartésienne, équation réduite et pente d'une droite"
+        },
+        {
+          "id": "dro-3",
+          "texte": "Déterminer une équation de droite (deux points, point et vecteur directeur, point et pente)"
+        },
+        {
+          "id": "dro-4",
+          "texte": "Déterminer pente ou vecteur directeur à partir d'une équation ou d'un graphique ; tracer une droite"
+        },
+        {
+          "id": "dro-5",
+          "texte": "Établir que trois points sont alignés ou non"
+        },
+        {
+          "id": "dro-6",
+          "texte": "Déterminer si deux droites sont parallèles ou sécantes ; trouver leur point d'intersection"
+        }
+      ]
+    },
+    {
+      "id": "fon",
+      "dom": "pf",
+      "nom": "Représentation algébrique et graphique des fonctions",
+      "objectifs": [
+        {
+          "id": "fon-1",
+          "texte": "Définir une fonction à valeurs réelles sur un intervalle ou une réunion d'intervalles ; chercher un ensemble de définition"
+        },
+        {
+          "id": "fon-2",
+          "texte": "Exploiter l'équation y = f(x) d'une courbe : appartenance, calcul de coordonnées"
+        },
+        {
+          "id": "fon-3",
+          "texte": "Modéliser par des fonctions des situations des mathématiques, d'autres disciplines ou de la vie courante"
+        },
+        {
+          "id": "fon-4",
+          "texte": "Connaître les fonctions valeur absolue, carré, inverse : définitions et courbes"
+        },
+        {
+          "id": "fon-5",
+          "texte": "Résoudre f(x) = k ou f(x) < k par méthode graphique, algébrique ou logicielle"
+        },
+        {
+          "id": "fon-6",
+          "texte": "Étudier le signe d'une fonction affine et des fonctions de référence ; tableau de signes d'un produit ou quotient"
+        },
+        {
+          "id": "fon-7",
+          "texte": "Résoudre f(x) = g(x) ou f(x) < g(x) graphiquement ou avec un outil numérique"
+        }
+      ]
+    },
+    {
+      "id": "var",
+      "dom": "pf",
+      "nom": "Variations et extrémums d'une fonction",
+      "objectifs": [
+        {
+          "id": "var-1",
+          "texte": "Connaître croissance, décroissance, monotonie ; tableau de variations"
+        },
+        {
+          "id": "var-2",
+          "texte": "Déterminer maximum et minimum sur un intervalle"
+        },
+        {
+          "id": "var-3",
+          "texte": "Interpréter m (taux d'accroissement) et p (ordonnée à l'origine) dans f(x) = mx + p"
+        },
+        {
+          "id": "var-4",
+          "texte": "Relier représentation graphique et tableau de variations"
+        },
+        {
+          "id": "var-5",
+          "texte": "Pour une fonction affine, relier variations, signe et droite représentative"
+        },
+        {
+          "id": "var-6",
+          "texte": "Étudier signe et variations des fonctions valeur absolue et carré"
+        },
+        {
+          "id": "var-7",
+          "texte": "Comparer f(a) et f(b) pour une fonction de référence"
+        },
+        {
+          "id": "var-8",
+          "texte": "Traiter des problèmes d'optimisation"
+        }
+      ]
+    },
+    {
+      "id": "sta",
+      "dom": "dp",
+      "nom": "Information chiffrée et statistique descriptive",
+      "objectifs": [
+        {
+          "id": "sta-1",
+          "texte": "Exploiter la relation entre effectifs, proportions et pourcentages ; pourcentage de pourcentage"
+        },
+        {
+          "id": "sta-2",
+          "texte": "Distinguer proportion et évolution (variation absolue, coefficient multiplicateur, taux d'évolution)"
+        },
+        {
+          "id": "sta-3",
+          "texte": "Calculer un taux d'évolution global à partir d'évolutions successives ; un taux réciproque"
+        },
+        {
+          "id": "sta-4",
+          "texte": "Connaître la linéarité de la moyenne"
+        },
+        {
+          "id": "sta-5",
+          "texte": "Calculer et interpréter l'écart type ; effet de l'ajout ou de la suppression d'une valeur sur moyenne et médiane"
+        },
+        {
+          "id": "sta-6",
+          "texte": "Regrouper en classes de même amplitude : histogramme, polygone des fréquences cumulées"
+        },
+        {
+          "id": "sta-7",
+          "texte": "Calculer une moyenne pondérée par classes ; déterminer la classe médiane et estimer la médiane"
+        },
+        {
+          "id": "sta-8",
+          "texte": "Décrire les différences entre deux séries (moyenne-écart type, médiane-écart interquartile)"
+        }
+      ]
+    },
+    {
+      "id": "crs",
+      "dom": "dp",
+      "nom": "Croisement de deux variables qualitatives",
+      "objectifs": [
+        {
+          "id": "crs-1",
+          "texte": "Utiliser un tableau croisé d'effectifs"
+        },
+        {
+          "id": "crs-2",
+          "texte": "Calculer des fréquences conditionnelles et marginales"
+        },
+        {
+          "id": "crs-3",
+          "texte": "Compléter un tableau croisé par des raisonnements sur les effectifs ou des fréquences conditionnelles"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Connaître la version vulgarisée de la loi des grands nombres ; l'observer par simulation (Python, tableur)"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Savoir qu'une loi de probabilité est une hypothèse de modèle qui ne se démontre pas"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Définir la probabilité conditionnelle P_A(B)"
+        },
+        {
+          "id": "pro-4",
+          "texte": "Construire un arbre pondéré ou un tableau à partir d'une situation"
+        },
+        {
+          "id": "pro-5",
+          "texte": "Calculer des probabilités conditionnelles depuis un tableau croisé ou un arbre"
+        },
+        {
+          "id": "pro-6",
+          "texte": "Interpréter les pondérations des branches ; lien avec la multiplication des probabilités le long d'un chemin"
+        },
+        {
+          "id": "pro-7",
+          "texte": "Distinguer P_A(B) et P_B(A) (faux positifs, sensibilité, spécificité)"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "cl-1",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Comparer deux nombres par leur différence ou, s'ils sont strictement positifs, par leur quotient"
+    },
+    {
+      "id": "cl-2",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Opérations et comparaisons entre fractions simples"
+    },
+    {
+      "id": "cl-3",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Opérations sur les puissances"
+    },
+    {
+      "id": "cl-4",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Passer d'une écriture à une autre (décimale, fractionnaire, pourcentage)"
+    },
+    {
+      "id": "cl-5",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Estimer un ordre de grandeur ; s'assurer de la vraisemblance d'un résultat"
+    },
+    {
+      "id": "cl-6",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Conversions d'unités : longueurs, aires, volumes, contenances, durées, vitesses, masses"
+    },
+    {
+      "id": "cl-7",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Calcul littéral élémentaire : −(a + b) = −a − b ; −(a − b) = b − a ; règles sur les expressions multiplicatives et les quotients"
+    },
+    {
+      "id": "cl-8",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Développer, factoriser, réduire : (a + b)², (a − b)², (a + b)(a − b) ; ax² + bx ; ax + bx"
+    },
+    {
+      "id": "cl-9",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Résoudre x² = a, ax + b = cx + d, a/x = b, ou une inéquation du premier degré"
+    },
+    {
+      "id": "cl-10",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Isoler une variable dans une égalité à plusieurs variables"
+    },
+    {
+      "id": "cl-11",
+      "dom": "nc",
+      "theme": "Algèbre",
+      "label": "Appliquer numériquement une formule (notamment des autres disciplines)"
+    },
+    {
+      "id": "sta-1",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Calculer, appliquer, exprimer une proportion (décimale, fraction, pourcentage)"
+    },
+    {
+      "id": "sta-2",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Utiliser une proportion pour trouver une partie ou le tout"
+    },
+    {
+      "id": "sta-3",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Passer de « augmenter de 5 % » à « multiplier par 1,05 » (et de « diminuer de 5 % » à « multiplier par 0,95 »)"
+    },
+    {
+      "id": "sta-4",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Lire et commenter des graphiques (barres, circulaire, semi-circulaire, courbe, nuage de points)"
+    },
+    {
+      "id": "sta-5",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Calculer et interpréter moyenne, médiane, quartiles selon la présentation de la série"
+    },
+    {
+      "id": "sta-6",
+      "dom": "dp",
+      "theme": "Information chiffrée et statistique descriptive",
+      "label": "Comparer des distributions à l'aide de boîtes à moustaches"
+    },
+    {
+      "id": "fon-1",
+      "dom": "pf",
+      "theme": "Représentation algébrique et graphique des fonctions",
+      "label": "Déterminer graphiquement des images et des antécédents"
+    },
+    {
+      "id": "fon-2",
+      "dom": "pf",
+      "theme": "Représentation algébrique et graphique des fonctions",
+      "label": "Exploiter une équation de courbe (appartenance d'un point, calcul de coordonnées)"
+    },
+    {
+      "id": "fon-3",
+      "dom": "pf",
+      "theme": "Représentation algébrique et graphique des fonctions",
+      "label": "Reconnaître une fonction linéaire ou affine ; sa représentation est une droite"
+    },
+    {
+      "id": "vec-1",
+      "dom": "eg",
+      "theme": "Vecteurs et problèmes de géométrie",
+      "label": "Sur une droite graduée, repérer ou placer un point d'abscisse relative ; lire et placer des coordonnées dans un repère"
+    },
+    {
+      "id": "vec-2",
+      "dom": "eg",
+      "theme": "Vecteurs et problèmes de géométrie",
+      "label": "Calculer périmètres (polygone, cercle), aires (rectangle, triangle, disque) et volumes (pavé, prisme, cylindre, pyramide, cône, boule)"
+    },
+    {
+      "id": "vec-3",
+      "dom": "eg",
+      "theme": "Vecteurs et problèmes de géométrie",
+      "label": "Application simple des théorèmes de Pythagore et de Thalès"
+    },
+    {
+      "id": "vec-4",
+      "dom": "eg",
+      "theme": "Vecteurs et problèmes de géométrie",
+      "label": "Utiliser cosinus, sinus et tangente dans le triangle rectangle"
+    },
+    {
+      "id": "pro-1",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Savoir qu'une probabilité est un nombre entre 0 et 1"
+    },
+    {
+      "id": "pro-2",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Calculer la probabilité de l'évènement contraire"
+    },
+    {
+      "id": "pro-3",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Calculer la probabilité d'un évènement comme somme des probabilités de ses issues"
+    },
+    {
+      "id": "pro-4",
+      "dom": "dp",
+      "theme": "Probabilités",
+      "label": "Utiliser P(A) = Card(A)/Card(Ω) en situation d'équiprobabilité"
+    }
+  ],
   "groupes": [],
-  "demonstrations": []
+  "demonstrations": [
+    {
+      "id": "d-ari-1",
+      "theme": "ari",
+      "texte": "Pour une valeur numérique de a, la somme de deux multiples de a est un multiple de a"
+    },
+    {
+      "id": "d-ari-2",
+      "theme": "ari",
+      "texte": "Le carré d'un nombre impair est impair"
+    },
+    {
+      "id": "d-ree-3",
+      "theme": "ree",
+      "texte": "Le nombre rationnel 1/3 n'est pas décimal"
+    },
+    {
+      "id": "d-ree-4",
+      "theme": "ree",
+      "texte": "Le nombre réel √2 est irrationnel"
+    },
+    {
+      "id": "d-cl-5",
+      "theme": "cl",
+      "texte": "Pour tous réels positifs a et b, √(ab) = √a × √b"
+    },
+    {
+      "id": "d-vec-6",
+      "theme": "vec",
+      "texte": "Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant et proportionnalité des coordonnées"
+    },
+    {
+      "id": "d-dro-7",
+      "theme": "dro",
+      "texte": "Établir la forme générale d'une équation de droite à l'aide du déterminant"
+    },
+    {
+      "id": "d-var-8",
+      "theme": "var",
+      "texte": "Variations des fonctions affines"
+    },
+    {
+      "id": "d-var-9",
+      "theme": "var",
+      "texte": "Position relative des courbes y = x et y = x² pour x ≥ 0"
+    },
+    {
+      "id": "d-var-10",
+      "theme": "var",
+      "texte": "Variations des fonctions carré et inverse"
+    }
+  ],
+  "proposition": {
+    "note": "Proposition de départ pour une année de 34 semaines, sans valeur officielle : un exemple à retravailler. Logique, algorithmique et automatismes sont traités en fils rouges.",
+    "sequences": [
+      {
+        "id": "cl1",
+        "titre": "Calcul numérique et algébrique, équations",
+        "themes": [
+          "cl"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Modéliser",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "ari",
+        "titre": "Arithmétique",
+        "themes": [
+          "ari"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Raisonner",
+          "Calculer",
+          "Chercher"
+        ]
+      },
+      {
+        "id": "ree",
+        "titre": "Nombres réels, intervalles, valeur absolue",
+        "themes": [
+          "ree"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "fon",
+        "titre": "Fonctions : représentations et résolutions",
+        "themes": [
+          "fon"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Calculer"
+        ],
+        "prerequis": [
+          "cl1"
+        ]
+      },
+      {
+        "id": "sta",
+        "titre": "Proportions, évolutions et statistique descriptive",
+        "themes": [
+          "sta"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "vec",
+        "titre": "Vecteurs et géométrie repérée",
+        "themes": [
+          "vec"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "dro",
+        "titre": "Droites du plan",
+        "themes": [
+          "dro"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "vec"
+        ]
+      },
+      {
+        "id": "var",
+        "titre": "Variations et extrémums",
+        "themes": [
+          "var"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Chercher"
+        ],
+        "prerequis": [
+          "fon"
+        ]
+      },
+      {
+        "id": "cl2",
+        "titre": "Inéquations et signe d'un produit ou d'un quotient",
+        "themes": [
+          "cl"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Raisonner",
+          "Modéliser"
+        ],
+        "prerequis": [
+          "cl1",
+          "var"
+        ]
+      },
+      {
+        "id": "crs",
+        "titre": "Tableaux croisés",
+        "themes": [
+          "crs"
+        ],
+        "semaines": 1,
+        "competences": [
+          "Modéliser",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "pro",
+        "titre": "Probabilités conditionnelles et arbres",
+        "themes": [
+          "pro"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Raisonner",
+          "Communiquer"
+        ],
+        "prerequis": [
+          "crs"
+        ]
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Algorithmique et Python",
+        "desc": "Un court programme en lien avec la notion étudiée",
+        "themes": [
+          "inf"
+        ],
+        "chaque": 3,
+        "debut": 2
+      },
+      {
+        "nom": "Logique et raisonnement",
+        "desc": "Contre-exemple, réciproque, contraposée, rédaction de preuves",
+        "themes": [
+          "log"
+        ],
+        "chaque": 3,
+        "debut": 1
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "cl-1",
+        "seq": "cl1"
+      },
+      {
+        "id": "cl-3",
+        "seq": "cl1"
+      },
+      {
+        "id": "cl-8",
+        "seq": "cl1"
+      },
+      {
+        "id": "cl-9",
+        "seq": "cl1"
+      },
+      {
+        "id": "cl-2",
+        "seq": "ari"
+      },
+      {
+        "id": "cl-4",
+        "seq": "ree"
+      },
+      {
+        "id": "cl-6",
+        "seq": "sta"
+      },
+      {
+        "id": "fon-1",
+        "seq": "fon"
+      },
+      {
+        "id": "fon-3",
+        "seq": "fon"
+      },
+      {
+        "id": "sta-1",
+        "seq": "sta"
+      },
+      {
+        "id": "sta-3",
+        "seq": "sta"
+      },
+      {
+        "id": "vec-1",
+        "seq": "vec"
+      },
+      {
+        "id": "vec-3",
+        "seq": "vec"
+      },
+      {
+        "id": "sta-5",
+        "seq": "sta"
+      },
+      {
+        "id": "fon-2",
+        "seq": "var"
+      },
+      {
+        "id": "cl-7",
+        "seq": "cl2"
+      },
+      {
+        "id": "pro-3",
+        "seq": "pro"
+      }
+    ]
+  }
 }
