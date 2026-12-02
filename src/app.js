@@ -365,10 +365,10 @@ function rAuto(){
   const sets=groupsOf(L).map(g=>`<option value="g:${e(g.id)}">Regroupement : ${e(g.nom)} (${g.automatismes.length})</option>`).join('')+Object.keys(byKey).map(k=>{const [d,t]=k.split('|');return t?`<option value="t:${e(k)}">Thème : ${e(t)} (${byKey[k].length})</option>`:'';}).join('');
   let g=`<div class="grid" style="--n:${n};--lab:330px">${weekHead(n)}${bandRow(n)}`;
   v.auto.forEach(a=>{
-    g+=`<div class="lab"><i class="dotc" style="--c:var(--d-${a.dom})"></i><span class="ln" title="${e(a.label)}">${e(a.label)}</span>
+    g+=`<div class="lab" data-arow="${a.id}"><span class="grip" draggable="true" data-autograb data-id="${a.id}" title="Glisser pour changer l’ordre" aria-hidden="true">⋮⋮</span><i class="dotc" style="--c:var(--d-${a.dom})"></i><span class="ln" title="${e(a.label)}">${e(a.label)}</span>
       <select data-in="auto" data-id="${a.id}" data-k="seq" data-re="plan" aria-label="Séquence d’introduction"><option value="">Semaine libre</option>${v.seqs.map(s=>`<option value="${s.id}" ${a.seq===s.id?'selected':''}>${e((s.titre).slice(0,28))}</option>`).join('')}</select>
-      <button class="x" data-act="auto-plan" data-id="${a.id}" title="Replanifier selon le schéma RETA" aria-label="Replanifier">↻</button><button class="x" data-act="auto-del" data-id="${a.id}" title="Retirer" aria-label="Retirer">×</button></div>`;
-    for(let w=1;w<=n;w++){const m=a.cells[w];g+=`<button class="cell ${m?'m-'+m:''}" style="--c:var(--d-${a.dom})" data-act="auto-cell" data-id="${a.id}" data-w="${w}" aria-label="${e(a.label)} semaine ${w}${m?' : '+MARK[m]:''}" title="${m?MARK[m]:''}">${m||''}</button>`;}
+      <button class="x" data-act="auto-up" data-id="${a.id}" title="Monter" aria-label="Monter">↑</button><button class="x" data-act="auto-down" data-id="${a.id}" title="Descendre" aria-label="Descendre">↓</button><button class="x" data-act="auto-plan" data-id="${a.id}" title="Replanifier selon le schéma RETA" aria-label="Replanifier">↻</button><button class="x" data-act="auto-del" data-id="${a.id}" title="Retirer" aria-label="Retirer">×</button></div>`;
+    for(let w=1;w<=n;w++){const m=a.cells[w];g+=`<button class="cell ${m?'m-'+m:''}" style="--c:var(--d-${a.dom})" data-arow="${a.id}" data-act="auto-cell" data-id="${a.id}" data-w="${w}" aria-label="${e(a.label)} semaine ${w}${m?' : '+MARK[m]:''}" title="${m?MARK[m]:''}">${m||''}</button>`;}
   });
   g+=`<div class="lab"><b>Charge de la semaine</b></div>`;
   for(let w=1;w<=n;w++){const c=Ld.c[w];g+=`<div class="ld ${c===0?'lo':c>CAP?'hi':'ok'}" title="${c} automatisme${c>1?'s':''}">${c}</div>`;}
@@ -636,6 +636,8 @@ const A={
    items.forEach(b=>{if(used.has(b.label))return;const a={id:uid('a'),label:b.label,dom:b.dom,theme:b.theme||'',seq:null,intro:1,cells:{}};v.auto.push(a);planOneOn(v,a);n++;});
    render();say(n?n+' automatisme'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+'.':'Tout est déjà dans la grille.');},
  'auto-add-custom':()=>{const l=$('customLab').value.trim();if(!l)return;const v=V(),a={id:uid('a'),label:l,dom:$('customDom').value,theme:'',seq:null,intro:1,cells:{}};v.auto.push(a);planOneOn(v,a);render();},
+ 'auto-up':t=>{moveAuto(t.dataset.id,-1);},
+ 'auto-down':t=>{moveAuto(t.dataset.id,1);},
  'auto-del':t=>{const v=V();v.auto=v.auto.filter(a=>a.id!==t.dataset.id);render();},
  'auto-plan':t=>{planOneOn(V(),V().auto.find(a=>a.id===t.dataset.id));render();say('Automatisme replanifié.');},
  'auto-planall':()=>{planAllOn(V());render();say('Tous les automatismes sont replanifiés selon RETA.');},
@@ -716,7 +718,14 @@ document.addEventListener('input',ev=>{
   save();
 });
 /* Glisser-déposer des séquences */
-let dragId=null;
+function moveAuto(id,d){const a=V().auto,i=a.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=a.length)return;const [x]=a.splice(i,1);a.splice(j,0,x);render();}
+let dragId=null,dragAuto=null;
+function markAuto(id,cls){document.querySelectorAll('[data-arow="'+id+'"]').forEach(x=>x.classList.add(cls));}
+function clearAuto(){document.querySelectorAll('.arow-before,.arow-after,.arow-drag').forEach(x=>x.classList.remove('arow-before','arow-after','arow-drag'));}
+document.addEventListener('dragstart',ev=>{const g=ev.target.closest&&ev.target.closest('[data-autograb]');if(!g)return;dragAuto=g.dataset.id;ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',dragAuto);}catch(x){}markAuto(dragAuto,'arow-drag');});
+document.addEventListener('dragover',ev=>{if(!dragAuto)return;const el=ev.target.closest('[data-arow]');if(!el)return;ev.preventDefault();clearAuto();markAuto(dragAuto,'arow-drag');const id=el.dataset.arow;if(id===dragAuto)return;const r=el.getBoundingClientRect();markAuto(id,ev.clientY>r.top+r.height/2?'arow-after':'arow-before');});
+document.addEventListener('drop',ev=>{if(!dragAuto)return;const el=ev.target.closest('[data-arow]');if(!el)return;ev.preventDefault();const tid=el.dataset.arow,r=el.getBoundingClientRect(),after=ev.clientY>r.top+r.height/2,a=V().auto;if(tid!==dragAuto){const i=a.findIndex(x=>x.id===dragAuto);const [x]=a.splice(i,1);let j=a.findIndex(y=>y.id===tid);if(after)j++;a.splice(j,0,x);}dragAuto=null;clearAuto();render();});
+document.addEventListener('dragend',()=>{dragAuto=null;clearAuto();});
 function clearMarks(){document.querySelectorAll('.drop-before,.drop-after,.dragging').forEach(x=>x.classList.remove('drop-before','drop-after','dragging'));}
 document.addEventListener('dragstart',ev=>{const li=ev.target.closest&&ev.target.closest('[data-seqcard]');if(!li)return;dragId=li.dataset.id;ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',dragId);}catch(x){}li.classList.add('dragging');});
 document.addEventListener('dragover',ev=>{if(!dragId)return;const li=ev.target.closest('[data-seqcard]');if(!li)return;ev.preventDefault();document.querySelectorAll('.drop-before,.drop-after').forEach(x=>x.classList.remove('drop-before','drop-after'));const r=li.getBoundingClientRect();li.classList.add(ev.clientY>r.top+r.height/2?'drop-after':'drop-before');});

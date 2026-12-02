@@ -189,3 +189,8 @@ details.pe>summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
 .empty{padding:14px;color:var(--mute);font-size:14px}
 .inl2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .inl2 input[type=text]{flex:1 1 260px}
+
+.grip{cursor:grab;color:var(--muted,#667);padding:0 4px;user-select:none;font-weight:700;letter-spacing:-2px}
+.arow-drag{opacity:.45}
+.arow-before{box-shadow:inset 0 3px 0 var(--focus)}
+.arow-after{box-shadow:inset 0 -3px 0 var(--focus)}
