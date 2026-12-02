@@ -1,14 +1,952 @@
 {
   "schema": "progression-referentiel/1",
   "id": "officiel-6e",
-  "nom": "Programme de mathématiques de 6e",
+  "nom": "Programme de mathématiques de 6e (cycle 3)",
   "niveau": "6e",
-  "annee": "",
-  "statut": "à extraire",
-  "note": "Référentiel à construire : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
-  "sources": [],
-  "themes": [],
-  "automatismes": [],
+  "annee": "2025-2026",
+  "statut": "extrait, à relire",
+  "note": "Extrait du programme de mathématiques du cycle 3 (partie « Sixième », document fourni). Les objectifs sont reformulés en abrégé ; les automatismes sont ceux du programme. Les parties CM1 et CM2 ne sont pas reprises, ni les « mises en perspective historiques ». Aucune démonstration n'est explicitement demandée en 6e : à compléter avec l'équipe. Année scolaire à confirmer.",
+  "sources": [
+    {
+      "titre": "Programme de mathématiques pour le cycle 3",
+      "url": "",
+      "date": "2025",
+      "note": "Document fourni ; seules les parties « Sixième » sont utilisées."
+    }
+  ],
+  "themes": [
+    {
+      "id": "dec",
+      "dom": "nc",
+      "nom": "Nombres entiers et décimaux",
+      "objectifs": [
+        {
+          "id": "dec-1",
+          "texte": "Connaître et utiliser la valeur des chiffres selon leur rang"
+        },
+        {
+          "id": "dec-2",
+          "texte": "Connaître les liens entre unités de numération (unité, dizaine, centaine, millier, dixième, centième, millième)"
+        },
+        {
+          "id": "dec-3",
+          "texte": "Connaître des grands nombres entiers (le milliard est introduit)"
+        },
+        {
+          "id": "dec-4",
+          "texte": "Reconnaître un nombre décimal"
+        },
+        {
+          "id": "dec-5",
+          "texte": "Connaître la définition d'un pourcentage"
+        },
+        {
+          "id": "dec-6",
+          "texte": "Associer différentes écritures d'un décimal : écriture à virgule, fraction, nombre mixte, pourcentage"
+        },
+        {
+          "id": "dec-7",
+          "texte": "Placer et repérer un décimal sur une demi-droite graduée"
+        },
+        {
+          "id": "dec-8",
+          "texte": "Comparer et ordonner des nombres décimaux"
+        },
+        {
+          "id": "dec-9",
+          "texte": "Arrondir à l'unité, au dixième ou au centième ; connaître l'arrondi de certains non-décimaux"
+        },
+        {
+          "id": "dec-10",
+          "texte": "Encadrer un décimal et intercaler un décimal entre deux décimaux"
+        },
+        {
+          "id": "dec-11",
+          "texte": "Additionner et soustraire des nombres décimaux"
+        },
+        {
+          "id": "dec-12",
+          "texte": "Multiplier par 0,1, 0,01, 0,001 ; lien avec la division par 10, 100, 1 000"
+        },
+        {
+          "id": "dec-13",
+          "texte": "Comprendre le sens de la multiplication de deux décimaux et calculer leur produit"
+        },
+        {
+          "id": "dec-14",
+          "texte": "Contrôler un résultat par un ordre de grandeur"
+        },
+        {
+          "id": "dec-15",
+          "texte": "Résoudre des problèmes de multiplications de décimaux"
+        },
+        {
+          "id": "dec-16",
+          "texte": "Diviser un décimal par un entier non nul inférieur à 10 ; résoudre des problèmes de divisions décimales"
+        },
+        {
+          "id": "dec-17",
+          "texte": "Effectuer la division euclidienne d'un entier par un entier inférieur à 100 ; résoudre des problèmes associés"
+        }
+      ]
+    },
+    {
+      "id": "rat",
+      "dom": "nc",
+      "nom": "Fractions",
+      "objectifs": [
+        {
+          "id": "rat-1",
+          "texte": "Relier une fraction au résultat exact de la division du numérateur par le dénominateur"
+        },
+        {
+          "id": "rat-2",
+          "texte": "Comprendre la définition du quotient de a par b (b non nul)"
+        },
+        {
+          "id": "rat-3",
+          "texte": "Compléter des égalités à trous multiplicatives"
+        },
+        {
+          "id": "rat-4",
+          "texte": "Placer une fraction sur une demi-droite graduée dans des cas simples ; graduer un segment"
+        },
+        {
+          "id": "rat-5",
+          "texte": "Savoir qu'une fraction peut être un entier, un décimal non entier ou un non-décimal"
+        },
+        {
+          "id": "rat-6",
+          "texte": "Utiliser une multiplication pour appliquer une fraction à un nombre entier"
+        },
+        {
+          "id": "rat-7",
+          "texte": "Établir des égalités de fractions"
+        },
+        {
+          "id": "rat-8",
+          "texte": "Comparer et encadrer des fractions"
+        },
+        {
+          "id": "rat-9",
+          "texte": "Ordonner des fractions ou nombres mixtes"
+        },
+        {
+          "id": "rat-10",
+          "texte": "Additionner et soustraire des fractions"
+        },
+        {
+          "id": "rat-11",
+          "texte": "Multiplier une fraction par un entier"
+        },
+        {
+          "id": "rat-12",
+          "texte": "Résoudre et inventer des problèmes avec des fractions"
+        },
+        {
+          "id": "rat-13",
+          "texte": "Comprendre le sens d'un pourcentage"
+        },
+        {
+          "id": "rat-14",
+          "texte": "Calculer une proportion et l'exprimer en pourcentage (cas simples)"
+        },
+        {
+          "id": "rat-15",
+          "texte": "Appliquer un pourcentage à une grandeur ou à un nombre"
+        }
+      ]
+    },
+    {
+      "id": "cl",
+      "dom": "nc",
+      "nom": "Algèbre (pensée pré-algébrique)",
+      "objectifs": [
+        {
+          "id": "cl-1",
+          "texte": "Utiliser des modèles pré-algébriques pour résoudre des problèmes (schémas en barres…)"
+        },
+        {
+          "id": "cl-2",
+          "texte": "Identifier la structure d'un motif évolutif (régularité)"
+        },
+        {
+          "id": "cl-3",
+          "texte": "Identifier des régularités et poursuivre une suite de motifs évolutive"
+        },
+        {
+          "id": "cl-4",
+          "texte": "Trouver le nombre d'éléments à une étape donnée d'un motif évolutif"
+        }
+      ]
+    },
+    {
+      "id": "lon",
+      "dom": "eg",
+      "nom": "Longueurs et périmètres",
+      "objectifs": [
+        {
+          "id": "lon-1",
+          "texte": "Connaître et utiliser la proportionnalité du périmètre du disque au diamètre"
+        },
+        {
+          "id": "lon-2",
+          "texte": "Connaître la formule du périmètre d'un disque et le calculer"
+        },
+        {
+          "id": "lon-3",
+          "texte": "Calculer des périmètres de figures composées"
+        },
+        {
+          "id": "lon-4",
+          "texte": "Résoudre des problèmes impliquant des longueurs"
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "dom": "eg",
+      "nom": "Aires",
+      "objectifs": [
+        {
+          "id": "air-1",
+          "texte": "Effectuer des conversions d'aire"
+        },
+        {
+          "id": "air-2",
+          "texte": "Connaître la formule de l'aire d'un carré ou d'un rectangle"
+        },
+        {
+          "id": "air-3",
+          "texte": "Calculer l'aire d'un carré ou d'un rectangle"
+        }
+      ]
+    },
+    {
+      "id": "vol",
+      "dom": "eg",
+      "nom": "Volumes",
+      "objectifs": [
+        {
+          "id": "vol-1",
+          "texte": "Connaître l'unité centimètre cube"
+        },
+        {
+          "id": "vol-2",
+          "texte": "Comparer des volumes"
+        },
+        {
+          "id": "vol-3",
+          "texte": "Déterminer un volume"
+        }
+      ]
+    },
+    {
+      "id": "dur",
+      "dom": "eg",
+      "nom": "Repérage dans le temps et durées",
+      "objectifs": [
+        {
+          "id": "dur-1",
+          "texte": "Effectuer des calculs sur des horaires et des durées"
+        },
+        {
+          "id": "dur-2",
+          "texte": "Résoudre des problèmes impliquant des horaires et des durées"
+        },
+        {
+          "id": "dur-3",
+          "texte": "Convertir des durées"
+        }
+      ]
+    },
+    {
+      "id": "cfg",
+      "dom": "eg",
+      "nom": "Distances, cercles et médiatrice",
+      "objectifs": [
+        {
+          "id": "cfg-1",
+          "texte": "Connaître et utiliser la distance entre deux points et le milieu d'un segment"
+        },
+        {
+          "id": "cfg-2",
+          "texte": "Connaître les définitions de cercle, disque, rayon, diamètre, corde"
+        },
+        {
+          "id": "cfg-3",
+          "texte": "Comprendre cercle et disque comme ensembles de points"
+        },
+        {
+          "id": "cfg-4",
+          "texte": "Résoudre des problèmes de distances à un point"
+        },
+        {
+          "id": "cfg-5",
+          "texte": "Connaître la définition de la médiatrice et sa propriété caractéristique"
+        },
+        {
+          "id": "cfg-6",
+          "texte": "Résoudre des problèmes avec la médiatrice"
+        }
+      ]
+    },
+    {
+      "id": "ang",
+      "dom": "eg",
+      "nom": "Angles et bissectrice",
+      "objectifs": [
+        {
+          "id": "ang-1",
+          "texte": "Connaître et utiliser le lexique et les notations des angles (droit, plat, plein, nul, aigu, obtus, opposés par le sommet, adjacents, supplémentaires)"
+        },
+        {
+          "id": "ang-2",
+          "texte": "Mesurer un angle ; construire un angle de mesure donnée"
+        },
+        {
+          "id": "ang-3",
+          "texte": "Connaître la définition de la bissectrice d'un angle saillant"
+        },
+        {
+          "id": "ang-4",
+          "texte": "Utiliser la bissectrice pour construire et résoudre des problèmes"
+        }
+      ]
+    },
+    {
+      "id": "tri",
+      "dom": "eg",
+      "nom": "Triangles",
+      "objectifs": [
+        {
+          "id": "tri-1",
+          "texte": "Construire des triangles"
+        },
+        {
+          "id": "tri-2",
+          "texte": "Connaître les propriétés angulaires des triangles rectangle, isocèle, équilatéral"
+        },
+        {
+          "id": "tri-3",
+          "texte": "Connaître la somme des angles d'un triangle et l'utiliser"
+        },
+        {
+          "id": "tri-4",
+          "texte": "Savoir que les médiatrices d'un triangle sont concourantes"
+        },
+        {
+          "id": "tri-5",
+          "texte": "Connaître et construire le cercle circonscrit"
+        }
+      ]
+    },
+    {
+      "id": "tra",
+      "dom": "eg",
+      "nom": "Symétrie axiale",
+      "objectifs": [
+        {
+          "id": "tra-1",
+          "texte": "Connaître la définition du symétrique d'un point par rapport à une droite"
+        },
+        {
+          "id": "tra-2",
+          "texte": "Connaître et utiliser les propriétés de la symétrie axiale pour construire"
+        }
+      ]
+    },
+    {
+      "id": "esp",
+      "dom": "eg",
+      "nom": "Vision dans l'espace",
+      "objectifs": [
+        {
+          "id": "esp-1",
+          "texte": "Voir dans l'espace des assemblages de cubes"
+        }
+      ]
+    },
+    {
+      "id": "sta",
+      "dom": "dp",
+      "nom": "Organisation et gestion de données",
+      "objectifs": [
+        {
+          "id": "sta-1",
+          "texte": "Planifier une enquête et recueillir des données"
+        },
+        {
+          "id": "sta-2",
+          "texte": "Réaliser des mesures et les consigner dans un tableau"
+        },
+        {
+          "id": "sta-3",
+          "texte": "Construire un tableau simple pour présenter des données"
+        },
+        {
+          "id": "sta-4",
+          "texte": "Filtrer les données d'un tableau selon un critère"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Savoir qu'une probabilité est un nombre compris entre 0 et 1"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Calculer des probabilités en situation simple d'équiprobabilité"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Comparer les résultats d'une expérience répétée à une probabilité calculée"
+        }
+      ]
+    },
+    {
+      "id": "prop",
+      "dom": "pf",
+      "nom": "Proportionnalité",
+      "objectifs": [
+        {
+          "id": "prop-1",
+          "texte": "Connaître la définition de la proportionnalité entre grandeurs et la relier à la vie courante"
+        },
+        {
+          "id": "prop-2",
+          "texte": "Identifier si une situation relève du modèle de la proportionnalité"
+        },
+        {
+          "id": "prop-3",
+          "texte": "Résoudre un problème par linéarité (multiplicative ou additive) ou retour à l'unité"
+        },
+        {
+          "id": "prop-4",
+          "texte": "Représenter une situation par un tableau ou des notations symboliques"
+        },
+        {
+          "id": "prop-5",
+          "texte": "S'initier aux problèmes d'échelles"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Pensée informatique",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Identifier une instruction ou une séquence d'instructions"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Produire et exécuter une séquence d'instructions"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Répéter à la main une séquence d'instructions pour une tâche imposée"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Programmer la construction d'un chemin simple"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "dec-1",
+      "dom": "nc",
+      "theme": "Nombres entiers et décimaux",
+      "label": "Relations 1 = 10/10 = 100/100 = 1 000/1 000 ; 1/10 = 10/100 = 100/1 000 ; 1/100 = 10/1 000"
+    },
+    {
+      "id": "dec-2",
+      "dom": "nc",
+      "theme": "Nombres entiers et décimaux",
+      "label": "Équivalences 1/10 = 0,1 ; 1/100 = 0,01 ; 1/1 000 = 0,001"
+    },
+    {
+      "id": "dec-3",
+      "dom": "nc",
+      "theme": "Nombres entiers et décimaux",
+      "label": "Passer d'une fraction décimale ou d'une somme de fractions décimales à l'écriture décimale, et inversement (4 107/1 000 = 4,107)"
+    },
+    {
+      "id": "dec-4",
+      "dom": "nc",
+      "theme": "Nombres entiers et décimaux",
+      "label": "Multiplier un décimal par 1, 10, 100, 1 000"
+    },
+    {
+      "id": "dec-5",
+      "dom": "nc",
+      "theme": "Nombres entiers et décimaux",
+      "label": "Diviser un décimal par 1, 10, 100, 1 000"
+    },
+    {
+      "id": "rat-1",
+      "dom": "nc",
+      "theme": "Fractions",
+      "label": "Reconnaître une fraction sur des représentations variées"
+    },
+    {
+      "id": "rat-2",
+      "dom": "nc",
+      "theme": "Fractions",
+      "label": "Égalités à trous avec 1/4, 1/2, 3/4 et 1 (1/2 + 1/2 = … ; 1 − 1/4 = …)"
+    },
+    {
+      "id": "rat-3",
+      "dom": "nc",
+      "theme": "Fractions",
+      "label": "Passer de la fraction à l'écriture décimale : 1/4 = 0,25 ; 1/2 = 0,5 ; 3/4 = 0,75 ; 3/2 = 1,5 ; 4/2 = 2 ; 5/2 = 2,5"
+    },
+    {
+      "id": "rat-4",
+      "dom": "nc",
+      "theme": "Fractions",
+      "label": "Réactiver multiples, diviseurs et tables pour simplifier, additionner et soustraire des fractions"
+    },
+    {
+      "id": "rat-5",
+      "dom": "nc",
+      "theme": "Fractions",
+      "label": "Calculer 2/3 de 12 œufs, 3/4 de 10 m"
+    },
+    {
+      "id": "lon-1",
+      "dom": "eg",
+      "theme": "Longueurs et périmètres",
+      "label": "Préfixes du kilo- au milli- ; relations entre le mètre, ses multiples et sous-multiples ; lien avec la numération"
+    },
+    {
+      "id": "lon-2",
+      "dom": "eg",
+      "theme": "Longueurs et périmètres",
+      "label": "Relations entre unités successives (1 dm = 10 cm ; 1 cm = 1/10 dm = 0,1 dm)"
+    },
+    {
+      "id": "lon-3",
+      "dom": "eg",
+      "theme": "Longueurs et périmètres",
+      "label": "Convertir en mètre une longueur donnée dans une autre unité, et inversement"
+    },
+    {
+      "id": "lon-4",
+      "dom": "eg",
+      "theme": "Longueurs et périmètres",
+      "label": "Utiliser le compas pour reporter des longueurs"
+    },
+    {
+      "id": "lon-5",
+      "dom": "eg",
+      "theme": "Longueurs et périmètres",
+      "label": "Périmètre : longueur du contour ; périmètre d'un carré et d'un rectangle"
+    },
+    {
+      "id": "air-1",
+      "dom": "eg",
+      "theme": "Aires",
+      "label": "Comparer des aires par superposition ou découpage et recollement"
+    },
+    {
+      "id": "air-2",
+      "dom": "eg",
+      "theme": "Aires",
+      "label": "1 cm², 1 dm², 1 m² : aire d'un carré de 1 cm, 1 dm, 1 m de côté"
+    },
+    {
+      "id": "air-3",
+      "dom": "eg",
+      "theme": "Aires",
+      "label": "Déterminer une aire sur un quadrillage de carreaux de 1 cm"
+    },
+    {
+      "id": "air-4",
+      "dom": "eg",
+      "theme": "Aires",
+      "label": "1 m² = 100 dm² ; 1 dm² = 100 cm²"
+    },
+    {
+      "id": "air-5",
+      "dom": "eg",
+      "theme": "Aires",
+      "label": "1 cm² = 1/100 dm² = 0,01 dm² ; 1 dm² = 1/100 m² = 0,01 m²"
+    },
+    {
+      "id": "dur-1",
+      "dom": "eg",
+      "theme": "Repérage dans le temps et durées",
+      "label": "Lire l'heure sur un cadran à aiguilles ou un affichage digital"
+    },
+    {
+      "id": "dur-2",
+      "dom": "eg",
+      "theme": "Repérage dans le temps et durées",
+      "label": "Placer les aiguilles pour une heure donnée"
+    },
+    {
+      "id": "dur-3",
+      "dom": "eg",
+      "theme": "Repérage dans le temps et durées",
+      "label": "Unités de durée (jour, heure, minute, seconde) et relations"
+    },
+    {
+      "id": "dur-4",
+      "dom": "eg",
+      "theme": "Repérage dans le temps et durées",
+      "label": "Jours dans une année (bissextile ou non), années dans un siècle, un millénaire"
+    },
+    {
+      "id": "dur-5",
+      "dom": "eg",
+      "theme": "Repérage dans le temps et durées",
+      "label": "Demi-heure = 30 min ; quart d'heure = 15 min ; trois quarts d'heure = 45 min"
+    },
+    {
+      "id": "cfg-1",
+      "dom": "eg",
+      "theme": "Distances, cercles et médiatrice",
+      "label": "Lexique et codage : angle droit, égalité de longueurs, égalité d'angles"
+    },
+    {
+      "id": "cfg-2",
+      "dom": "eg",
+      "theme": "Distances, cercles et médiatrice",
+      "label": "Reconnaître un carré, un rectangle, un triangle"
+    },
+    {
+      "id": "cfg-3",
+      "dom": "eg",
+      "theme": "Distances, cercles et médiatrice",
+      "label": "Coder des angles droits et des longueurs égales"
+    },
+    {
+      "id": "tra-1",
+      "dom": "eg",
+      "theme": "Symétrie axiale",
+      "label": "Reconnaître si une figure possède un ou plusieurs axes de symétrie"
+    },
+    {
+      "id": "esp-1",
+      "dom": "eg",
+      "theme": "Vision dans l'espace",
+      "label": "Identifier pyramides, boules, cubes, cylindres, pavés, cônes, prismes droits"
+    },
+    {
+      "id": "sta-1",
+      "dom": "dp",
+      "theme": "Organisation et gestion de données",
+      "label": "Lire un tableau, un diagramme en barres, un diagramme circulaire ou une courbe (lecture immédiate)"
+    },
+    {
+      "id": "prop-1",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Repérer des relations multiplicatives simples (double, quadruple, moitié, tiers, quart)"
+    },
+    {
+      "id": "prop-2",
+      "dom": "pf",
+      "theme": "Proportionnalité",
+      "label": "Associer « 4 fois plus grand », « 5 fois moins »… à une multiplication ou une division"
+    }
+  ],
   "groupes": [],
-  "demonstrations": []
+  "demonstrations": [],
+  "proposition": {
+    "note": "Proposition de départ pour une année de 36 semaines, sans valeur officielle : un exemple à retravailler.",
+    "sequences": [
+      {
+        "id": "dec1",
+        "titre": "Nombres décimaux : numération et comparaison",
+        "themes": [
+          "dec"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "dec2",
+        "titre": "Addition, soustraction et arrondis",
+        "themes": [
+          "dec"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Calculer",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "cfg",
+        "titre": "Distances, cercles et médiatrice",
+        "themes": [
+          "cfg"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Chercher"
+        ]
+      },
+      {
+        "id": "dec3",
+        "titre": "Multiplication et division de décimaux",
+        "themes": [
+          "dec"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Modéliser",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "ang",
+        "titre": "Angles et bissectrice",
+        "themes": [
+          "ang"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Communiquer"
+        ],
+        "prerequis": [
+          "cfg"
+        ]
+      },
+      {
+        "id": "rat1",
+        "titre": "Fractions : sens quotient et comparaison",
+        "themes": [
+          "rat"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Représenter"
+        ],
+        "prerequis": [
+          "dec1"
+        ]
+      },
+      {
+        "id": "tri",
+        "titre": "Triangles et cercle circonscrit",
+        "themes": [
+          "tri"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Chercher",
+          "Raisonner",
+          "Représenter"
+        ],
+        "prerequis": [
+          "ang",
+          "cfg"
+        ]
+      },
+      {
+        "id": "prop",
+        "titre": "Proportionnalité",
+        "themes": [
+          "prop"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "lon",
+        "titre": "Périmètres, aires et conversions",
+        "themes": [
+          "lon",
+          "air"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Modéliser",
+          "Représenter"
+        ]
+      },
+      {
+        "id": "rat2",
+        "titre": "Fractions : opérations et pourcentages",
+        "themes": [
+          "rat"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Modéliser"
+        ],
+        "prerequis": [
+          "rat1"
+        ]
+      },
+      {
+        "id": "tra",
+        "titre": "Symétrie axiale",
+        "themes": [
+          "tra"
+        ],
+        "semaines": 1,
+        "competences": [
+          "Représenter",
+          "Raisonner",
+          "Chercher"
+        ]
+      },
+      {
+        "id": "sta",
+        "titre": "Statistiques et probabilités",
+        "themes": [
+          "sta",
+          "pro"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "vol",
+        "titre": "Volumes et vision dans l'espace",
+        "themes": [
+          "vol",
+          "esp"
+        ],
+        "semaines": 2,
+        "competences": [
+          "Représenter",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "dur",
+        "titre": "Durées",
+        "themes": [
+          "dur"
+        ],
+        "semaines": 1,
+        "competences": [
+          "Calculer",
+          "Modéliser"
+        ]
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Pensée informatique (Scratch)",
+        "desc": "Courtes séquences d'instructions et de répétitions",
+        "themes": [
+          "inf"
+        ],
+        "chaque": 4,
+        "debut": 2
+      },
+      {
+        "nom": "Pensée algébrique",
+        "desc": "Motifs évolutifs et schémas en barres, un problème régulier",
+        "themes": [
+          "cl"
+        ],
+        "chaque": 3,
+        "debut": 3
+      },
+      {
+        "nom": "Calcul mental et grandeurs",
+        "desc": "Retour régulier sur conversions et durées",
+        "themes": [
+          "lon",
+          "dur"
+        ],
+        "chaque": 4,
+        "debut": 1
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "dec-5",
+        "seq": "dec1"
+      },
+      {
+        "id": "dec-3",
+        "seq": "dec1"
+      },
+      {
+        "id": "dec-4",
+        "seq": "dec2"
+      },
+      {
+        "id": "cfg-1",
+        "seq": "cfg"
+      },
+      {
+        "id": "lon-3",
+        "seq": "lon"
+      },
+      {
+        "id": "air-4",
+        "seq": "lon"
+      },
+      {
+        "id": "rat-2",
+        "seq": "rat1"
+      },
+      {
+        "id": "rat-3",
+        "seq": "rat1"
+      },
+      {
+        "id": "rat-5",
+        "seq": "rat2"
+      },
+      {
+        "id": "prop-1",
+        "seq": "prop"
+      },
+      {
+        "id": "prop-2",
+        "seq": "prop"
+      },
+      {
+        "id": "sta-1",
+        "seq": "sta"
+      },
+      {
+        "id": "dur-3",
+        "seq": "dur"
+      },
+      {
+        "id": "tra-1",
+        "seq": "tra"
+      }
+    ]
+  }
 }
