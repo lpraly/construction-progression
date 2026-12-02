@@ -1,0 +1,811 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-1re-spe",
+  "nom": "Programme de mathématiques de première générale (spécialité)",
+  "niveau": "1re-spe",
+  "annee": "",
+  "statut": "extrait, à relire",
+  "note": "Extrait du programme de mathématiques de première générale, enseignement de spécialité (document fourni). Objectifs et capacités reformulés en abrégé ; démonstrations = celles que le programme identifie. Approfondissements possibles, exemples d'algorithmes et éléments d'histoire non repris. Le programme ne donne pas de liste d'automatismes : celle proposée ici est reprise des programmes de première technologique et d'enseignement scientifique, à valider avec votre équipe.",
+  "sources": [
+    {
+      "titre": "Programme de mathématiques de première générale",
+      "url": "",
+      "date": "",
+      "note": "Document fourni."
+    }
+  ],
+  "themes": [
+    {
+      "id": "log",
+      "dom": "nc",
+      "nom": "Vocabulaire ensembliste et logique",
+      "objectifs": [
+        {
+          "id": "log-1",
+          "texte": "Connaître élément, sous-ensemble, appartenance, inclusion, réunion, intersection, complémentaire (∈, ⊂, ∩, ∪), ensembles de nombres et intervalles"
+        },
+        {
+          "id": "log-2",
+          "texte": "Connaître couple et produit cartésien ; noter le complémentaire (Ā ou E \\ A)"
+        },
+        {
+          "id": "log-3",
+          "texte": "Lire et écrire des propositions avec « et », « ou »"
+        },
+        {
+          "id": "log-4",
+          "texte": "Mobiliser un contre-exemple pour montrer qu'une proposition est fausse"
+        },
+        {
+          "id": "log-5",
+          "texte": "Formuler implication, équivalence, réciproque ; employer « condition nécessaire » et « condition suffisante »"
+        },
+        {
+          "id": "log-6",
+          "texte": "Identifier le statut des égalités (identité, équation) et des lettres (variable, inconnue, paramètre)"
+        },
+        {
+          "id": "log-7",
+          "texte": "Utiliser les quantificateurs (∀ et ∃ non exigibles), repérer les quantifications implicites, formuler la négation de propositions quantifiées"
+        },
+        {
+          "id": "log-8",
+          "texte": "Produire des raisonnements par disjonction des cas, par l'absurde, par contraposée"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Algorithmique et programmation (listes)",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Consolider variables, types, affectation, instruction conditionnelle, boucle et fonctions"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Générer une liste (en extension, par ajouts successifs, en compréhension)"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Manipuler des éléments d'une liste (ajouter, supprimer…) et leurs indices"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Parcourir une liste et itérer sur ses éléments"
+        },
+        {
+          "id": "inf-5",
+          "texte": "Pratiquer la programmation modulaire : découper une tâche complexe en tâches simples"
+        }
+      ]
+    },
+    {
+      "id": "sui",
+      "dom": "pf",
+      "nom": "Suites numériques, modèles discrets",
+      "objectifs": [
+        {
+          "id": "sui-1",
+          "texte": "Connaître les modes de génération d'une suite : explicite, récurrence, algorithme, motifs géométriques ; notations u(n), un"
+        },
+        {
+          "id": "sui-2",
+          "texte": "Utiliser langue naturelle, registre algébrique et graphique, et passer de l'un à l'autre"
+        },
+        {
+          "id": "sui-3",
+          "texte": "Modéliser une situation générant une suite ; trouver une relation explicite ou de récurrence (motif, dénombrement)"
+        },
+        {
+          "id": "sui-4",
+          "texte": "Calculer des termes d'une suite définie explicitement, par récurrence ou par un algorithme"
+        },
+        {
+          "id": "sui-5",
+          "texte": "Suites arithmétiques : définition, terme général, somme 1 + 2 + … + n, lien avec les fonctions affines"
+        },
+        {
+          "id": "sui-6",
+          "texte": "Suites géométriques : définition, terme général, somme 1 + q + … + qⁿ, lien avec les évolutions à taux constant"
+        },
+        {
+          "id": "sui-7",
+          "texte": "Déterminer le sens de variation d'une suite"
+        },
+        {
+          "id": "sui-8",
+          "texte": "Modéliser un phénomène à croissance linéaire (suite arithmétique) ou exponentielle (suite géométrique)"
+        },
+        {
+          "id": "sui-9",
+          "texte": "Conjecturer, sur des exemples, la limite éventuelle d'une suite (approche intuitive, sans formalisation)"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "dom": "pf",
+      "nom": "Équations, fonctions polynômes du second degré",
+      "objectifs": [
+        {
+          "id": "sec-1",
+          "texte": "Étudier le signe d'une fonction polynôme du second degré donnée sous forme factorisée ; racines, somme et produit des racines"
+        },
+        {
+          "id": "sec-2",
+          "texte": "Déterminer les fonctions du second degré s'annulant en deux réels distincts"
+        },
+        {
+          "id": "sec-3",
+          "texte": "Connaître forme canonique, discriminant, résolution de l'équation du second degré et signe"
+        },
+        {
+          "id": "sec-4",
+          "texte": "Factoriser un trinôme en diversifiant les stratégies (racine évidente, somme et produit, identité remarquable, formules)"
+        },
+        {
+          "id": "sec-5",
+          "texte": "Choisir la forme adaptée (développée, canonique, factorisée) pour résoudre un problème"
+        }
+      ]
+    },
+    {
+      "id": "der",
+      "dom": "pf",
+      "nom": "Dérivation",
+      "objectifs": [
+        {
+          "id": "der-1",
+          "texte": "Calculer un taux de variation, la pente d'une sécante"
+        },
+        {
+          "id": "der-2",
+          "texte": "Connaître nombre dérivé comme limite du taux de variation ; notation f'(a)"
+        },
+        {
+          "id": "der-3",
+          "texte": "Connaître la tangente comme « limite des sécantes » et son équation y = f(a) + f'(a)(x − a)"
+        },
+        {
+          "id": "der-4",
+          "texte": "Interpréter le nombre dérivé en contexte (pente, vitesse instantanée, coût marginal)"
+        },
+        {
+          "id": "der-5",
+          "texte": "Déterminer graphiquement un nombre dérivé ; construire une tangente"
+        },
+        {
+          "id": "der-6",
+          "texte": "Connaître les dérivées de x², x³, 1/x, √x et de xⁿ (n entier relatif)"
+        },
+        {
+          "id": "der-7",
+          "texte": "Calculer des dérivées avec somme, produit, inverse, quotient, x ↦ g(ax + b)"
+        },
+        {
+          "id": "der-8",
+          "texte": "Étudier la fonction valeur absolue : courbe, dérivabilité en 0"
+        }
+      ]
+    },
+    {
+      "id": "var",
+      "dom": "pf",
+      "nom": "Variations et courbes représentatives des fonctions",
+      "objectifs": [
+        {
+          "id": "var-1",
+          "texte": "Relier sens de variation d'une fonction dérivable et signe de sa dérivée ; caractériser les fonctions constantes"
+        },
+        {
+          "id": "var-2",
+          "texte": "Étudier les variations d'une fonction ; déterminer les extremums"
+        },
+        {
+          "id": "var-3",
+          "texte": "Résoudre un problème d'optimisation"
+        },
+        {
+          "id": "var-4",
+          "texte": "Exploiter les variations pour établir une inégalité ; étudier la position relative de deux courbes"
+        },
+        {
+          "id": "var-5",
+          "texte": "Étudier une fonction du second degré avec la dérivation (variations, extremum, allure)"
+        }
+      ]
+    },
+    {
+      "id": "exp",
+      "dom": "pf",
+      "nom": "Fonction exponentielle",
+      "objectifs": [
+        {
+          "id": "exp-1",
+          "texte": "Définir exp comme unique fonction dérivable vérifiant f' = f et f(0) = 1 (existence et unicité admises) ; notation eˣ"
+        },
+        {
+          "id": "exp-2",
+          "texte": "Connaître exp(x + y) = exp(x) exp(y) et exp(x) exp(−x) = 1 ; nombre e"
+        },
+        {
+          "id": "exp-3",
+          "texte": "Connaître le signe, le sens de variation et la courbe de l'exponentielle"
+        },
+        {
+          "id": "exp-4",
+          "texte": "Savoir que (e^{na}) est une suite géométrique"
+        },
+        {
+          "id": "exp-5",
+          "texte": "Transformer une expression avec les propriétés algébriques de l'exponentielle"
+        },
+        {
+          "id": "exp-6",
+          "texte": "Représenter t ↦ e^{−kt} et t ↦ e^{kt} (k > 0)"
+        },
+        {
+          "id": "exp-7",
+          "texte": "Modéliser une croissance ou décroissance exponentielle (capital à taux fixe, radioactivité)"
+        }
+      ]
+    },
+    {
+      "id": "trg",
+      "dom": "pf",
+      "nom": "Fonctions trigonométriques",
+      "objectifs": [
+        {
+          "id": "trg-1",
+          "texte": "Connaître cercle trigonométrique, longueur d'arc, radian"
+        },
+        {
+          "id": "trg-2",
+          "texte": "Connaître l'enroulement de la droite sur le cercle et l'image d'un réel"
+        },
+        {
+          "id": "trg-3",
+          "texte": "Définir cosinus et sinus d'un réel ; valeurs remarquables ; lien avec le triangle rectangle"
+        },
+        {
+          "id": "trg-4",
+          "texte": "Connaître parité, périodicité et courbes des fonctions cosinus et sinus"
+        },
+        {
+          "id": "trg-5",
+          "texte": "Placer un point sur le cercle trigonométrique ; relier courbes et cercle"
+        },
+        {
+          "id": "trg-6",
+          "texte": "Déterminer cosinus et sinus d'angles associés à une valeur remarquable"
+        }
+      ]
+    },
+    {
+      "id": "sca",
+      "dom": "eg",
+      "nom": "Calcul vectoriel et produit scalaire",
+      "objectifs": [
+        {
+          "id": "sca-1",
+          "texte": "Définir le produit scalaire (projection orthogonale, cosinus) ; caractériser l'orthogonalité"
+        },
+        {
+          "id": "sca-2",
+          "texte": "Connaître bilinéarité, symétrie ; expression en base orthonormée, norme, critère d'orthogonalité"
+        },
+        {
+          "id": "sca-3",
+          "texte": "Développer ‖u + v‖² ; connaître la formule d'Al-Kashi"
+        },
+        {
+          "id": "sca-4",
+          "texte": "Transformer l'expression MA·MB"
+        },
+        {
+          "id": "sca-5",
+          "texte": "Utiliser le produit scalaire pour démontrer une orthogonalité, calculer un angle ou une longueur (plan, espace)"
+        },
+        {
+          "id": "sca-6",
+          "texte": "Choisir la méthode adaptée de calcul d'un produit scalaire"
+        }
+      ]
+    },
+    {
+      "id": "grp",
+      "dom": "eg",
+      "nom": "Géométrie repérée",
+      "objectifs": [
+        {
+          "id": "grp-1",
+          "texte": "Utiliser un vecteur normal à une droite ; équation ax + by + c = 0 et vecteur directeur (−b, a)"
+        },
+        {
+          "id": "grp-2",
+          "texte": "Déterminer une équation de droite connaissant un point et un vecteur normal"
+        },
+        {
+          "id": "grp-3",
+          "texte": "Déterminer le projeté orthogonal d'un point sur une droite"
+        },
+        {
+          "id": "grp-4",
+          "texte": "Déterminer et reconnaître une équation de cercle (centre, rayon)"
+        },
+        {
+          "id": "grp-5",
+          "texte": "Déterminer axe de symétrie et sommet d'une parabole y = ax² + bx + c"
+        },
+        {
+          "id": "grp-6",
+          "texte": "Utiliser un repère pour étudier une configuration"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités conditionnelles et indépendance",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Connaître la probabilité conditionnelle P_A(B) et l'indépendance de deux événements"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Utiliser un arbre pondéré : règles du produit et de la somme"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Connaître partition de l'univers et formule des probabilités totales"
+        },
+        {
+          "id": "pro-4",
+          "texte": "Étudier une succession de deux épreuves indépendantes (arbre ou tableau)"
+        },
+        {
+          "id": "pro-5",
+          "texte": "Passer de la langue naturelle au registre symbolique et inversement"
+        },
+        {
+          "id": "pro-6",
+          "texte": "Calculer des probabilités conditionnelles depuis un tableau croisé d'effectifs"
+        },
+        {
+          "id": "pro-7",
+          "texte": "Distinguer P_A(B) et P_B(A) (faux positifs)"
+        }
+      ]
+    },
+    {
+      "id": "va",
+      "dom": "dp",
+      "nom": "Variables aléatoires réelles",
+      "objectifs": [
+        {
+          "id": "va-1",
+          "texte": "Définir une variable aléatoire réelle comme fonction numérique sur l'univers ; loi"
+        },
+        {
+          "id": "va-2",
+          "texte": "Interpréter et utiliser {X = a}, {X ≤ a}, P(X = a), P(X ≤ a)"
+        },
+        {
+          "id": "va-3",
+          "texte": "Modéliser une situation par une variable aléatoire ; déterminer sa loi"
+        },
+        {
+          "id": "va-4",
+          "texte": "Calculer espérance, variance, écart type"
+        },
+        {
+          "id": "va-5",
+          "texte": "Utiliser l'espérance dans un problème (jeu équitable…)"
+        },
+        {
+          "id": "va-6",
+          "texte": "Simuler une variable aléatoire avec Python ; étudier la moyenne d'échantillons de taille n"
+        },
+        {
+          "id": "va-7",
+          "texte": "Simuler N échantillons et comparer l'écart entre m et μ à 2σ/√n"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "evo-1",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Appliquer un taux d'évolution pour calculer une valeur finale ou initiale",
+      "verifie": false
+    },
+    {
+      "id": "evo-2",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer un taux d'évolution et l'exprimer en pourcentage",
+      "verifie": false
+    },
+    {
+      "id": "evo-3",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer le taux d'évolution équivalent à plusieurs évolutions successives",
+      "verifie": false
+    },
+    {
+      "id": "evo-4",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer un taux d'évolution réciproque",
+      "verifie": false
+    },
+    {
+      "id": "cal-1",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Déterminer les solutions d'une équation produit nul",
+      "verifie": false
+    },
+    {
+      "id": "cal-2",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Déterminer le signe d'une expression du premier degré ou d'une expression factorisée du second degré",
+      "verifie": false
+    },
+    {
+      "id": "cal-3",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Développer, factoriser, réduire une expression algébrique simple",
+      "verifie": false
+    },
+    {
+      "id": "gra-1",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Résoudre graphiquement f(x) = k, f(x) < k…",
+      "verifie": false
+    },
+    {
+      "id": "gra-2",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Déterminer graphiquement le signe d'une fonction ou son tableau de variations",
+      "verifie": false
+    },
+    {
+      "id": "gra-3",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Tracer une droite donnée par son équation réduite ou par un point et son coefficient directeur",
+      "verifie": false
+    },
+    {
+      "id": "gra-4",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Lire graphiquement l'équation réduite d'une droite",
+      "verifie": false
+    },
+    {
+      "id": "gra-5",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Déterminer le coefficient directeur d'une droite à partir de deux points",
+      "verifie": false
+    },
+    {
+      "id": "sdo-1",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Lire un graphique (histogramme, barres, circulaire, boîte, autre) : origine, unités, échelles",
+      "verifie": false
+    },
+    {
+      "id": "sdo-2",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Passer du graphique aux données et inversement",
+      "verifie": false
+    },
+    {
+      "id": "sdo-3",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Calculer et interpréter des indicateurs statistiques d'une série",
+      "verifie": false
+    },
+    {
+      "id": "pcd-1",
+      "dom": "dp",
+      "theme": "Automatismes : probabilités",
+      "label": "Calculer des probabilités conditionnelles depuis un tableau croisé ou un arbre pondéré",
+      "verifie": false
+    },
+    {
+      "id": "pcd-2",
+      "dom": "dp",
+      "theme": "Automatismes : probabilités",
+      "label": "Distinguer P(A ∩ B), P_A(B), P_B(A)",
+      "verifie": false
+    }
+  ],
+  "groupes": [],
+  "demonstrations": [
+    {
+      "id": "d-sui-1",
+      "theme": "sui",
+      "texte": "Calcul du terme général d'une suite arithmétique et d'une suite géométrique"
+    },
+    {
+      "id": "d-sui-2",
+      "theme": "sui",
+      "texte": "Calcul de 1 + 2 + … + n"
+    },
+    {
+      "id": "d-sui-3",
+      "theme": "sui",
+      "texte": "Calcul de 1 + q + … + qⁿ"
+    },
+    {
+      "id": "d-sec-4",
+      "theme": "sec",
+      "texte": "Résolution de l'équation du second degré"
+    },
+    {
+      "id": "d-der-5",
+      "theme": "der",
+      "texte": "Équation de la tangente en un point à une courbe représentative"
+    },
+    {
+      "id": "d-der-6",
+      "theme": "der",
+      "texte": "La fonction racine carrée n'est pas dérivable en 0"
+    },
+    {
+      "id": "d-der-7",
+      "theme": "der",
+      "texte": "Fonctions dérivées de la fonction carré et de la fonction inverse"
+    },
+    {
+      "id": "d-der-8",
+      "theme": "der",
+      "texte": "Fonction dérivée d'un produit"
+    },
+    {
+      "id": "d-trg-9",
+      "theme": "trg",
+      "texte": "Calcul de sin π/4, cos π/3, sin π/3"
+    },
+    {
+      "id": "d-sca-10",
+      "theme": "sca",
+      "texte": "Formule d'Al-Kashi (par le produit scalaire)"
+    },
+    {
+      "id": "d-sca-11",
+      "theme": "sca",
+      "texte": "Ensemble des points M tels que MA·MB = 0"
+    }
+  ],
+  "proposition": {
+    "note": "Proposition de départ pour une année de 34 semaines, sans valeur officielle : un exemple à retravailler. Algorithmique, logique et automatismes sont traités en fils rouges.",
+    "sequences": [
+      {
+        "id": "sui",
+        "titre": "Suites numériques",
+        "themes": [
+          "sui"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "sec",
+        "titre": "Second degré",
+        "themes": [
+          "sec"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Calculer",
+          "Raisonner",
+          "Chercher"
+        ]
+      },
+      {
+        "id": "der",
+        "titre": "Dérivation",
+        "themes": [
+          "der"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Calculer",
+          "Représenter",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "sec"
+        ]
+      },
+      {
+        "id": "var",
+        "titre": "Variations et optimisation",
+        "themes": [
+          "var"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Raisonner",
+          "Représenter"
+        ],
+        "prerequis": [
+          "der"
+        ]
+      },
+      {
+        "id": "exp",
+        "titre": "Fonction exponentielle",
+        "themes": [
+          "exp"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "der",
+          "sui"
+        ]
+      },
+      {
+        "id": "trg",
+        "titre": "Trigonométrie",
+        "themes": [
+          "trg"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Raisonner"
+        ]
+      },
+      {
+        "id": "sca",
+        "titre": "Produit scalaire",
+        "themes": [
+          "sca"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Raisonner",
+          "Calculer",
+          "Représenter"
+        ]
+      },
+      {
+        "id": "grp",
+        "titre": "Géométrie repérée",
+        "themes": [
+          "grp"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Représenter",
+          "Calculer",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "sca"
+        ]
+      },
+      {
+        "id": "pro",
+        "titre": "Probabilités conditionnelles",
+        "themes": [
+          "pro"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Raisonner",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "va",
+        "titre": "Variables aléatoires",
+        "themes": [
+          "va"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Communiquer"
+        ],
+        "prerequis": [
+          "pro"
+        ]
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Algorithmique et Python",
+        "desc": "Listes, fonctions, simulations en lien avec la notion étudiée",
+        "themes": [
+          "inf"
+        ],
+        "chaque": 3,
+        "debut": 2
+      },
+      {
+        "nom": "Logique et raisonnement",
+        "desc": "Implication, réciproque, contre-exemple, raisonnement par l'absurde",
+        "themes": [
+          "log"
+        ],
+        "chaque": 4,
+        "debut": 1
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "evo-1",
+        "seq": "sui"
+      },
+      {
+        "id": "evo-3",
+        "seq": "sui"
+      },
+      {
+        "id": "cal-1",
+        "seq": "sec"
+      },
+      {
+        "id": "cal-2",
+        "seq": "sec"
+      },
+      {
+        "id": "gra-2",
+        "seq": "var"
+      },
+      {
+        "id": "gra-3",
+        "seq": "der"
+      },
+      {
+        "id": "cal-3",
+        "seq": "exp"
+      },
+      {
+        "id": "pcd-1",
+        "seq": "pro"
+      },
+      {
+        "id": "pcd-2",
+        "seq": "pro"
+      },
+      {
+        "id": "sdo-3",
+        "seq": "va"
+      }
+    ]
+  }
+}

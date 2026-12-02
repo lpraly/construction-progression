@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const NIVEAUX = ['6e', '5e', '4e', '3e', '2de', '1re', 'Tle'];
+export const NIVEAUX = ['6e', '5e', '4e', '3e', '2de', '1re-spe', '1re-tech', '1re-sci', 'Tle-comp', 'Tle-spe', 'Tle-exp'];
 export const DOMAINES = ['nc', 'eg', 'dp', 'pf', 'pi'];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -105,6 +105,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { packs, errs } = loadReferentiels();
   if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   for (const p of packs)
-    console.log(`${p.niveau.padEnd(4)} ${p.statut.padEnd(20)} ${p.themes.length} thèmes, ${p.automatismes.length} automatismes, ${p.demonstrations.length} démonstrations, proposition : ${p.proposition ? p.proposition.sequences.length + ' séquences' : p.themes.length ? 'générée à partir des thèmes' : 'impossible (aucun thème)'}`);
+    console.log(`${p.niveau.padEnd(9)} ${p.statut.padEnd(20)} ${p.themes.length} thèmes, ${p.automatismes.length} automatismes, ${p.demonstrations.length} démonstrations, proposition : ${p.proposition ? p.proposition.sequences.length + ' séquences' : p.themes.length ? 'générée à partir des thèmes' : 'impossible (aucun thème)'}`);
   console.log('Référentiels valides.');
 }

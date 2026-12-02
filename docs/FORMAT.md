@@ -51,7 +51,7 @@ Dans la proposition, `id` désigne une séquence **de la proposition** (pas un i
 
 ## Champs
 
-- `niveau` : `6e`, `5e`, `4e`, `3e`, `2de`, `1re`, `Tle`, ou `*` (un pack personnel valable pour toutes les classes). Un référentiel officiel doit avoir l'id `officiel-<niveau>` et le fichier du même nom.
+- `niveau` : `6e`, `5e`, `4e`, `3e`, `2de`, `1re-spe` (spécialité), `1re-tech` (technologique), `1re-sci` (enseignement scientifique), `Tle-comp` (maths complémentaires), `Tle-spe` (maths spécialité), `Tle-exp` (maths expertes), ou `*` (un pack personnel valable pour toutes les classes). Un référentiel officiel doit avoir l'id `officiel-<niveau>` et le fichier du même nom.
 - `statut` (officiel) : `à extraire` (gabarit vide), `extrait, à relire`, `relu`.
 - `dom` (domaine, commun à toutes les classes) : `nc` Nombres et calculs · `eg` Espace et géométrie · `dp` Organisation et gestion de données, probabilités · `pf` Proportionnalité, fonctions, analyse · `pi` Algorithmique et pensée informatique. Chaque thème de chaque classe se range dans l'un de ces cinq domaines, ce qui permet les vues sur plusieurs années.
 - `verifie: false` sur un automatisme signale que son niveau de classe n'a pas été confirmé (liste du cycle entier).

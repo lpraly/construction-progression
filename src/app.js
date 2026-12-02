@@ -3,14 +3,20 @@
    Structure : constantes -> ressources (packs) -> état -> calculs -> rendu par onglet -> actions -> démarrage. */
 
 /* ============ Constantes ============ */
-const LEVELS=['6e','5e','4e','3e','2de','1re','Tle'];
-const LEVEL_NAME={'6e':'6e','5e':'5e','4e':'4e','3e':'3e','2de':'Seconde','1re':'Première','Tle':'Terminale'};
+const LEVELS=['6e','5e','4e','3e','2de','1re-spe','1re-tech','1re-sci','Tle-comp','Tle-spe','Tle-exp'];
+const LEVEL_NAME={'6e':'6e','5e':'5e','4e':'4e','3e':'3e','2de':'Seconde','1re-spe':'Première · spécialité','1re-tech':'Première · technologique','1re-sci':'Première · enseignement scientifique','Tle-comp':'Terminale · maths complémentaires','Tle-spe':'Terminale · maths spécialité','Tle-exp':'Terminale · maths expertes'};
+/* Anciennes clés (avant l'ajout des profils) : reprises comme spécialité */
+const LEGACY={'1re':'1re-spe','Tle':'Tle-spe'};
 const SCOPES=[
  {id:'an',nom:'L’année du niveau choisi'},
  {id:'c4',nom:'Cycle 4 (5e à 3e)',levels:['5e','4e','3e']},
  {id:'col',nom:'Collège (6e à 3e)',levels:['6e','5e','4e','3e']},
- {id:'lyc',nom:'Lycée (Seconde à Terminale)',levels:['2de','1re','Tle']},
- {id:'all',nom:'De la 6e à la Terminale',levels:LEVELS}
+ {id:'lyc',nom:'Lycée, parcours spécialité (Seconde, 1re spé, Tle spé)',levels:['2de','1re-spe','Tle-spe']},
+ {id:'lyc-exp',nom:'Lycée, spécialité + expertes (Seconde, 1re spé, Tle spé, Tle expertes)',levels:['2de','1re-spe','Tle-spe','Tle-exp']},
+ {id:'lyc-comp',nom:'Lycée, spécialité puis complémentaires (Seconde, 1re spé, Tle complémentaires)',levels:['2de','1re-spe','Tle-comp']},
+ {id:'lyc-sci',nom:'Lycée, enseignement scientifique puis complémentaires (Seconde, 1re sci., Tle complémentaires)',levels:['2de','1re-sci','Tle-comp']},
+ {id:'lyc-tech',nom:'Lycée technologique (Seconde, 1re technologique)',levels:['2de','1re-tech']},
+ {id:'all',nom:'De la 6e à la Terminale (parcours spécialité)',levels:['6e','5e','4e','3e','2de','1re-spe','Tle-spe']}
 ];
 const COMP=['Modéliser','Calculer','Chercher','Raisonner','Représenter','Communiquer'];
 const DOM=[
@@ -50,7 +56,7 @@ function cleanPack(o){
   const arr=(v,n)=>Array.isArray(v)?v.slice(0,n||500):[];
   return {
     schema:SCHEMA,id:s(o.id,60)||uid('p'),nom:s(o.nom,120)||'Pack sans nom',
-    niveau:LEVELS.includes(o.niveau)?o.niveau:'*',annee:s(o.annee,30),statut:s(o.statut,40),note:s(o.note,600),
+    niveau:LEVELS.includes(LEGACY[o.niveau]||o.niveau)?(LEGACY[o.niveau]||o.niveau):'*',annee:s(o.annee,30),statut:s(o.statut,40),note:s(o.note,600),
     sources:arr(o.sources,40).map(x=>({titre:s(x&&x.titre,200),url:/^https:\/\//i.test((x&&x.url)||'')?s(x.url,600):'',date:s(x&&x.date,40),note:s(x&&x.note,300)})),
     themes:arr(o.themes,200).map(t=>({id:s(t&&t.id,40)||uid('t'),dom:DOMIDS.includes(t&&t.dom)?t.dom:'nc',nom:s(t&&t.nom,150),
       objectifs:arr(t&&t.objectifs,80).map(x=>({id:s(x&&x.id,50)||uid('o'),texte:s(x&&x.texte,400)}))})),
@@ -104,6 +110,7 @@ function migrate(o){
   }else if(o.v===2&&o.levels&&typeof o.levels==='object')st=o;
   else return null;
   st.packs=(Array.isArray(st.packs)?st.packs:[]).map(cleanPack);
+  Object.keys(LEGACY).forEach(k=>{if(st.levels&&st.levels[k]&&!st.levels[LEGACY[k]]){st.levels[LEGACY[k]]=st.levels[k];}if(st.levels)delete st.levels[k];if(st.niveau===k)st.niveau=LEGACY[k];});
   st.niveau=LEVELS.includes(st.niveau)?st.niveau:'5e';
   st.scope=SCOPES.some(x=>x.id===st.scope)?st.scope:'an';
   st.titre=String(st.titre||'Ma progression de mathématiques').slice(0,150);

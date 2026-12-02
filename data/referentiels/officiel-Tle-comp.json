@@ -1,0 +1,14 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-Tle-comp",
+  "nom": "Programme de mathématiques complémentaires (terminale générale)",
+  "niveau": "Tle-comp",
+  "annee": "",
+  "statut": "à extraire",
+  "note": "Référentiel à construire à partir du programme officiel : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
+  "sources": [],
+  "themes": [],
+  "automatismes": [],
+  "groupes": [],
+  "demonstrations": []
+}

@@ -1,0 +1,372 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-1re-sci",
+  "nom": "Programme de mathématiques intégré à l'enseignement scientifique (première générale)",
+  "niveau": "1re-sci",
+  "annee": "",
+  "statut": "extrait, à relire",
+  "note": "Extrait de l'annexe « Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale » (document fourni), module destiné aux élèves qui ne suivent pas la spécialité mathématiques. Les contenus exigibles sont ceux de la colonne « Contenus mathématiques » ; les situations et problèmes, indiqués à titre de pistes, ne sont pas repris. À ces automatismes s'ajoutent ceux de la classe de seconde, à entretenir.",
+  "sources": [
+    {
+      "titre": "Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale",
+      "url": "",
+      "date": "",
+      "note": "Document fourni."
+    }
+  ],
+  "themes": [
+    {
+      "id": "crs",
+      "dom": "dp",
+      "nom": "Analyse de l'information chiffrée (statistique à deux caractères)",
+      "objectifs": [
+        {
+          "id": "crs-1",
+          "texte": "Analyser deux caractères qualitatifs : tableau croisé d'effectifs, diagrammes en barres ou circulaires"
+        },
+        {
+          "id": "crs-2",
+          "texte": "Analyser deux caractères quantitatifs : nuage de points"
+        },
+        {
+          "id": "crs-3",
+          "texte": "Déterminer le point moyen et utiliser un ajustement affine (au jugé, droite de Mayer, moindres carrés)"
+        },
+        {
+          "id": "crs-4",
+          "texte": "Interpoler et extrapoler à l'aide d'un ajustement affine"
+        },
+        {
+          "id": "crs-5",
+          "texte": "Utiliser un tableur pour représenter des données en tableau ou diagramme"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Phénomènes aléatoires",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Connaître la probabilité conditionnelle et calculer à l'aide d'un tableau croisé ou d'un arbre pondéré"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Connaître l'indépendance de deux événements ; l'utiliser ou la justifier"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Connaître la répétition d'épreuves de Bernoulli indépendantes ; arbre pour n ≤ 4"
+        },
+        {
+          "id": "pro-4",
+          "texte": "Simuler des tirages indépendants ; approche vulgarisée de la loi des grands nombres"
+        }
+      ]
+    },
+    {
+      "id": "lin",
+      "dom": "pf",
+      "nom": "Variation linéaire",
+      "objectifs": [
+        {
+          "id": "lin-1",
+          "texte": "Reconnaître un phénomène discret ou continu de croissance linéaire et le modéliser"
+        },
+        {
+          "id": "lin-2",
+          "texte": "Connaître les suites arithmétiques : relation de récurrence, terme de rang n, sens de variation, représentation"
+        },
+        {
+          "id": "lin-3",
+          "texte": "Remobiliser les fonctions affines : représentation, sens de variation, taux d'accroissement et coefficient directeur"
+        },
+        {
+          "id": "lin-4",
+          "texte": "Calculer un terme de rang donné d'une suite arithmétique"
+        },
+        {
+          "id": "lin-5",
+          "texte": "Résoudre un problème de seuil dans le cas d'une croissance linéaire"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "dom": "pf",
+      "nom": "Modélisation quadratique",
+      "objectifs": [
+        {
+          "id": "sec-1",
+          "texte": "Associer une parabole à une expression de degré 2 : ax², ax² + c, a(x − x1)(x − x2)"
+        },
+        {
+          "id": "sec-2",
+          "texte": "Déterminer axe de symétrie, sommet et tableau de variation d'une fonction ax² + bx + c (sans formule)"
+        },
+        {
+          "id": "sec-3",
+          "texte": "Utiliser la forme factorisée d'un polynôme de degré 2 pour trouver ses racines et étudier son signe"
+        }
+      ]
+    },
+    {
+      "id": "exp",
+      "dom": "pf",
+      "nom": "Variation exponentielle",
+      "objectifs": [
+        {
+          "id": "exp-1",
+          "texte": "Reconnaître un phénomène discret ou continu de croissance ou décroissance exponentielle et le modéliser"
+        },
+        {
+          "id": "exp-2",
+          "texte": "Connaître les suites géométriques à termes strictement positifs : récurrence, terme de rang n, sens de variation, représentation"
+        },
+        {
+          "id": "exp-3",
+          "texte": "Connaître les fonctions exponentielles x ↦ aˣ (a > 0, x ≥ 0) : propriétés admises, variations, représentation, exposant 1/n"
+        },
+        {
+          "id": "exp-4",
+          "texte": "Calculer un terme de rang donné d'une suite géométrique ; calculer un taux d'évolution moyen"
+        },
+        {
+          "id": "exp-5",
+          "texte": "Estimer des ordres de grandeur d'une quantité en croissance ou décroissance exponentielle"
+        },
+        {
+          "id": "exp-6",
+          "texte": "Résoudre un problème de seuil (calcul, graphique ou outil numérique)"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "evo-1",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Appliquer un taux d'évolution pour calculer une valeur finale ou initiale"
+    },
+    {
+      "id": "evo-2",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer un taux d'évolution et l'exprimer en pourcentage"
+    },
+    {
+      "id": "evo-3",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer le taux d'évolution équivalent à plusieurs évolutions successives"
+    },
+    {
+      "id": "evo-4",
+      "dom": "nc",
+      "theme": "Automatismes : évolutions",
+      "label": "Calculer un taux d'évolution réciproque"
+    },
+    {
+      "id": "cal-1",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Déterminer les solutions d'une équation produit nul"
+    },
+    {
+      "id": "cal-2",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Déterminer le signe d'une expression du premier degré ou d'une expression factorisée du second degré"
+    },
+    {
+      "id": "cal-3",
+      "dom": "nc",
+      "theme": "Automatismes : calcul algébrique",
+      "label": "Développer, factoriser, réduire une expression algébrique simple"
+    },
+    {
+      "id": "gra-1",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Résoudre graphiquement f(x) = k, f(x) < k…"
+    },
+    {
+      "id": "gra-2",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Déterminer graphiquement le signe d'une fonction ou son tableau de variations"
+    },
+    {
+      "id": "gra-3",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Tracer une droite donnée par son équation réduite ou par un point et son coefficient directeur"
+    },
+    {
+      "id": "gra-4",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Lire graphiquement l'équation réduite d'une droite"
+    },
+    {
+      "id": "gra-5",
+      "dom": "pf",
+      "theme": "Automatismes : fonctions et représentations",
+      "label": "Déterminer le coefficient directeur d'une droite à partir de deux points"
+    },
+    {
+      "id": "sdo-1",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Lire un graphique (histogramme, barres, circulaire, boîte, autre) : origine, unités, échelles"
+    },
+    {
+      "id": "sdo-2",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Passer du graphique aux données et inversement"
+    },
+    {
+      "id": "sdo-3",
+      "dom": "dp",
+      "theme": "Automatismes : statistiques",
+      "label": "Calculer et interpréter des indicateurs statistiques pour une série"
+    },
+    {
+      "id": "pcd-1",
+      "dom": "dp",
+      "theme": "Automatismes : probabilités",
+      "label": "Calculer des probabilités conditionnelles depuis un tableau croisé ou un arbre pondéré"
+    },
+    {
+      "id": "pcd-2",
+      "dom": "dp",
+      "theme": "Automatismes : probabilités",
+      "label": "Distinguer P(A ∩ B), P_A(B), P_B(A)"
+    }
+  ],
+  "groupes": [],
+  "demonstrations": [],
+  "proposition": {
+    "note": "Proposition de départ (module à effectif d'heures réduit), sans valeur officielle : 5 séquences sur 30 semaines environ, à adapter à l'horaire de votre établissement.",
+    "sequences": [
+      {
+        "id": "crs",
+        "titre": "Analyse croisée de deux caractères",
+        "themes": [
+          "crs"
+        ],
+        "semaines": 6,
+        "competences": [
+          "Représenter",
+          "Modéliser",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "lin",
+        "titre": "Variation linéaire",
+        "themes": [
+          "lin"
+        ],
+        "semaines": 6,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "pro",
+        "titre": "Phénomènes aléatoires",
+        "themes": [
+          "pro"
+        ],
+        "semaines": 6,
+        "competences": [
+          "Modéliser",
+          "Raisonner",
+          "Communiquer"
+        ]
+      },
+      {
+        "id": "sec",
+        "titre": "Modélisation quadratique",
+        "themes": [
+          "sec"
+        ],
+        "semaines": 5,
+        "competences": [
+          "Représenter",
+          "Modéliser",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "exp",
+        "titre": "Variation exponentielle",
+        "themes": [
+          "exp"
+        ],
+        "semaines": 7,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Représenter"
+        ],
+        "prerequis": [
+          "lin"
+        ]
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Tableur et outils numériques",
+        "desc": "Un temps de tableur ou de programmation à chaque partie",
+        "themes": [],
+        "chaque": 3,
+        "debut": 2
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "evo-1",
+        "seq": "exp"
+      },
+      {
+        "id": "evo-3",
+        "seq": "exp"
+      },
+      {
+        "id": "cal-1",
+        "seq": "sec"
+      },
+      {
+        "id": "cal-2",
+        "seq": "sec"
+      },
+      {
+        "id": "gra-1",
+        "seq": "lin"
+      },
+      {
+        "id": "gra-3",
+        "seq": "lin"
+      },
+      {
+        "id": "sdo-1",
+        "seq": "crs"
+      },
+      {
+        "id": "pcd-1",
+        "seq": "pro"
+      },
+      {
+        "id": "pcd-2",
+        "seq": "pro"
+      }
+    ]
+  }
+}

@@ -47,7 +47,8 @@ Les thèmes, objectifs, automatismes et démonstrations proposés viennent de **
 | 6e | extrait du programme de cycle 3, **à relire** |
 | 5e, 4e, 3e | extraits du programme de cycle 4 et du tableau des automatismes par classe, **à relire** |
 | Seconde | extrait du programme de seconde GT, **à relire** |
-| Première, Terminale | **à extraire** (gabarits vides) |
+| Première · spécialité, technologique, enseignement scientifique | extraits des programmes officiels, **à relire** |
+| Terminale · complémentaires, spécialité, expertes | **à extraire** (gabarits vides) |
 
 Le texte officiel fait foi. Voir `docs/EXTRACTION.md` pour constituer ou mettre à jour un référentiel, et `docs/FORMAT.md` pour le format.
 

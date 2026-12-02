@@ -1,0 +1,619 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-1re-tech",
+  "nom": "Programme de mathématiques de première technologique",
+  "niveau": "1re-tech",
+  "annee": "",
+  "statut": "extrait, à relire",
+  "note": "Extrait du programme de première technologique (séries STD2A, STHR, STI2D, STL, STMG et ST2S ; document fourni). Ce programme porte sur tout le cycle terminal : n'ont été retenus ici que les contenus de première ; le programme précise que l'expression du terme général des suites, les arbres de probabilités à plusieurs épreuves et la formule des probabilités totales relèvent de la terminale. Pour la série STD2A, l'algorithmique est remplacée par des activités géométriques (thème « geo »). La répartition fine entre première et terminale des autres éléments est à ajuster avec votre équipe.",
+  "sources": [
+    {
+      "titre": "Programme de mathématiques de première technologique (STD2A, STHR, STI2D, STL, STMG, ST2S)",
+      "url": "",
+      "date": "",
+      "note": "Document fourni."
+    }
+  ],
+  "themes": [
+    {
+      "id": "log",
+      "dom": "nc",
+      "nom": "Vocabulaire ensembliste et logique",
+      "objectifs": [
+        {
+          "id": "log-1",
+          "texte": "Connaître élément, sous-ensemble, appartenance, inclusion, réunion, intersection, complémentaire ; ensembles de nombres et intervalles"
+        },
+        {
+          "id": "log-2",
+          "texte": "Utiliser correctement les connecteurs « et », « ou »"
+        },
+        {
+          "id": "log-3",
+          "texte": "Identifier le statut d'une égalité (identité, équation) et des lettres (variable, indéterminée, inconnue, paramètre)"
+        },
+        {
+          "id": "log-4",
+          "texte": "Utiliser un contre-exemple pour infirmer une proposition universelle"
+        },
+        {
+          "id": "log-5",
+          "texte": "Distinguer une proposition de sa réciproque ; employer « condition nécessaire », « condition suffisante », « équivalence logique »"
+        },
+        {
+          "id": "log-6",
+          "texte": "Expliciter la nature des raisonnements : disjonction des cas, contraposée, absurde"
+        }
+      ]
+    },
+    {
+      "id": "inf",
+      "dom": "pi",
+      "nom": "Algorithmique et programmation (sauf STD2A)",
+      "objectifs": [
+        {
+          "id": "inf-1",
+          "texte": "Utiliser un générateur de nombres aléatoires entre 0 et 1 pour simuler une loi de Bernoulli"
+        },
+        {
+          "id": "inf-2",
+          "texte": "Utiliser un compteur et un accumulateur (somme, produit)"
+        },
+        {
+          "id": "inf-3",
+          "texte": "Identifier entrées et sorties d'une fonction ; structurer un programme avec des fonctions"
+        },
+        {
+          "id": "inf-4",
+          "texte": "Générer une liste (extension, ajouts successifs, compréhension) ; manipuler ses éléments et indices ; itérer"
+        },
+        {
+          "id": "inf-5",
+          "texte": "Traiter un fichier de données réelles pour en extraire de l'information"
+        },
+        {
+          "id": "inf-6",
+          "texte": "Réaliser un tableau croisé de deux critères à partir de données brutes"
+        }
+      ]
+    },
+    {
+      "id": "geo",
+      "dom": "eg",
+      "nom": "Activités géométriques (série STD2A)",
+      "objectifs": [
+        {
+          "id": "geo-1",
+          "texte": "Analyser et construire des polygones réguliers à l'aide d'un motif élémentaire et de transformations"
+        },
+        {
+          "id": "geo-2",
+          "texte": "Calculer distances, angles, aires et périmètres associés aux polygones réguliers"
+        },
+        {
+          "id": "geo-3",
+          "texte": "Créer une figure à partir d'un motif par répétition d'une ou deux transformations"
+        },
+        {
+          "id": "geo-4",
+          "texte": "Analyser une frise ou un pavage et en rechercher un motif élémentaire"
+        },
+        {
+          "id": "geo-5",
+          "texte": "Utiliser un repère de l'espace : coordonnées d'un point, distance entre deux points"
+        },
+        {
+          "id": "geo-6",
+          "texte": "Utiliser la perspective cavalière (projection parallèle, propriétés conservées ou non)"
+        },
+        {
+          "id": "geo-7",
+          "texte": "Construire des sections planes de cubes et de cylindres de révolution ; ellipses"
+        },
+        {
+          "id": "geo-8",
+          "texte": "Représenter en perspective l'image d'un cercle à partir d'un carré circonscrit"
+        }
+      ]
+    },
+    {
+      "id": "sui",
+      "dom": "pf",
+      "nom": "Suites numériques (première)",
+      "objectifs": [
+        {
+          "id": "sui-1",
+          "texte": "Connaître différents modes de génération d'une suite ; sens de variation ; nuage de points (n, u(n))"
+        },
+        {
+          "id": "sui-2",
+          "texte": "Utiliser la notation u(n) avant un"
+        },
+        {
+          "id": "sui-3",
+          "texte": "Connaître suites arithmétiques et géométriques par leur relation de récurrence, sens de variation, représentation graphique"
+        },
+        {
+          "id": "sui-4",
+          "texte": "Modéliser une situation à l'aide d'une suite"
+        },
+        {
+          "id": "sui-5",
+          "texte": "Reconnaître un modèle discret de croissance linéaire ou exponentielle"
+        },
+        {
+          "id": "sui-6",
+          "texte": "Calculer un terme de rang donné défini par relation fonctionnelle ou de récurrence"
+        },
+        {
+          "id": "sui-7",
+          "texte": "Réaliser et exploiter la représentation graphique d'une suite"
+        },
+        {
+          "id": "sui-8",
+          "texte": "Conjecturer et démontrer qu'une suite est arithmétique ou géométrique ; sens de variation par la raison"
+        },
+        {
+          "id": "sui-9",
+          "texte": "Algorithmique : terme de rang donné, somme finie, liste de termes, problème de seuil"
+        }
+      ]
+    },
+    {
+      "id": "fon",
+      "dom": "pf",
+      "nom": "Fonctions de la variable réelle",
+      "objectifs": [
+        {
+          "id": "fon-1",
+          "texte": "Utiliser les modes de représentation d'une fonction ; notations y = f(x) et x ↦ f(x)"
+        },
+        {
+          "id": "fon-2",
+          "texte": "Calculer un taux de variation entre deux valeurs ; lien entre monotonie et signe du taux de variation"
+        },
+        {
+          "id": "fon-3",
+          "texte": "Étudier les fonctions polynômes de degré 2 : x ↦ ax², ax² + b, a(x − x1)(x − x2) ; axes de symétrie, racines, signe"
+        },
+        {
+          "id": "fon-4",
+          "texte": "Étudier les fonctions polynômes de degré 3 : x ↦ ax³, ax³ + b, a(x − x1)(x − x2)(x − x3) ; racine cubique"
+        },
+        {
+          "id": "fon-5",
+          "texte": "Modéliser la dépendance entre deux grandeurs par une fonction"
+        },
+        {
+          "id": "fon-6",
+          "texte": "Résoudre graphiquement f(x) = k, f(x) < k, f(x) > k"
+        },
+        {
+          "id": "fon-7",
+          "texte": "Interpréter le taux de variation comme pente de la sécante"
+        },
+        {
+          "id": "fon-8",
+          "texte": "Factoriser dans des cas simples un trinôme dont on connaît une racine ; résoudre x² = c et x³ = c"
+        },
+        {
+          "id": "fon-9",
+          "texte": "Algorithmique : valeur approchée d'une solution par balayage"
+        }
+      ]
+    },
+    {
+      "id": "der",
+      "dom": "pf",
+      "nom": "Dérivation",
+      "objectifs": [
+        {
+          "id": "der-1",
+          "texte": "Approche graphique du nombre dérivé : sécantes, taux de variation en un point, tangente comme position limite"
+        },
+        {
+          "id": "der-2",
+          "texte": "Définir le nombre dérivé comme limite du taux de variation ; équation réduite de la tangente"
+        },
+        {
+          "id": "der-3",
+          "texte": "Connaître la fonction dérivée de x ↦ x² et x ↦ x³ ; dérivée d'une somme, de kf, d'un polynôme de degré ≤ 3"
+        },
+        {
+          "id": "der-4",
+          "texte": "Relier sens de variation et signe de la dérivée ; tableau de variations, extremums"
+        },
+        {
+          "id": "der-5",
+          "texte": "Construire la tangente et déterminer son équation réduite"
+        },
+        {
+          "id": "der-6",
+          "texte": "Étudier le sens de variation et les extremums d'un polynôme de degré ≤ 3"
+        }
+      ]
+    },
+    {
+      "id": "crs",
+      "dom": "dp",
+      "nom": "Croisement de deux variables catégorielles",
+      "objectifs": [
+        {
+          "id": "crs-1",
+          "texte": "Utiliser un tableau croisé d'effectifs"
+        },
+        {
+          "id": "crs-2",
+          "texte": "Calculer des fréquences conditionnelles et marginales"
+        },
+        {
+          "id": "crs-3",
+          "texte": "Compléter un tableau croisé par des raisonnements sur les effectifs ou les fréquences conditionnelles"
+        },
+        {
+          "id": "crs-4",
+          "texte": "Traiter au moins un fichier de données individuelles anonymes (OpenData)"
+        },
+        {
+          "id": "crs-5",
+          "texte": "Algorithmique : filtrer des individus (ET, OU, NON), dresser un tableau croisé à partir d'un fichier"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "dom": "dp",
+      "nom": "Probabilités conditionnelles",
+      "objectifs": [
+        {
+          "id": "pro-1",
+          "texte": "Connaître la probabilité conditionnelle P_A(B) = Card(A ∩ B)/Card(A)"
+        },
+        {
+          "id": "pro-2",
+          "texte": "Calculer des probabilités conditionnelles à partir d'un tableau croisé d'effectifs"
+        },
+        {
+          "id": "pro-3",
+          "texte": "Donner du sens aux tests diagnostiques : faux positifs, faux négatifs, spécificité, sensibilité"
+        }
+      ]
+    },
+    {
+      "id": "epi",
+      "dom": "dp",
+      "nom": "Expériences à plusieurs épreuves indépendantes",
+      "objectifs": [
+        {
+          "id": "epi-1",
+          "texte": "Connaître la probabilité associée à une expérience à deux épreuves indépendantes (modèle produit)"
+        },
+        {
+          "id": "epi-2",
+          "texte": "Connaître la répétition d'épreuves de Bernoulli indépendantes (n ≤ 4) ; probabilité d'un chemin"
+        },
+        {
+          "id": "epi-3",
+          "texte": "Représenter par un arbre de probabilités une expérience à deux épreuves, ou n ≤ 4 épreuves de Bernoulli"
+        }
+      ]
+    },
+    {
+      "id": "va",
+      "dom": "dp",
+      "nom": "Variables aléatoires",
+      "objectifs": [
+        {
+          "id": "va-1",
+          "texte": "Connaître variable aléatoire discrète : loi, espérance"
+        },
+        {
+          "id": "va-2",
+          "texte": "Connaître la loi de Bernoulli de paramètre p et son espérance"
+        },
+        {
+          "id": "va-3",
+          "texte": "Interpréter {X = a}, {X ≤ a} et calculer P(X = a), P(X ≤ a)"
+        },
+        {
+          "id": "va-4",
+          "texte": "Calculer et interpréter l'espérance en contexte"
+        },
+        {
+          "id": "va-5",
+          "texte": "Simuler N échantillons de taille n d'une loi de Bernoulli ; histogramme ou nuage de points des fréquences des 1"
+        },
+        {
+          "id": "va-6",
+          "texte": "Interpréter la distance à p de la fréquence observée (fluctuation d'échantillonnage)"
+        }
+      ]
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "prp-1",
+      "dom": "nc",
+      "theme": "Automatismes : proportions et évolutions",
+      "label": "Calculer, appliquer, exprimer une proportion (décimale, fractionnaire, pourcentage) ; proportion d'une proportion"
+    },
+    {
+      "id": "prp-2",
+      "dom": "nc",
+      "theme": "Automatismes : proportions et évolutions",
+      "label": "Passer de « augmenter de 5 % » à « multiplier par 1,05 » (et « diminuer de 5 % » à « multiplier par 0,95 »)"
+    },
+    {
+      "id": "prp-3",
+      "dom": "nc",
+      "theme": "Automatismes : proportions et évolutions",
+      "label": "Appliquer un taux d'évolution pour calculer une valeur finale ou initiale ; calculer un taux d'évolution"
+    },
+    {
+      "id": "prp-4",
+      "dom": "nc",
+      "theme": "Automatismes : proportions et évolutions",
+      "label": "Interpréter un indice de base 100 ; calculer un indice"
+    },
+    {
+      "id": "prp-5",
+      "dom": "nc",
+      "theme": "Automatismes : proportions et évolutions",
+      "label": "Calculer le taux d'évolution équivalent à plusieurs évolutions successives ; le taux réciproque"
+    },
+    {
+      "id": "cal-1",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Opérations et comparaisons entre fractions simples ; opérations sur les puissances"
+    },
+    {
+      "id": "cal-2",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Passer d'une écriture à une autre (décimale, fractionnaire, scientifique) ; estimer un ordre de grandeur"
+    },
+    {
+      "id": "cal-3",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Effectuer des conversions d'unités"
+    },
+    {
+      "id": "cal-4",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Résoudre une équation ou inéquation du premier degré, une équation x² = a"
+    },
+    {
+      "id": "cal-5",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Déterminer le signe d'une expression du premier degré ou d'une expression factorisée du second degré"
+    },
+    {
+      "id": "cal-6",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Isoler une variable dans une égalité ou inégalité ; appliquer une formule (autres disciplines)"
+    },
+    {
+      "id": "cal-7",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Développer, factoriser, réduire une expression algébrique simple"
+    },
+    {
+      "id": "cal-8",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Déterminer graphiquement images et antécédents ; résoudre f(x) = k, f(x) < k"
+    },
+    {
+      "id": "cal-9",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Déterminer graphiquement le signe d'une fonction ou son tableau de variations ; exploiter une équation de courbe"
+    },
+    {
+      "id": "cal-10",
+      "dom": "nc",
+      "theme": "Automatismes : calcul et fonctions",
+      "label": "Tracer une droite (équation réduite, point et coefficient directeur) ; lire ou déterminer son équation réduite"
+    },
+    {
+      "id": "gra-1",
+      "dom": "dp",
+      "theme": "Automatismes : représentations graphiques",
+      "label": "Lire un graphique, histogramme, diagramme en barres, circulaire ou en boîte (origine, unités, échelles)"
+    },
+    {
+      "id": "gra-2",
+      "dom": "dp",
+      "theme": "Automatismes : représentations graphiques",
+      "label": "Passer du graphique aux données et vice-versa"
+    }
+  ],
+  "groupes": [],
+  "demonstrations": [],
+  "proposition": {
+    "note": "Proposition de départ pour une année de 34 semaines, sans valeur officielle : un exemple à retravailler (sans les activités géométriques de la série STD2A).",
+    "sequences": [
+      {
+        "id": "fon1",
+        "titre": "Fonctions : modèles et résolutions graphiques",
+        "themes": [
+          "fon"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "sui",
+        "titre": "Suites numériques",
+        "themes": [
+          "sui"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Représenter"
+        ]
+      },
+      {
+        "id": "fon2",
+        "titre": "Polynômes de degré 2 et 3",
+        "themes": [
+          "fon"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Calculer",
+          "Représenter",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "fon1"
+        ]
+      },
+      {
+        "id": "der",
+        "titre": "Dérivation",
+        "themes": [
+          "der"
+        ],
+        "semaines": 5,
+        "competences": [
+          "Calculer",
+          "Représenter",
+          "Raisonner"
+        ],
+        "prerequis": [
+          "fon2"
+        ]
+      },
+      {
+        "id": "crs",
+        "titre": "Tableaux croisés et fichiers de données",
+        "themes": [
+          "crs"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Communiquer",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "pro",
+        "titre": "Probabilités conditionnelles",
+        "themes": [
+          "pro"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Calculer",
+          "Communiquer"
+        ],
+        "prerequis": [
+          "crs"
+        ]
+      },
+      {
+        "id": "epi",
+        "titre": "Épreuves indépendantes et arbres",
+        "themes": [
+          "epi"
+        ],
+        "semaines": 3,
+        "competences": [
+          "Modéliser",
+          "Représenter",
+          "Calculer"
+        ]
+      },
+      {
+        "id": "va",
+        "titre": "Variables aléatoires et loi de Bernoulli",
+        "themes": [
+          "va"
+        ],
+        "semaines": 4,
+        "competences": [
+          "Modéliser",
+          "Chercher",
+          "Communiquer"
+        ]
+      }
+    ],
+    "fils": [
+      {
+        "nom": "Algorithmique et Python / tableur",
+        "desc": "Situations algorithmiques de chaque partie",
+        "themes": [
+          "inf"
+        ],
+        "chaque": 3,
+        "debut": 2
+      },
+      {
+        "nom": "Logique et raisonnement",
+        "desc": "Réciproque, contre-exemple, condition nécessaire et suffisante",
+        "themes": [
+          "log"
+        ],
+        "chaque": 4,
+        "debut": 1
+      }
+    ],
+    "automatismes": [
+      {
+        "id": "prp-2",
+        "seq": "sui"
+      },
+      {
+        "id": "prp-3",
+        "seq": "sui"
+      },
+      {
+        "id": "cal-3",
+        "seq": "fon1"
+      },
+      {
+        "id": "cal-4",
+        "seq": "fon1"
+      },
+      {
+        "id": "cal-8",
+        "seq": "fon1"
+      },
+      {
+        "id": "cal-10",
+        "seq": "fon1"
+      },
+      {
+        "id": "cal-5",
+        "seq": "fon2"
+      },
+      {
+        "id": "cal-7",
+        "seq": "fon2"
+      },
+      {
+        "id": "gra-1",
+        "seq": "crs"
+      },
+      {
+        "id": "prp-1",
+        "seq": "crs"
+      }
+    ]
+  }
+}

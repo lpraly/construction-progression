@@ -1,0 +1,14 @@
+{
+  "schema": "progression-referentiel/1",
+  "id": "officiel-Tle-spe",
+  "nom": "Programme de mathématiques de terminale générale (spécialité)",
+  "niveau": "Tle-spe",
+  "annee": "",
+  "statut": "à extraire",
+  "note": "Référentiel à construire à partir du programme officiel : voir docs/EXTRACTION.md. Tant qu'il est vide, l'outil reste utilisable avec des séquences libres ou un pack personnel (onglet Ressources).",
+  "sources": [],
+  "themes": [],
+  "automatismes": [],
+  "groupes": [],
+  "demonstrations": []
+}
