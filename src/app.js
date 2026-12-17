@@ -35,6 +35,7 @@ const CAP=4;
 const MARK={D:'Découverte',R:'Rappel',T:'Test'};
 const KEY='atelier-progression-v2',OLDKEY='atelier-progression-v1';
 const SCHEMA='progression-referentiel/1';
+const GPAL=['#4E79A7','#F28E2B','#E15759','#76B7B2','#59A14F','#EDC948','#B07AA1','#FF9DA7','#9C755F','#BAB0AC','#2F4B7C'];
 const TYPES=[
  {id:'objectifs',titre:'Thèmes et objectifs d’apprentissage',desc:'Alimente le choix des thèmes et la liste d’objectifs à cocher dans chaque séquence.'},
  {id:'automatismes',titre:'Automatismes',desc:'Alimente la banque de la grille RETA. Un pack peut regrouper des automatismes à votre façon.'},
@@ -83,7 +84,7 @@ const OFF={};
 
 /* ============ État ============ */
 let S=null,tab='seq',sel=null,DL=null,editPack=null,EMBED=false;
-function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{},origine:null};}
+function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],grp:{groups:[]},src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{},origine:null};}
 function mkSeq(o){return Object.assign({id:uid('s'),titre:'Nouvelle séquence',dom:'nc',themes:[],objs:[],objectif:'',weeks:2,comp:[],activites:'',props:'',prereq:[],prereqTxt:'',evalType:'Quiz / test court',eval:'',reprise:null},o||{});}
 function normLevel(v){
   const d=newLevel(),a=x=>Array.isArray(x)?x:[];
@@ -92,6 +93,7 @@ function normLevel(v){
   d.seqs=a(v.seqs).map(s=>{const q=mkSeq(s);q.themes=a(q.themes);q.objs=a(q.objs);q.comp=a(q.comp).filter(c=>COMP.includes(c));q.prereq=a(q.prereq);q.weeks=clamp(parseInt(q.weeks,10)||1,1,30);if(!DOMIDS.includes(q.dom))q.dom='nc';return q;});
   d.fils=a(v.fils).map(f=>({id:f.id||uid('f'),nom:String(f.nom||''),desc:String(f.desc||''),color:FILCOL.includes(f.color)?f.color:FILCOL[0],themes:a(f.themes),weeks:a(f.weeks).map(Number).filter(n=>n>=1&&n<=60)}));
   d.auto=a(v.auto).map(x=>({id:x.id||uid('a'),label:String(x.label||''),dom:DOMIDS.includes(x.dom)?x.dom:'nc',theme:String(x.theme||''),seq:x.seq||null,intro:x.intro||null,cells:x.cells&&typeof x.cells==='object'?x.cells:{}}));
+  d.grp={groups:a(v.grp&&v.grp.groups).slice(0,40).map((g,i)=>({id:String(g&&g.id||uid('g')).slice(0,50),nom:String(g&&g.nom||'').slice(0,120),col:/^#[0-9a-f]{6}$/i.test(g&&g.col)?g.col:GPAL[i%GPAL.length],items:a(g&&g.items).map(x=>String(x).slice(0,50)).slice(0,300)}))};
   d.src=Object.assign(d.src,v.src&&typeof v.src==='object'?v.src:{});
   d.cache=v.cache&&typeof v.cache==='object'?v.cache:{};
   d.origine=['vierge','proposition','proposition-auto','perso'].includes(v.origine)?v.origine:null;
@@ -254,14 +256,14 @@ function renderHead(){
    <div class="stat"><b>${th.length?cv+' / '+th.length:'–'}</b><span>thèmes du référentiel abordés</span></div>
    <div class="stat"><b>${v.fils.length}</b><span>fils rouges</span></div>
    <div class="stat"><b>${v.auto.length}</b><span>automatismes programmés</span></div>`;
-  const T=[['seq','Séquences'],['fil','Fils rouges'],['auto','Automatismes (RETA)'],['res','Ressources'],['view','Vue d’ensemble'],['export','Exporter']];
+  const T=[['seq','Séquences'],['fil','Fils rouges'],['auto','Automatismes (RETA)'],['grp','Regroupements'],['res','Ressources'],['view','Vue d’ensemble'],['export','Exporter']];
   $('tabs').innerHTML=T.map(t=>`<button class="tab" role="tab" aria-selected="${tab===t[0]}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
 }
 function render(){
   layout(V());
   if(!sel||!V().seqs.find(s=>s.id===sel))sel=V().seqs[0]?V().seqs[0].id:null;
   renderHead();
-  const f={seq:rSeq,fil:rFil,auto:rAuto,res:rRes,view:rView,export:rExport}[tab];
+  const f={seq:rSeq,fil:rFil,auto:rAuto,grp:rGrp,res:rRes,view:rView,export:rExport}[tab];
   const gw0=document.querySelector('.gridwrap'),keepX=gw0?gw0.scrollLeft:0;
   $('app').innerHTML=f();
   const gw=document.querySelector('.gridwrap');if(gw)gw.scrollLeft=keepX;
@@ -608,6 +610,13 @@ function addPack(o){
 function setTheme(L,id,on){const v=lv(L);const s=cur();if(!s)return;if(on){const i=themeInfo(L,id);v.cache[id]={nom:i.nom,dom:i.dom};}}
 const A={
  tab:t=>{tab=t.dataset.v;render();},
+ 'grp-add':()=>{const g=V().grp.groups;g.push({id:uid('g'),nom:'Nouveau regroupement',col:GPAL[g.length%GPAL.length],items:[]});render();},
+ 'grp-themes':()=>{const m=new Map();autosOf(S.niveau).forEach(a=>{const k=a.theme||DOMSHORT[a.dom];if(!m.has(k))m.set(k,[]);m.get(k).push(a.id);});V().grp.groups=[...m].map(([nom,items],i)=>({id:uid('g'),nom,col:GPAL[i%GPAL.length],items}));render();say('Un regroupement par thème a été créé : renommez, fusionnez ou déplacez à votre guise.');},
+ 'grp-pack':()=>{V().grp.groups=groupsOf(S.niveau).map((g,i)=>({id:uid('g'),nom:g.nom,col:GPAL[i%GPAL.length],items:g.automatismes.slice()}));render();say('Regroupements du pack chargés.');},
+ 'grp-up':t=>{const a=V().grp.groups,i=a.findIndex(g=>g.id===t.dataset.gid);if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];render();}},
+ 'grp-down':t=>{const a=V().grp.groups,i=a.findIndex(g=>g.id===t.dataset.gid);if(i>=0&&i<a.length-1){[a[i+1],a[i]]=[a[i],a[i+1]];render();}},
+ 'grp-del':t=>{const v=V();v.grp.groups=v.grp.groups.filter(g=>g.id!==t.dataset.gid);render();},
+ 'grp-svg':t=>{const parts=sankeyParts(S.niveau),i=+t.dataset.i,gs=parts[i];if(!gs)return;const titre='Automatismes de '+LEVEL_NAME[S.niveau]+(parts.length>1?' — partie '+(i+1)+' sur '+parts.length:'');saveFile('regroupements-'+S.niveau+(parts.length>1?'-partie'+(i+1):'')+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+sankeySVG(gs,titre),'image/svg+xml','Diagramme');},
  sel:t=>{sel=t.dataset.v;render();},
  'add-seq':()=>{const s=mkSeq({});V().seqs.push(s);sel=s.id;render();say('Séquence ajoutée à la fin. Faites-la glisser à sa place.');},
  'add-theme':t=>{const th=themeInfo(S.niveau,t.dataset.v);V().cache[th.id]={nom:th.nom,dom:th.dom};const s=mkSeq({titre:th.nom,themes:[th.id],dom:th.dom,weeks:2});V().seqs.push(s);sel=s.id;render();say('Séquence créée à la fin de la liste.');},
@@ -690,6 +699,7 @@ const A={
      if(n==='level'){A.blank();say('Classe vidée.');return;}
      else if(n==='all'){const nv=S.niveau;S=emptyState();S.niveau=nv;sel=null;editPack=null;say('Tout est effacé.');}
      else if(n==='proposal'){if(applyProposition(S.niveau)){sel=null;tab='seq';say('Proposition par défaut rechargée.');}}
+     else if(n==='grp-clear'){V().grp.groups=[];say('Les automatismes sont remis en vrac.');}
      else if(n==='pk-del'){const id=t.dataset.id;S.packs=S.packs.filter(p=>p.id!==id);LEVELS.forEach(L=>{if(S.levels[L])TYPES.forEach(x=>{if(S.levels[L].src[x.id]===id)S.levels[L].src[x.id]='officiel';});});if(editPack===id)editPack=null;say('Pack supprimé.');}
      render();
    }else{t.classList.add('armed');t.textContent='Confirmer';setTimeout(()=>{if(t.isConnected)render();},4000);}
@@ -704,6 +714,7 @@ document.addEventListener('change',ev=>{
   if(t.id==='importfile'){const file=t.files&&t.files[0];if(!file)return;readFile(file,o=>{const st=migrate(o);if(!st){say('Ce fichier n’est pas une sauvegarde de cet outil.');return;}S=st;EMBED=false;sel=null;tab='seq';render();say('Sauvegarde ouverte.');});t.value='';return;}
   if(t.id==='importpack'){const file=t.files&&t.files[0];if(!file)return;readFile(file,o=>addPack(o));t.value='';return;}
   if(t.dataset.in==='niveau'){S.niveau=LEVELS.includes(t.value)?t.value:'5e';sel=null;render();return;}
+  if(t.dataset.in==='grpmv'){if(t.value){moveChip(t.dataset.id,t.value==='__free'?'':t.value);render();}return;}
   if(t.dataset.in==='scope'){S.scope=t.value;render();return;}
   if(t.dataset.in==='src'){V().src[t.dataset.t]=t.value;render();return;}
   if(t.dataset.re==='plan'){const a=V().auto.find(x=>x.id===t.dataset.id);a.seq=t.value||null;planOneOn(V(),a);render();return;}
@@ -712,6 +723,7 @@ document.addEventListener('change',ev=>{
 document.addEventListener('input',ev=>{
   const t=ev.target,kind=t.dataset.in,k=t.dataset.k;if(!kind)return;
   const P=()=>S.packs.find(p=>p.id===t.dataset.pid);
+  if(kind==='grpf'){const g=V().grp.groups.find(x=>x.id===t.dataset.gid);if(g&&k){g[k]=k==='col'&&!/^#[0-9a-f]{6}$/i.test(t.value)?g.col:t.value;if(k==='col'){const b=t.closest('.gbox');if(b)b.style.setProperty('--gc',g.col);}save();refreshSankey();}return;}
   if(kind==='weeks'){const n=parseInt(t.value,10);if(n>=10&&n<=40){V().weeks=n;save();}return;}
   if(kind==='meta'){S.titre=t.value;save();return;}
   if(kind==='packf'){const p=P();if(p&&k){p[k]=t.value;save();}return;}
@@ -724,6 +736,86 @@ document.addEventListener('input',ev=>{
   if(kind==='seq'&&k==='titre'){const c=document.querySelector(`[data-seqcard][data-id="${o.id}"] .ct`);if(c)c.textContent=(V().seqs.indexOf(o)+1)+'. '+o.titre;}
   save();
 });
+
+/* ============ Regroupements d'automatismes + diagramme de Sankey ============ */
+function grpData(L){
+  const bank=autosOf(L),by=new Map(bank.map(a=>[a.id,a])),seen=new Set();
+  const groups=lv(L).grp.groups.map(g=>({id:g.id,nom:g.nom,col:g.col,items:g.items.filter(i=>by.has(i)&&!seen.has(i)&&seen.add(i)).map(i=>by.get(i))}));
+  return {groups,free:bank.filter(a=>!seen.has(a.id))};
+}
+function wrapTxt(t,n,max){
+  const w=String(t).split(/\s+/),l=[];let c='';
+  w.forEach(x=>{if((c+' '+x).trim().length>n&&c){l.push(c);c=x;}else c=(c+' '+x).trim();});
+  if(c)l.push(c);
+  if(l.length>max){const k=l.slice(0,max);k[max-1]=k[max-1].replace(/[\s,;:.]+$/,'').slice(0,n-1)+'…';return k;}
+  return l;
+}
+function sankeyParts(L){
+  const d=grpData(L),gs=d.groups.filter(g=>g.items.length);
+  if(d.free.length)gs.push({id:'',nom:'Non classés',col:'#BAB0AC',items:d.free});
+  const n=gs.reduce((a,g)=>a+g.items.length,0),k=Math.max(1,Math.ceil(n/22)),target=n/k,parts=[];
+  let cur=[],c=0;
+  gs.forEach(g=>{if(cur.length&&c+g.items.length>target*1.15&&parts.length<k-1){parts.push(cur);cur=[];c=0;}cur.push(g);c+=g.items.length;});
+  if(cur.length)parts.push(cur);
+  return parts;
+}
+function sankeySVG(groups,titre){
+  const W=1600,H=1131,LN=620,RN=1130,TH=22,top=100,avail=H-top-50,FONT="font-family=\"Marianne, 'Segoe UI', Arial, sans-serif\"";
+  const items=[];groups.forEach(g=>g.items.forEach(it=>items.push({it,g})));
+  const n=items.length,G=groups.length;if(!n)return '';
+  const slot=Math.min(58,avail/n),t=Math.min(36,slot*0.72),pad=18;
+  const lh=n*slot,lstart=top+(avail-lh)/2,rh=n*t+(G-1)*pad,rstart=top+(avail-rh)/2;
+  let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" ${FONT} role="img" aria-label="${e(titre)}"><rect width="${W}" height="${H}" fill="#ffffff"/><text x="30" y="52" font-size="26" font-weight="700" fill="#111">${e(titre)}</text>`;
+  let links='',nodes='',labs='',li=0,ry=rstart;
+  groups.forEach(g=>{
+    const gy=ry;let k=0;
+    g.items.forEach(it=>{
+      const y0=lstart+li*slot+(slot-t)/2,y1=gy+k*t,x0=LN+TH,x1=RN,xm=(x0+x1)/2;
+      links+=`<path d="M${x0},${y0.toFixed(1)}C${xm},${y0.toFixed(1)} ${xm},${y1.toFixed(1)} ${x1},${y1.toFixed(1)}L${x1},${(y1+t).toFixed(1)}C${xm},${(y1+t).toFixed(1)} ${xm},${(y0+t).toFixed(1)} ${x0},${(y0+t).toFixed(1)}Z" fill="${g.col}" fill-opacity="0.45"><title>${e(it.label)} → ${e(g.nom)}</title></path>`;
+      nodes+=`<rect x="${LN}" y="${y0.toFixed(1)}" width="${TH}" height="${t.toFixed(1)}" fill="${g.col}"/>`;
+      const ls=wrapTxt(it.label,66,2),fs=ls.length>1?14:15,ly=y0+t/2-(ls.length-1)*fs*0.6+fs*0.35;
+      labs+=`<text x="${LN-10}" y="${ly.toFixed(1)}" text-anchor="end" font-size="${fs}" fill="#111">${ls.map((x,j)=>`<tspan x="${LN-10}" dy="${j?fs*1.2:0}">${e(x)}</tspan>`).join('')}<title>${e(it.label)}</title></text>`;
+      k++;li++;
+    });
+    const hh=g.items.length*t;
+    nodes+=`<rect x="${RN}" y="${gy.toFixed(1)}" width="${TH}" height="${hh.toFixed(1)}" fill="${g.col}"/>`;
+    const gl=wrapTxt(g.nom||'Sans nom',36,3),gfs=19,gy0=gy+hh/2-(gl.length-1)*gfs*0.6+gfs*0.35;
+    labs+=`<text x="${RN+TH+12}" y="${gy0.toFixed(1)}" font-size="${gfs}" font-weight="700" fill="#111">${gl.map((x,j)=>`<tspan x="${RN+TH+12}" dy="${j?gfs*1.2:0}">${e(x)}</tspan>`).join('')}</text>`;
+    ry+=hh+pad;
+  });
+  return out+links+nodes+labs+'</svg>';
+}
+function sankeyHTML(L){
+  const parts=sankeyParts(L);
+  if(!parts.length)return '<p class="mute">Aucun automatisme dans le pack choisi pour cette classe.</p>';
+  const base='Automatismes de '+LEVEL_NAME[L];
+  return parts.map((gs,i)=>{
+    const titre=base+(parts.length>1?' — partie '+(i+1)+' sur '+parts.length:'');
+    return `<figure class="sk"><div class="skbar"><b>${e(titre)}</b><button class="btn sm" data-act="grp-svg" data-i="${i}">Télécharger en SVG</button></div>${sankeySVG(gs,titre)}</figure>`;
+  }).join('');
+}
+function refreshSankey(){const b=$('sankeyBox');if(b)b.innerHTML=sankeyHTML(S.niveau);}
+function rGrp(){
+  const L=S.niveau,d=grpData(L),bank=autosOf(L),pg=groupsOf(L),ng=d.groups.length;
+  if(!bank.length)return `<div class="srccard"><h3>Regroupements d’automatismes</h3><p class="mute">Aucun automatisme n’est disponible pour la classe de ${e(LEVEL_NAME[L])}. Choisissez un pack dans l’onglet Ressources ou ajoutez-en dans un pack personnel.</p></div>`;
+  const chip=a=>`<div class="gchip" draggable="true" data-chip="${e(a.id)}" style="--c:var(--d-${a.dom})"><i class="dotc" style="--c:var(--d-${a.dom})"></i><span class="gl" title="${e(a.label)}">${e(a.label)}</span><select class="mv" data-in="grpmv" data-id="${e(a.id)}" aria-label="Déplacer vers un regroupement"><option value="">↪</option>${d.groups.map(g=>`<option value="${e(g.id)}">${e(g.nom||'Sans nom')}</option>`).join('')}<option value="__free">Non classés</option></select></div>`;
+  const box=(g,i)=>`<section class="gbox" data-gdrop="${e(g.id)}" style="--gc:${g.col}"><header><input type="color" data-in="grpf" data-gid="${e(g.id)}" data-k="col" value="${g.col}" aria-label="Couleur"><input type="text" class="gn" data-in="grpf" data-gid="${e(g.id)}" data-k="nom" value="${e(g.nom)}" placeholder="Nom du regroupement" aria-label="Nom du regroupement"><span class="small mute">${g.items.length}</span><button class="x" data-act="grp-up" data-gid="${e(g.id)}" title="Monter" aria-label="Monter">↑</button><button class="x" data-act="grp-down" data-gid="${e(g.id)}" title="Descendre" aria-label="Descendre">↓</button><button class="x" data-act="grp-del" data-gid="${e(g.id)}" title="Supprimer (les automatismes repassent en non classés)" aria-label="Supprimer">×</button></header><div class="gbody">${g.items.map(chip).join('')||'<p class="small mute gempty">Déposez des automatismes ici</p>'}</div></section>`;
+  return `<div class="srccard"><h3>Regroupements d’automatismes</h3>
+   <p class="small mute" style="max-width:80ch">Rassemblez les automatismes de la classe de ${e(LEVEL_NAME[L])} en familles, comme vous voulez les travailler. Glissez un automatisme d’un regroupement à l’autre, ou utilisez le bouton ↪ de chaque ligne. Le diagramme en dessous se met à jour et se télécharge en SVG, prêt à insérer dans un document.</p>
+   <div class="toolbar" style="margin:8px 0 14px"><button class="btn pri" data-act="grp-add">+ Regroupement</button><button class="btn" data-act="grp-themes">Un regroupement par thème du programme</button>${pg.length?`<button class="btn" data-act="grp-pack">Regroupements proposés par le pack (${pg.length})</button>`:''}${ng?`<button class="btn danger" data-act="arm" data-next="grp-clear">Tout remettre en vrac</button>`:''}</div>
+   <div class="gboard">${d.groups.map(box).join('')}<section class="gbox gfree" data-gdrop="" style="--gc:#BAB0AC"><header><b>Non classés</b><span class="small mute">${d.free.length}</span></header><div class="gbody">${d.free.map(chip).join('')||'<p class="small mute gempty">Tout est classé.</p>'}</div></section></div></div>
+   <div id="sankeyBox" class="sankeybox">${sankeyHTML(L)}</div>`;
+}
+let dragChip=null;
+function moveChip(id,gid,beforeId){
+  const gs=V().grp.groups;gs.forEach(g=>{g.items=g.items.filter(x=>x!==id);});
+  if(gid){const g=gs.find(x=>x.id===gid);if(g){const i=beforeId?g.items.indexOf(beforeId):-1;if(i>=0)g.items.splice(i,0,id);else g.items.push(id);}}
+}
+document.addEventListener('dragstart',ev=>{const c=ev.target.closest&&ev.target.closest('[data-chip]');if(!c)return;dragChip=c.dataset.chip;ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',dragChip);}catch(x){}c.classList.add('arow-drag');});
+document.addEventListener('dragover',ev=>{if(!dragChip)return;const b=ev.target.closest('[data-gdrop]');if(!b)return;ev.preventDefault();document.querySelectorAll('.gover').forEach(x=>x.classList.remove('gover'));b.classList.add('gover');});
+document.addEventListener('drop',ev=>{if(!dragChip)return;const b=ev.target.closest('[data-gdrop]');if(!b)return;ev.preventDefault();const c=ev.target.closest('[data-chip]');moveChip(dragChip,b.dataset.gdrop,c&&c.dataset.chip!==dragChip?c.dataset.chip:null);dragChip=null;render();});
+document.addEventListener('dragend',()=>{dragChip=null;document.querySelectorAll('.gover,.arow-drag').forEach(x=>x.classList.remove('gover','arow-drag'));});
+
 /* Glisser-déposer des séquences */
 function moveAuto(id,d){const a=V().auto,i=a.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=a.length)return;const [x]=a.splice(i,1);a.splice(j,0,x);render();}
 let dragId=null,dragAuto=null;

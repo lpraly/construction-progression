@@ -137,7 +137,7 @@ textarea{resize:vertical;min-height:64px}
 .legend i{display:inline-flex;width:20px;height:20px;border-radius:3px;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:12px;--c:var(--d-nc)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .toolbar select,.toolbar input[type=text]{width:auto;min-width:200px;max-width:100%}
-.filcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
+.filcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;margin-bottom:14px}
 .filcard{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px;display:grid;gap:8px}
 .sw{display:flex;gap:6px}
 .sw button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;background:var(--c);padding:0}
@@ -194,3 +194,20 @@ details.pe>summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
 .arow-drag{opacity:.45}
 .arow-before{box-shadow:inset 0 3px 0 var(--focus)}
 .arow-after{box-shadow:inset 0 -3px 0 var(--focus)}
+
+.gboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;align-items:start}
+.gbox{border:1px solid var(--line);border-top:5px solid var(--gc);border-radius:8px;background:var(--surface);min-height:90px}
+.gbox>header{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)}
+.gbox>header .gn{flex:1 1 150px;min-width:0;font-weight:600}
+.gbox>header{flex-wrap:wrap}
+.gbox>header input[type=color]{width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.gbody{padding:6px;display:flex;flex-direction:column;gap:5px;min-height:44px}
+.gchip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px;background:var(--bg,#fff);cursor:grab}
+.gchip .gl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gchip .mv{width:46px;font-size:12px;padding:1px}
+.gempty{margin:6px;font-style:italic}
+.gover{outline:2px dashed var(--focus);outline-offset:-2px}
+.sankeybox{margin-top:18px;display:grid;gap:18px}
+.sk{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.sk svg{width:100%;height:auto;display:block}
+.skbar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
