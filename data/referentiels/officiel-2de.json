@@ -5,7 +5,7 @@
   "niveau": "2de",
   "annee": "",
   "statut": "extrait, à relire",
-  "note": "Extrait du programme de mathématiques de seconde générale et technologique (document fourni). Les objectifs et automatismes sont reformulés en abrégé. Les démonstrations sont celles que le programme identifie explicitement ; les « approfondissements possibles », exemples d'algorithmes et éléments d'histoire ne sont pas repris. Les parties transversales (logique, algorithmique, automatismes) sont à tisser sur toute l'année.",
+  "note": "Extrait du programme de mathématiques de seconde générale et technologique (document fourni). Les objectifs et automatismes sont reformulés en abrégé. Les démonstrations sont celles que le programme identifie explicitement ; les « approfondissements possibles », exemples d'algorithmes et éléments d'histoire ne sont pas repris. Les parties transversales (logique, algorithmique, automatismes) sont à tisser sur toute l'année. Regroupements d'automatismes proposés par défaut : un par thème, fusionnés quand ils sont trop petits, sur le modèle des familles de la 4e.",
   "sources": [
     {
       "titre": "Programme de mathématiques de la classe de seconde générale et technologique",
@@ -598,7 +598,72 @@
       "label": "Utiliser P(A) = Card(A)/Card(Ω) en situation d'équiprobabilité"
     }
   ],
-  "groupes": [],
+  "groupes": [
+    {
+      "id": "g-1",
+      "nom": "Algèbre (1/2)",
+      "automatismes": [
+        "cl-1",
+        "cl-2",
+        "cl-3",
+        "cl-4",
+        "cl-5",
+        "cl-6"
+      ]
+    },
+    {
+      "id": "g-2",
+      "nom": "Algèbre (2/2)",
+      "automatismes": [
+        "cl-7",
+        "cl-8",
+        "cl-9",
+        "cl-10",
+        "cl-11"
+      ]
+    },
+    {
+      "id": "g-3",
+      "nom": "Information chiffrée et statistique descriptive",
+      "automatismes": [
+        "sta-1",
+        "sta-2",
+        "sta-3",
+        "sta-4",
+        "sta-5",
+        "sta-6"
+      ]
+    },
+    {
+      "id": "g-4",
+      "nom": "Représentation algébrique et graphique des fonctions",
+      "automatismes": [
+        "fon-1",
+        "fon-2",
+        "fon-3"
+      ]
+    },
+    {
+      "id": "g-5",
+      "nom": "Vecteurs et problèmes de géométrie",
+      "automatismes": [
+        "vec-1",
+        "vec-2",
+        "vec-3",
+        "vec-4"
+      ]
+    },
+    {
+      "id": "g-6",
+      "nom": "Probabilités",
+      "automatismes": [
+        "pro-1",
+        "pro-2",
+        "pro-3",
+        "pro-4"
+      ]
+    }
+  ],
   "demonstrations": [
     {
       "id": "d-ari-1",

@@ -84,7 +84,7 @@ const OFF={};
 
 /* ============ État ============ */
 let S=null,tab='seq',sel=null,DL=null,editPack=null,EMBED=false;
-function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],grp:{groups:[]},src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{},origine:null};}
+function newLevel(){return {weeks:36,seqs:[],fils:[],auto:[],grp:{groups:[],vide:false},src:{objectifs:'officiel',automatismes:'officiel',demonstrations:'officiel'},cache:{},origine:null};}
 function mkSeq(o){return Object.assign({id:uid('s'),titre:'Nouvelle séquence',dom:'nc',themes:[],objs:[],objectif:'',weeks:2,comp:[],activites:'',props:'',prereq:[],prereqTxt:'',evalType:'Quiz / test court',eval:'',reprise:null},o||{});}
 function normLevel(v){
   const d=newLevel(),a=x=>Array.isArray(x)?x:[];
@@ -93,7 +93,7 @@ function normLevel(v){
   d.seqs=a(v.seqs).map(s=>{const q=mkSeq(s);q.themes=a(q.themes);q.objs=a(q.objs);q.comp=a(q.comp).filter(c=>COMP.includes(c));q.prereq=a(q.prereq);q.weeks=clamp(parseInt(q.weeks,10)||1,1,30);if(!DOMIDS.includes(q.dom))q.dom='nc';return q;});
   d.fils=a(v.fils).map(f=>({id:f.id||uid('f'),nom:String(f.nom||''),desc:String(f.desc||''),color:FILCOL.includes(f.color)?f.color:FILCOL[0],themes:a(f.themes),weeks:a(f.weeks).map(Number).filter(n=>n>=1&&n<=60)}));
   d.auto=a(v.auto).map(x=>({id:x.id||uid('a'),label:String(x.label||''),dom:DOMIDS.includes(x.dom)?x.dom:'nc',theme:String(x.theme||''),seq:x.seq||null,intro:x.intro||null,cells:x.cells&&typeof x.cells==='object'?x.cells:{}}));
-  d.grp={groups:a(v.grp&&v.grp.groups).slice(0,40).map((g,i)=>({id:String(g&&g.id||uid('g')).slice(0,50),nom:String(g&&g.nom||'').slice(0,120),col:/^#[0-9a-f]{6}$/i.test(g&&g.col)?g.col:GPAL[i%GPAL.length],items:a(g&&g.items).map(x=>String(x).slice(0,50)).slice(0,300)}))};
+  d.grp={vide:!!(v.grp&&v.grp.vide),groups:a(v.grp&&v.grp.groups).slice(0,40).map((g,i)=>({id:String(g&&g.id||uid('g')).slice(0,50),nom:String(g&&g.nom||'').slice(0,120),col:/^#[0-9a-f]{6}$/i.test(g&&g.col)?g.col:GPAL[i%GPAL.length],items:a(g&&g.items).map(x=>String(x).slice(0,50)).slice(0,300)}))};
   d.src=Object.assign(d.src,v.src&&typeof v.src==='object'?v.src:{});
   d.cache=v.cache&&typeof v.cache==='object'?v.cache:{};
   d.origine=['vierge','proposition','proposition-auto','perso'].includes(v.origine)?v.origine:null;
@@ -611,11 +611,11 @@ function setTheme(L,id,on){const v=lv(L);const s=cur();if(!s)return;if(on){const
 const A={
  tab:t=>{tab=t.dataset.v;render();},
  'grp-add':()=>{const g=V().grp.groups;g.push({id:uid('g'),nom:'Nouveau regroupement',col:GPAL[g.length%GPAL.length],items:[]});render();},
- 'grp-themes':()=>{const m=new Map();autosOf(S.niveau).forEach(a=>{const k=a.theme||DOMSHORT[a.dom];if(!m.has(k))m.set(k,[]);m.get(k).push(a.id);});V().grp.groups=[...m].map(([nom,items],i)=>({id:uid('g'),nom,col:GPAL[i%GPAL.length],items}));render();say('Un regroupement par thème a été créé : renommez, fusionnez ou déplacez à votre guise.');},
- 'grp-pack':()=>{V().grp.groups=groupsOf(S.niveau).map((g,i)=>({id:uid('g'),nom:g.nom,col:GPAL[i%GPAL.length],items:g.automatismes.slice()}));render();say('Regroupements du pack chargés.');},
+ 'grp-themes':()=>{V().grp.vide=false;const m=new Map();autosOf(S.niveau).forEach(a=>{const k=a.theme||DOMSHORT[a.dom];if(!m.has(k))m.set(k,[]);m.get(k).push(a.id);});V().grp.groups=[...m].map(([nom,items],i)=>({id:uid('g'),nom,col:GPAL[i%GPAL.length],items}));render();say('Un regroupement par thème a été créé : renommez, fusionnez ou déplacez à votre guise.');},
+ 'grp-pack':()=>{V().grp.groups=packGroups(S.niveau);V().grp.vide=false;render();say('Regroupements du pack rechargés.');},
  'grp-up':t=>{const a=V().grp.groups,i=a.findIndex(g=>g.id===t.dataset.gid);if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];render();}},
  'grp-down':t=>{const a=V().grp.groups,i=a.findIndex(g=>g.id===t.dataset.gid);if(i>=0&&i<a.length-1){[a[i+1],a[i]]=[a[i],a[i+1]];render();}},
- 'grp-del':t=>{const v=V();v.grp.groups=v.grp.groups.filter(g=>g.id!==t.dataset.gid);render();},
+ 'grp-del':t=>{const v=V();v.grp.groups=v.grp.groups.filter(g=>g.id!==t.dataset.gid);if(!v.grp.groups.length)v.grp.vide=true;render();},
  'grp-svg':t=>{const parts=sankeyParts(S.niveau),i=+t.dataset.i,gs=parts[i];if(!gs)return;const titre='Automatismes de '+LEVEL_NAME[S.niveau]+(parts.length>1?' — partie '+(i+1)+' sur '+parts.length:'');saveFile('regroupements-'+S.niveau+(parts.length>1?'-partie'+(i+1):'')+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+sankeySVG(gs,titre),'image/svg+xml','Diagramme');},
  sel:t=>{sel=t.dataset.v;render();},
  'add-seq':()=>{const s=mkSeq({});V().seqs.push(s);sel=s.id;render();say('Séquence ajoutée à la fin. Faites-la glisser à sa place.');},
@@ -699,7 +699,7 @@ const A={
      if(n==='level'){A.blank();say('Classe vidée.');return;}
      else if(n==='all'){const nv=S.niveau;S=emptyState();S.niveau=nv;sel=null;editPack=null;say('Tout est effacé.');}
      else if(n==='proposal'){if(applyProposition(S.niveau)){sel=null;tab='seq';say('Proposition par défaut rechargée.');}}
-     else if(n==='grp-clear'){V().grp.groups=[];say('Les automatismes sont remis en vrac.');}
+     else if(n==='grp-clear'){V().grp.groups=[];V().grp.vide=true;say('Les automatismes sont remis en vrac.');}
      else if(n==='pk-del'){const id=t.dataset.id;S.packs=S.packs.filter(p=>p.id!==id);LEVELS.forEach(L=>{if(S.levels[L])TYPES.forEach(x=>{if(S.levels[L].src[x.id]===id)S.levels[L].src[x.id]='officiel';});});if(editPack===id)editPack=null;say('Pack supprimé.');}
      render();
    }else{t.classList.add('armed');t.textContent='Confirmer';setTimeout(()=>{if(t.isConnected)render();},4000);}
@@ -795,14 +795,17 @@ function sankeyHTML(L){
   }).join('');
 }
 function refreshSankey(){const b=$('sankeyBox');if(b)b.innerHTML=sankeyHTML(S.niveau);}
+function packGroups(L){return groupsOf(L).map((g,i)=>({id:uid('g'),nom:g.nom,col:GPAL[i%GPAL.length],items:g.automatismes.slice()}));}
 function rGrp(){
-  const L=S.niveau,d=grpData(L),bank=autosOf(L),pg=groupsOf(L),ng=d.groups.length;
+  const L=S.niveau,v0=V();
+  if(!v0.grp.groups.length&&!v0.grp.vide&&groupsOf(L).length&&autosOf(L).length)v0.grp.groups=packGroups(L);
+  const d=grpData(L),bank=autosOf(L),pg=groupsOf(L),ng=d.groups.length;
   if(!bank.length)return `<div class="srccard"><h3>Regroupements d’automatismes</h3><p class="mute">Aucun automatisme n’est disponible pour la classe de ${e(LEVEL_NAME[L])}. Choisissez un pack dans l’onglet Ressources ou ajoutez-en dans un pack personnel.</p></div>`;
   const chip=a=>`<div class="gchip" draggable="true" data-chip="${e(a.id)}" style="--c:var(--d-${a.dom})"><i class="dotc" style="--c:var(--d-${a.dom})"></i><span class="gl" title="${e(a.label)}">${e(a.label)}</span><select class="mv" data-in="grpmv" data-id="${e(a.id)}" aria-label="Déplacer vers un regroupement"><option value="">↪</option>${d.groups.map(g=>`<option value="${e(g.id)}">${e(g.nom||'Sans nom')}</option>`).join('')}<option value="__free">Non classés</option></select></div>`;
   const box=(g,i)=>`<section class="gbox" data-gdrop="${e(g.id)}" style="--gc:${g.col}"><header><input type="color" data-in="grpf" data-gid="${e(g.id)}" data-k="col" value="${g.col}" aria-label="Couleur"><input type="text" class="gn" data-in="grpf" data-gid="${e(g.id)}" data-k="nom" value="${e(g.nom)}" placeholder="Nom du regroupement" aria-label="Nom du regroupement"><span class="small mute">${g.items.length}</span><button class="x" data-act="grp-up" data-gid="${e(g.id)}" title="Monter" aria-label="Monter">↑</button><button class="x" data-act="grp-down" data-gid="${e(g.id)}" title="Descendre" aria-label="Descendre">↓</button><button class="x" data-act="grp-del" data-gid="${e(g.id)}" title="Supprimer (les automatismes repassent en non classés)" aria-label="Supprimer">×</button></header><div class="gbody">${g.items.map(chip).join('')||'<p class="small mute gempty">Déposez des automatismes ici</p>'}</div></section>`;
   return `<div class="srccard"><h3>Regroupements d’automatismes</h3>
    <p class="small mute" style="max-width:80ch">Rassemblez les automatismes de la classe de ${e(LEVEL_NAME[L])} en familles, comme vous voulez les travailler. Glissez un automatisme d’un regroupement à l’autre, ou utilisez le bouton ↪ de chaque ligne. Le diagramme en dessous se met à jour et se télécharge en SVG, prêt à insérer dans un document.</p>
-   <div class="toolbar" style="margin:8px 0 14px"><button class="btn pri" data-act="grp-add">+ Regroupement</button><button class="btn" data-act="grp-themes">Un regroupement par thème du programme</button>${pg.length?`<button class="btn" data-act="grp-pack">Regroupements proposés par le pack (${pg.length})</button>`:''}${ng?`<button class="btn danger" data-act="arm" data-next="grp-clear">Tout remettre en vrac</button>`:''}</div>
+   <div class="toolbar" style="margin:8px 0 14px"><button class="btn pri" data-act="grp-add">+ Regroupement</button><button class="btn" data-act="grp-themes">Un regroupement par thème du programme</button>${pg.length?`<button class="btn" data-act="grp-pack">Revenir aux regroupements proposés (${pg.length})</button>`:''}${ng?`<button class="btn danger" data-act="arm" data-next="grp-clear">Tout remettre en vrac</button>`:''}</div>
    <div class="gboard">${d.groups.map(box).join('')}<section class="gbox gfree" data-gdrop="" style="--gc:#BAB0AC"><header><b>Non classés</b><span class="small mute">${d.free.length}</span></header><div class="gbody">${d.free.map(chip).join('')||'<p class="small mute gempty">Tout est classé.</p>'}</div></section></div></div>
    <div id="sankeyBox" class="sankeybox">${sankeyHTML(L)}</div>`;
 }

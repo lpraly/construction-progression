@@ -5,7 +5,7 @@
   "niveau": "6e",
   "annee": "2025-2026",
   "statut": "extrait, à relire",
-  "note": "Extrait du programme de mathématiques du cycle 3 (partie « Sixième », document fourni). Les objectifs sont reformulés en abrégé ; les automatismes sont ceux du programme. Les parties CM1 et CM2 ne sont pas reprises, ni les « mises en perspective historiques ». Aucune démonstration n'est explicitement demandée en 6e : à compléter avec l'équipe. Année scolaire à confirmer.",
+  "note": "Extrait du programme de mathématiques du cycle 3 (partie « Sixième », document fourni). Les objectifs sont reformulés en abrégé ; les automatismes sont ceux du programme. Les parties CM1 et CM2 ne sont pas reprises, ni les « mises en perspective historiques ». Aucune démonstration n'est explicitement demandée en 6e : à compléter avec l'équipe. Année scolaire à confirmer. Regroupements d'automatismes proposés par défaut : un par thème, fusionnés quand ils sont trop petits, sur le modèle des familles de la 4e.",
   "sources": [
     {
       "titre": "Programme de mathématiques pour le cycle 3",
@@ -660,7 +660,95 @@
       "label": "Associer « 4 fois plus grand », « 5 fois moins »… à une multiplication ou une division"
     }
   ],
-  "groupes": [],
+  "groupes": [
+    {
+      "id": "g-1",
+      "nom": "Nombres entiers et décimaux",
+      "automatismes": [
+        "dec-1",
+        "dec-2",
+        "dec-3",
+        "dec-4",
+        "dec-5"
+      ]
+    },
+    {
+      "id": "g-2",
+      "nom": "Fractions",
+      "automatismes": [
+        "rat-1",
+        "rat-2",
+        "rat-3",
+        "rat-4",
+        "rat-5"
+      ]
+    },
+    {
+      "id": "g-3",
+      "nom": "Longueurs et périmètres",
+      "automatismes": [
+        "lon-1",
+        "lon-2",
+        "lon-3",
+        "lon-4",
+        "lon-5"
+      ]
+    },
+    {
+      "id": "g-4",
+      "nom": "Aires",
+      "automatismes": [
+        "air-1",
+        "air-2",
+        "air-3",
+        "air-4",
+        "air-5"
+      ]
+    },
+    {
+      "id": "g-5",
+      "nom": "Repérage dans le temps et durées",
+      "automatismes": [
+        "dur-1",
+        "dur-2",
+        "dur-3",
+        "dur-4",
+        "dur-5"
+      ]
+    },
+    {
+      "id": "g-6",
+      "nom": "Distances, cercles et médiatrice",
+      "automatismes": [
+        "cfg-1",
+        "cfg-2",
+        "cfg-3"
+      ]
+    },
+    {
+      "id": "g-7",
+      "nom": "Symétrie axiale et vision dans l'espace",
+      "automatismes": [
+        "tra-1",
+        "esp-1"
+      ]
+    },
+    {
+      "id": "g-8",
+      "nom": "Organisation et gestion de données",
+      "automatismes": [
+        "sta-1"
+      ]
+    },
+    {
+      "id": "g-9",
+      "nom": "Proportionnalité",
+      "automatismes": [
+        "prop-1",
+        "prop-2"
+      ]
+    }
+  ],
   "demonstrations": [],
   "proposition": {
     "note": "Proposition de départ pour une année de 36 semaines, sans valeur officielle : un exemple à retravailler.",

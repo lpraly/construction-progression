@@ -5,7 +5,7 @@
   "niveau": "1re-sci",
   "annee": "",
   "statut": "extrait, à relire",
-  "note": "Extrait de l'annexe « Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale » (document fourni), module destiné aux élèves qui ne suivent pas la spécialité mathématiques. Les contenus exigibles sont ceux de la colonne « Contenus mathématiques » ; les situations et problèmes, indiqués à titre de pistes, ne sont pas repris. À ces automatismes s'ajoutent ceux de la classe de seconde, à entretenir.",
+  "note": "Extrait de l'annexe « Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale » (document fourni), module destiné aux élèves qui ne suivent pas la spécialité mathématiques. Les contenus exigibles sont ceux de la colonne « Contenus mathématiques » ; les situations et problèmes, indiqués à titre de pistes, ne sont pas repris. À ces automatismes s'ajoutent ceux de la classe de seconde, à entretenir. Regroupements d'automatismes proposés par défaut : un par thème, fusionnés quand ils sont trop petits, sur le modèle des familles de la 4e.",
   "sources": [
     {
       "titre": "Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale",
@@ -247,7 +247,49 @@
       "label": "Distinguer P(A ∩ B), P_A(B), P_B(A)"
     }
   ],
-  "groupes": [],
+  "groupes": [
+    {
+      "id": "g-1",
+      "nom": "Évolutions",
+      "automatismes": [
+        "evo-1",
+        "evo-2",
+        "evo-3",
+        "evo-4"
+      ]
+    },
+    {
+      "id": "g-2",
+      "nom": "Calcul algébrique",
+      "automatismes": [
+        "cal-1",
+        "cal-2",
+        "cal-3"
+      ]
+    },
+    {
+      "id": "g-3",
+      "nom": "Fonctions et représentations",
+      "automatismes": [
+        "gra-1",
+        "gra-2",
+        "gra-3",
+        "gra-4",
+        "gra-5"
+      ]
+    },
+    {
+      "id": "g-4",
+      "nom": "Statistiques et probabilités",
+      "automatismes": [
+        "sdo-1",
+        "sdo-2",
+        "sdo-3",
+        "pcd-1",
+        "pcd-2"
+      ]
+    }
+  ],
   "demonstrations": [],
   "proposition": {
     "note": "Proposition de départ (module à effectif d'heures réduit), sans valeur officielle : 5 séquences sur 30 semaines environ, à adapter à l'horaire de votre établissement.",

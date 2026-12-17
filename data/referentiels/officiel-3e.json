@@ -5,7 +5,7 @@
   "niveau": "3e",
   "annee": "2028-2029",
   "statut": "extrait, à relire",
-  "note": "Extrait de l'annexe 2 du programme de cycle 4 et du tableau des automatismes par classe (documents fournis). Objectifs reformulés en abrégé, automatismes condensés avec leurs exemples clés. Les démonstrations ne reprennent que les formulations explicites du programme : à compléter avec l'équipe. Les « prolongements possibles » (mises en perspective historiques) ne sont pas repris. Ce programme s'applique à la rentrée 2028 ; d'ici là, la classe suit le programme précédent.",
+  "note": "Extrait de l'annexe 2 du programme de cycle 4 et du tableau des automatismes par classe (documents fournis). Objectifs reformulés en abrégé, automatismes condensés avec leurs exemples clés. Les démonstrations ne reprennent que les formulations explicites du programme : à compléter avec l'équipe. Les « prolongements possibles » (mises en perspective historiques) ne sont pas repris. Ce programme s'applique à la rentrée 2028 ; d'ici là, la classe suit le programme précédent. Regroupements d'automatismes proposés par défaut : un par thème, fusionnés quand ils sont trop petits, sur le modèle des familles de la 4e.",
   "sources": [
     {
       "titre": "Annexe 2 – Programme de mathématiques pour le cycle 4",
@@ -528,6 +528,103 @@
       "label": "Augmentation ou diminution en pourcentage, avec ou sans coefficient multiplicateur"
     }
   ],
-  "groupes": [],
+  "groupes": [
+    {
+      "id": "g-1",
+      "nom": "Nombres rationnels et puissances",
+      "automatismes": [
+        "rat-1",
+        "pui-1",
+        "pui-2",
+        "pui-3"
+      ]
+    },
+    {
+      "id": "g-2",
+      "nom": "Racine carrée et multiples et diviseurs",
+      "automatismes": [
+        "rac-1",
+        "mul-1",
+        "mul-2",
+        "mul-3",
+        "mul-4"
+      ]
+    },
+    {
+      "id": "g-3",
+      "nom": "Calcul littéral et algébrique (1/2)",
+      "automatismes": [
+        "cl-1",
+        "cl-2",
+        "cl-3",
+        "cl-4"
+      ]
+    },
+    {
+      "id": "g-4",
+      "nom": "Calcul littéral et algébrique (2/2)",
+      "automatismes": [
+        "cl-5",
+        "cl-6",
+        "cl-7"
+      ]
+    },
+    {
+      "id": "g-5",
+      "nom": "Repérage sur une droite et dans le plan",
+      "automatismes": [
+        "rep-1",
+        "rep-2",
+        "rep-3"
+      ]
+    },
+    {
+      "id": "g-6",
+      "nom": "Représentation de l'espace",
+      "automatismes": [
+        "esp-1",
+        "esp-2",
+        "esp-3",
+        "esp-4"
+      ]
+    },
+    {
+      "id": "g-7",
+      "nom": "Triangles",
+      "automatismes": [
+        "tri-1",
+        "tri-2",
+        "tri-3"
+      ]
+    },
+    {
+      "id": "g-8",
+      "nom": "Translations et vecteurs",
+      "automatismes": [
+        "vec-1"
+      ]
+    },
+    {
+      "id": "g-9",
+      "nom": "Statistiques",
+      "automatismes": [
+        "sta-1",
+        "sta-2",
+        "sta-3"
+      ]
+    },
+    {
+      "id": "g-10",
+      "nom": "Proportionnalité",
+      "automatismes": [
+        "prop-1",
+        "prop-2",
+        "prop-3",
+        "prop-4",
+        "prop-5",
+        "prop-6"
+      ]
+    }
+  ],
   "demonstrations": []
 }

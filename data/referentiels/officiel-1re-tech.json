@@ -5,7 +5,7 @@
   "niveau": "1re-tech",
   "annee": "",
   "statut": "extrait, à relire",
-  "note": "Extrait du programme de première technologique (séries STD2A, STHR, STI2D, STL, STMG et ST2S ; document fourni). Ce programme porte sur tout le cycle terminal : n'ont été retenus ici que les contenus de première ; le programme précise que l'expression du terme général des suites, les arbres de probabilités à plusieurs épreuves et la formule des probabilités totales relèvent de la terminale. Pour la série STD2A, l'algorithmique est remplacée par des activités géométriques (thème « geo »). La répartition fine entre première et terminale des autres éléments est à ajuster avec votre équipe.",
+  "note": "Extrait du programme de première technologique (séries STD2A, STHR, STI2D, STL, STMG et ST2S ; document fourni). Ce programme porte sur tout le cycle terminal : n'ont été retenus ici que les contenus de première ; le programme précise que l'expression du terme général des suites, les arbres de probabilités à plusieurs épreuves et la formule des probabilités totales relèvent de la terminale. Pour la série STD2A, l'algorithmique est remplacée par des activités géométriques (thème « geo »). La répartition fine entre première et terminale des autres éléments est à ajuster avec votre équipe. Regroupements d'automatismes proposés par défaut : un par thème, fusionnés quand ils sont trop petits, sur le modèle des familles de la 4e.",
   "sources": [
     {
       "titre": "Programme de mathématiques de première technologique (STD2A, STHR, STI2D, STL, STMG, ST2S)",
@@ -434,7 +434,49 @@
       "label": "Passer du graphique aux données et vice-versa"
     }
   ],
-  "groupes": [],
+  "groupes": [
+    {
+      "id": "g-1",
+      "nom": "Proportions et évolutions",
+      "automatismes": [
+        "prp-1",
+        "prp-2",
+        "prp-3",
+        "prp-4",
+        "prp-5"
+      ]
+    },
+    {
+      "id": "g-2",
+      "nom": "Calcul et fonctions (1/2)",
+      "automatismes": [
+        "cal-1",
+        "cal-2",
+        "cal-3",
+        "cal-4",
+        "cal-5"
+      ]
+    },
+    {
+      "id": "g-3",
+      "nom": "Calcul et fonctions (2/2)",
+      "automatismes": [
+        "cal-6",
+        "cal-7",
+        "cal-8",
+        "cal-9",
+        "cal-10"
+      ]
+    },
+    {
+      "id": "g-4",
+      "nom": "Représentations graphiques",
+      "automatismes": [
+        "gra-1",
+        "gra-2"
+      ]
+    }
+  ],
   "demonstrations": [],
   "proposition": {
     "note": "Proposition de départ pour une année de 34 semaines, sans valeur officielle : un exemple à retravailler (sans les activités géométriques de la série STD2A).",
